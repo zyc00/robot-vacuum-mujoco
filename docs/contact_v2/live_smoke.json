@@ -1,0 +1,19 @@
+{
+  "version": "contact-v2.0",
+  "physics_hz": 1000,
+  "resolution": [
+    1280,
+    720
+  ],
+  "target_fps": 20,
+  "observed_stream_frames": 40,
+  "wall_seconds": 2.1470791921019554,
+  "simulated_seconds": 1.9999999999998905,
+  "frame_rate_during_action": 18.62996024885354,
+  "real_time_factor": 0.931498012442626,
+  "warnings": 0,
+  "quality_failures": [],
+  "legacy_release_rejected": true,
+  "view_http_ok": true,
+  "context": "Localhost 720p stream during a stationary 2 s motor hold; existing v1 RTX service also running. Not a contact-heavy worst-case or HTTPS measurement."
+}

@@ -9,61 +9,62 @@
 <body><main>
 <nav><a href="../../">← 模型与材质图库</a><a href="https://github.com/zyc00/robot-vacuum-mujoco">GitHub 项目 ↗</a></nav>
 <h1>双臂 YAM · 十项任务视频</h1>
+<p class="intro"><strong>旧版简化动力学 v1 回放。</strong>以下 8/10 仅表示旧判据通过。按钮持续按压、轴向拔出阻力和带水载荷等机制已在独立的 <a href="../contact_v2/">Contact v2</a> 中补充；这些视频不代表新版或真实机器的拆装能力。</p>
 <p class="intro">每个任务一条完整视频。使用固定的斜侧机位，让夹爪、零件和装配位置保持可见；连续播放全部动作，保留滑落、碰撞和未完成的过程。支持全屏观看或下载。</p>
-<div class="metrics"><div><strong>10 段</strong><span>全部最终测试</span></div><div><strong>1080p</strong><span>30 FPS · RTX 路径追踪</span></div><div><strong id="score">8 / 10</strong><span>固定初始状态下通过的任务</span></div></div>
+<div class="metrics"><div><strong>10 段</strong><span>v1 全部最终测试</span></div><div><strong>1080p</strong><span>30 FPS · RTX 路径追踪</span></div><div><strong id="score">8 / 10</strong><span>旧版简化判据下通过的任务</span></div></div>
 <div class="jump" aria-label="按部件跳转"><a href="#roller">滚筒</a><a href="#end_cap">端盖</a><a href="#scraper">刮条</a><a href="#water_tank_lid">水箱盖</a><a href="#water_tank">水箱</a></div>
 <section id="roller"><h2>滚筒拆装</h2><div class="grid"><article id="roller_remove" class="clip" data-case="roller_remove">
-<div class="card-title"><h3>拆下滚筒</h3><span class="badge pass">成功</span></div>
-<video controls playsinline preload="none" poster="videos/roller_remove.webp" width="1920" height="1080" aria-label="拆下滚筒，成功"><source src="videos/roller_remove.mp4" type="video/mp4"></video>
+<div class="card-title"><h3>拆下滚筒</h3><span class="badge pass">v1 通过</span></div>
+<video controls playsinline preload="none" poster="videos/roller_remove.webp" width="1920" height="1080" aria-label="拆下滚筒，v1 通过"><source src="videos/roller_remove.mp4" type="video/mp4"></video>
 <p class="caption">按下蓝色释放按钮后夹取滚筒；转移中滚筒滑落到桌面，最终离开安装区域。</p>
 <div class="clip-meta"><span>12.2 秒 · 1080p / 30 FPS</span><a href="videos/roller_remove.mp4" download>下载 MP4 ↓</a></div>
 </article><article id="roller_install" class="clip" data-case="roller_install">
-<div class="card-title"><h3>装回滚筒</h3><span class="badge pass">成功</span></div>
-<video controls playsinline preload="none" poster="videos/roller_install.webp" width="1920" height="1080" aria-label="装回滚筒，成功"><source src="videos/roller_install.mp4" type="video/mp4"></video>
+<div class="card-title"><h3>装回滚筒</h3><span class="badge pass">v1 通过</span></div>
+<video controls playsinline preload="none" poster="videos/roller_install.webp" width="1920" height="1080" aria-label="装回滚筒，v1 通过"><source src="videos/roller_install.mp4" type="video/mp4"></video>
 <p class="caption">从桌面夹起滚筒，移到槽口，张开夹爪并等待落稳后锁定。</p>
 <div class="clip-meta"><span>11.7 秒 · 1080p / 30 FPS</span><a href="videos/roller_install.mp4" download>下载 MP4 ↓</a></div>
 </article></div></section>
 <section id="end_cap"><h2>端盖拆装</h2><div class="grid"><article id="end_cap_remove" class="clip" data-case="end_cap_remove">
-<div class="card-title"><h3>拆下端盖</h3><span class="badge pass">成功</span></div>
-<video controls playsinline preload="none" poster="videos/end_cap_remove.webp" width="1920" height="1080" aria-label="拆下端盖，成功"><source src="videos/end_cap_remove.mp4" type="video/mp4"></video>
-<p class="caption">沿轴向移动滚筒，使端盖留在桌面并完成分离。</p>
+<div class="card-title"><h3>拆下端盖</h3><span class="badge pass">v1 通过</span></div>
+<video controls playsinline preload="none" poster="videos/end_cap_remove.webp" width="1920" height="1080" aria-label="拆下端盖，v1 通过"><source src="videos/end_cap_remove.mp4" type="video/mp4"></video>
+<p class="caption">旧版中移动滚筒即可让端盖留在桌面。缺少真实拔出阻力，此结果不能证明真实端盖拆卸可行。</p>
 <div class="clip-meta"><span>9.4 秒 · 1080p / 30 FPS</span><a href="videos/end_cap_remove.mp4" download>下载 MP4 ↓</a></div>
 </article><article id="end_cap_install" class="clip" data-case="end_cap_install">
-<div class="card-title"><h3>装回端盖</h3><span class="badge pass">成功</span></div>
-<video controls playsinline preload="none" poster="videos/end_cap_install.webp" width="1920" height="1080" aria-label="装回端盖，成功"><source src="videos/end_cap_install.mp4" type="video/mp4"></video>
+<div class="card-title"><h3>装回端盖</h3><span class="badge pass">v1 通过</span></div>
+<video controls playsinline preload="none" poster="videos/end_cap_install.webp" width="1920" height="1080" aria-label="装回端盖，v1 通过"><source src="videos/end_cap_install.mp4" type="video/mp4"></video>
 <p class="caption">双臂分别对齐端盖和滚筒，经过位置与转角微调后装回。</p>
 <div class="clip-meta"><span>25.7 秒 · 1080p / 30 FPS</span><a href="videos/end_cap_install.mp4" download>下载 MP4 ↓</a></div>
 </article></div></section>
 <section id="scraper"><h2>刮条拆装</h2><div class="grid"><article id="scraper_remove" class="clip" data-case="scraper_remove">
-<div class="card-title"><h3>拆下刮条</h3><span class="badge pass">成功</span></div>
-<video controls playsinline preload="none" poster="videos/scraper_remove.webp" width="1920" height="1080" aria-label="拆下刮条，成功"><source src="videos/scraper_remove.mp4" type="video/mp4"></video>
+<div class="card-title"><h3>拆下刮条</h3><span class="badge pass">v1 通过</span></div>
+<video controls playsinline preload="none" poster="videos/scraper_remove.webp" width="1920" height="1080" aria-label="拆下刮条，v1 通过"><source src="videos/scraper_remove.mp4" type="video/mp4"></video>
 <p class="caption">夹住刮条并向上提离卡槽。</p>
 <div class="clip-meta"><span>6.9 秒 · 1080p / 30 FPS</span><a href="videos/scraper_remove.mp4" download>下载 MP4 ↓</a></div>
 </article><article id="scraper_install" class="clip" data-case="scraper_install">
-<div class="card-title"><h3>装回刮条</h3><span class="badge pass">成功</span></div>
-<video controls playsinline preload="none" poster="videos/scraper_install.webp" width="1920" height="1080" aria-label="装回刮条，成功"><source src="videos/scraper_install.mp4" type="video/mp4"></video>
+<div class="card-title"><h3>装回刮条</h3><span class="badge pass">v1 通过</span></div>
+<video controls playsinline preload="none" poster="videos/scraper_install.webp" width="1920" height="1080" aria-label="装回刮条，v1 通过"><source src="videos/scraper_install.mp4" type="video/mp4"></video>
 <p class="caption">偏移抓取位置以避开机壳，将刮条送回导向槽。</p>
 <div class="clip-meta"><span>11.1 秒 · 1080p / 30 FPS</span><a href="videos/scraper_install.mp4" download>下载 MP4 ↓</a></div>
 </article></div></section>
 <section id="water_tank_lid"><h2>水箱盖拆装</h2><div class="grid"><article id="water_tank_lid_remove" class="clip" data-case="water_tank_lid_remove">
-<div class="card-title"><h3>拆下水箱盖</h3><span class="badge pass">成功</span></div>
-<video controls playsinline preload="none" poster="videos/water_tank_lid_remove.webp" width="1920" height="1080" aria-label="拆下水箱盖，成功"><source src="videos/water_tank_lid_remove.mp4" type="video/mp4"></video>
+<div class="card-title"><h3>拆下水箱盖</h3><span class="badge pass">v1 通过</span></div>
+<video controls playsinline preload="none" poster="videos/water_tank_lid_remove.webp" width="1920" height="1080" aria-label="拆下水箱盖，v1 通过"><source src="videos/water_tank_lid_remove.mp4" type="video/mp4"></video>
 <p class="caption">拉开黑色翻扣；箱盖翻落到桌面后被继续推开，水箱保持直立。</p>
 <div class="clip-meta"><span>15.5 秒 · 1080p / 30 FPS</span><a href="videos/water_tank_lid_remove.mp4" download>下载 MP4 ↓</a></div>
 </article><article id="water_tank_lid_install" class="clip" data-case="water_tank_lid_install">
-<div class="card-title"><h3>装回水箱盖</h3><span class="badge pass">成功</span></div>
-<video controls playsinline preload="none" poster="videos/water_tank_lid_install.webp" width="1920" height="1080" aria-label="装回水箱盖，成功"><source src="videos/water_tank_lid_install.mp4" type="video/mp4"></video>
+<div class="card-title"><h3>装回水箱盖</h3><span class="badge pass">v1 通过</span></div>
+<video controls playsinline preload="none" poster="videos/water_tank_lid_install.webp" width="1920" height="1080" aria-label="装回水箱盖，v1 通过"><source src="videos/water_tank_lid_install.mp4" type="video/mp4"></video>
 <p class="caption">抓住盖缘，抬高移过箱口，再对齐盖合并通过锁定检查。</p>
 <div class="clip-meta"><span>15.3 秒 · 1080p / 30 FPS</span><a href="videos/water_tank_lid_install.mp4" download>下载 MP4 ↓</a></div>
 </article></div></section>
 <section id="water_tank"><h2>水箱拆装</h2><div class="grid"><article id="water_tank_remove" class="clip" data-case="water_tank_remove">
-<div class="card-title"><h3>拆下水箱</h3><span class="badge fail">未完成</span></div>
-<video controls playsinline preload="none" poster="videos/water_tank_remove.webp" width="1920" height="1080" aria-label="拆下水箱，未完成"><source src="videos/water_tank_remove.mp4" type="video/mp4"></video>
+<div class="card-title"><h3>拆下水箱</h3><span class="badge fail">v1 未完成</span></div>
+<video controls playsinline preload="none" poster="videos/water_tank_remove.webp" width="1920" height="1080" aria-label="拆下水箱，v1 未完成"><source src="videos/water_tank_remove.mp4" type="video/mp4"></video>
 <p class="caption">夹爪在提起时失去接触，水箱仍留在基站内，任务未完成。</p>
 <div class="clip-meta"><span>8.7 秒 · 1080p / 30 FPS</span><a href="videos/water_tank_remove.mp4" download>下载 MP4 ↓</a></div>
 </article><article id="water_tank_install" class="clip" data-case="water_tank_install">
-<div class="card-title"><h3>装回水箱</h3><span class="badge fail">未完成</span></div>
-<video controls playsinline preload="none" poster="videos/water_tank_install.webp" width="1920" height="1080" aria-label="装回水箱，未完成"><source src="videos/water_tank_install.mp4" type="video/mp4"></video>
+<div class="card-title"><h3>装回水箱</h3><span class="badge fail">v1 未完成</span></div>
+<video controls playsinline preload="none" poster="videos/water_tank_install.webp" width="1920" height="1080" aria-label="装回水箱，v1 未完成"><source src="videos/water_tank_install.mp4" type="video/mp4"></video>
 <p class="caption">抓取只抬起一侧，水箱滑脱并倾倒，未装回基站。</p>
 <div class="clip-meta"><span>10.8 秒 · 1080p / 30 FPS</span><a href="videos/water_tank_install.mp4" download>下载 MP4 ↓</a></div>
 </article></div></section>

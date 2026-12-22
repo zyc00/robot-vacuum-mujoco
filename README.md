@@ -4,7 +4,13 @@
 
 这是原创的近似仿真资产，不是科沃斯厂家 CAD，也不是实物尺寸复刻。视频用于确定可见布局、动作方向和拆装关系；尺寸、质量、惯量和隐藏连接结构均为设计估计。
 
-## 双臂 YAM + 实时 RTX benchmark
+## 任务专用接触与动力学 v2
+
+新增独立的 `ContactDualYamTask`：持续按压式滚筒释放、端盖轴向卡紧与轴孔阻力、刮条按扣与导向、箱盖翻扣与密封阻力，以及带水载荷的水箱取放。策略只能通过电机控制和接触操作，不能调用 `release/latch` 切换装配状态。[机制对照图与旧动作审计](https://zyc00.github.io/robot-vacuum-mujoco/docs/contact_v2/) · [参数、测试与启动说明](docs/contact_dynamics_v2.md)。
+
+这是一版**基于机制假设的降阶模型，尚未用实物测力标定**。原有 8/10 和十条视频属于下述 v1 简化模型，不能作为新版或真实拆装的成功率。
+
+## 双臂 YAM + 实时 RTX benchmark（v1 归档）
 
 新增两台 YAM / linear_4310 夹爪、10 个维护拆装子任务，以及独立 coding-agent 评测接口。MuJoCo 以 500 Hz 做物理模拟，NVIDIA Omniverse `ovrtx` 同步实际刚体位姿并实时路径追踪；浏览器和 agent 都能获取同一场景的 RTX 画面。RTX 4090 上初测 720p HTTPS 浏览器约 29 FPS，未启用插帧。
 

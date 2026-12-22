@@ -1,5 +1,9 @@
 # Dual YAM maintenance benchmark
 
+> This document describes the archived v1 evaluator. Its 8/10 result and videos
+> use simplified fixture events. See [Contact v2](contact_dynamics_v2.md) for the
+> separate task-specific mechanical reductions, revised quality criteria and API.
+
 This benchmark couples two YAM arms in MuJoCo to a live NVIDIA Omniverse RTX
 renderer. The physics state is authoritative: the renderer receives body poses,
 and the coding agent receives images and an action API. Images are rendered from

@@ -1,0 +1,628 @@
+{
+  "purpose": "Same archived motor commands under contact-v2; not a newly adapted agent, and not physical calibration",
+  "version": "contact-v2.0",
+  "config_sha256": "e385ecc348d3dd460cf1f98ebd9fd8f406427a2bcd64d460a5bdae0ee7560fd6",
+  "new_sources": {
+    "configs/contact_dynamics_v2.json": "e385ecc348d3dd460cf1f98ebd9fd8f406427a2bcd64d460a5bdae0ee7560fd6",
+    "robot_bench/contact_dynamics.py": "624c2eb7a45c365f0fa44a7a6127b7c1a31fc23065fa3491f0a52bd552abbb41",
+    "robot_bench/dual_yam_contact.py": "89bba34d6019e53d66f09b19bdd16bde8ba210a540d1bbc154e0c1bc7daba0f6"
+  },
+  "v1_successes": 8,
+  "v2_successes": 0,
+  "episodes": [
+    {
+      "case": "scraper_remove",
+      "source_episode": 46,
+      "v1_success": true,
+      "v2_success": false,
+      "simulation_seconds": 5.250000000000088,
+      "wall_seconds": 3.25346814468503,
+      "warnings": 0,
+      "quality_failures": [],
+      "rejected_actions": [
+        {
+          "index": 5,
+          "command": "release",
+          "error": "contact-v2 has no release event: hold the physical button/clip and extract through contacts"
+        }
+      ],
+      "final_connections": {
+        "roller": {
+          "button_held": false,
+          "catch_engaged": false,
+          "socket_engaged": false,
+          "near_end_lift_m": -0.04622394473743152,
+          "socket_overlap_m": 0.04855757218051989
+        },
+        "end_cap": {
+          "engaged": true,
+          "axial_extraction_m": -0.00032402690180611117,
+          "radial_offset_m": 0.00019908265276089864,
+          "bearing_normal_load_n": 0.021148877714554412
+        },
+        "scraper": {
+          "button_held": false,
+          "catch_engaged": true,
+          "guide_engaged": true,
+          "lift_m": -2.8370498962870805e-06
+        },
+        "water_tank_lid": {
+          "catch_engaged": true,
+          "latch_angle_rad": -0.00010597382481163673,
+          "seal_gap_m": -1.4595505924510043e-06
+        },
+        "water_tank": {
+          "seal_contact": true,
+          "lift_m": -8.944418847578461e-06,
+          "water_mass_kg": 2.0
+        }
+      },
+      "peak_coupling_force_n": 24.05958232609504,
+      "max_tank_tilt_deg": 1.289169934879393e-05,
+      "max_grasp_duration_s": {
+        "roller": 0.0,
+        "end_cap": 0.0,
+        "scraper": 0.8100000000000006,
+        "water_tank": 0.0,
+        "water_tank_lid": 0.0
+      }
+    },
+    {
+      "case": "scraper_install",
+      "source_episode": 47,
+      "v1_success": true,
+      "v2_success": false,
+      "simulation_seconds": 9.450000000000202,
+      "wall_seconds": 5.435827951878309,
+      "warnings": 0,
+      "quality_failures": [],
+      "rejected_actions": [
+        {
+          "index": 11,
+          "command": "latch",
+          "error": "contact-v2 has no latch event: align, insert and physically close the catch"
+        }
+      ],
+      "final_connections": {
+        "roller": {
+          "button_held": false,
+          "catch_engaged": false,
+          "socket_engaged": false,
+          "near_end_lift_m": -0.04620757277611309,
+          "socket_overlap_m": 0.05619300321072395
+        },
+        "end_cap": {
+          "engaged": true,
+          "axial_extraction_m": -0.00023473032453512796,
+          "radial_offset_m": 0.0002478439248221865,
+          "bearing_normal_load_n": 0.3702259153734986
+        },
+        "scraper": {
+          "button_held": false,
+          "catch_engaged": false,
+          "guide_engaged": false,
+          "lift_m": -0.001537792474532007
+        },
+        "water_tank_lid": {
+          "catch_engaged": true,
+          "latch_angle_rad": -0.00010597382481210757,
+          "seal_gap_m": -1.4595505933328662e-06
+        },
+        "water_tank": {
+          "seal_contact": true,
+          "lift_m": -8.944418847578461e-06,
+          "water_mass_kg": 2.0
+        }
+      },
+      "peak_coupling_force_n": 2.654907226233799,
+      "max_tank_tilt_deg": 1.289169934879393e-05,
+      "max_grasp_duration_s": {
+        "roller": 0.0,
+        "end_cap": 0.0,
+        "scraper": 5.986000000000334,
+        "water_tank": 0.0,
+        "water_tank_lid": 0.0
+      }
+    },
+    {
+      "case": "roller_remove",
+      "source_episode": 48,
+      "v1_success": true,
+      "v2_success": false,
+      "simulation_seconds": 10.609999999999559,
+      "wall_seconds": 6.616648513823748,
+      "warnings": 0,
+      "quality_failures": [],
+      "rejected_actions": [
+        {
+          "index": 4,
+          "command": "release",
+          "error": "contact-v2 has no release event: hold the physical button/clip and extract through contacts"
+        }
+      ],
+      "final_connections": {
+        "roller": {
+          "button_held": false,
+          "catch_engaged": true,
+          "socket_engaged": true,
+          "near_end_lift_m": -0.00022098324341729425,
+          "socket_overlap_m": 0.00999783082474178
+        },
+        "end_cap": {
+          "engaged": true,
+          "axial_extraction_m": -5.24371238022427e-05,
+          "radial_offset_m": 0.0005699930692392738,
+          "bearing_normal_load_n": 0.24935598776829687
+        },
+        "scraper": {
+          "button_held": false,
+          "catch_engaged": true,
+          "guide_engaged": true,
+          "lift_m": -2.8370465939286937e-06
+        },
+        "water_tank_lid": {
+          "catch_engaged": true,
+          "latch_angle_rad": -0.0001059738248121401,
+          "seal_gap_m": -1.4595505934430478e-06
+        },
+        "water_tank": {
+          "seal_contact": true,
+          "lift_m": -8.944418847578461e-06,
+          "water_mass_kg": 2.0
+        }
+      },
+      "peak_coupling_force_n": 18.491991169319036,
+      "max_tank_tilt_deg": 1.289169934879393e-05,
+      "max_grasp_duration_s": {
+        "roller": 0.7690000000000006,
+        "end_cap": 0.0,
+        "scraper": 0.0,
+        "water_tank": 0.0,
+        "water_tank_lid": 0.0
+      }
+    },
+    {
+      "case": "roller_install",
+      "source_episode": 49,
+      "v1_success": true,
+      "v2_success": false,
+      "simulation_seconds": 10.089999999999847,
+      "wall_seconds": 6.525625552982092,
+      "warnings": 0,
+      "quality_failures": [
+        "dropped_target"
+      ],
+      "rejected_actions": [
+        {
+          "index": 13,
+          "command": "latch",
+          "error": "contact-v2 has no latch event: align, insert and physically close the catch"
+        }
+      ],
+      "final_connections": {
+        "roller": {
+          "button_held": false,
+          "catch_engaged": false,
+          "socket_engaged": false,
+          "near_end_lift_m": -0.0012056830161823462,
+          "socket_overlap_m": 0.01646768664612979
+        },
+        "end_cap": {
+          "engaged": true,
+          "axial_extraction_m": -0.00026646149159966376,
+          "radial_offset_m": 0.0004794343771456743,
+          "bearing_normal_load_n": 0.028674399307793946
+        },
+        "scraper": {
+          "button_held": false,
+          "catch_engaged": true,
+          "guide_engaged": true,
+          "lift_m": -2.8370465939286937e-06
+        },
+        "water_tank_lid": {
+          "catch_engaged": true,
+          "latch_angle_rad": -0.00010597382481212796,
+          "seal_gap_m": -1.459550593332374e-06
+        },
+        "water_tank": {
+          "seal_contact": true,
+          "lift_m": -8.944418847578461e-06,
+          "water_mass_kg": 2.0
+        }
+      },
+      "peak_coupling_force_n": 3.2689877534716762,
+      "max_tank_tilt_deg": 1.289169934879393e-05,
+      "max_grasp_duration_s": {
+        "roller": 5.199000000000071,
+        "end_cap": 0.0,
+        "scraper": 0.0,
+        "water_tank": 0.0,
+        "water_tank_lid": 0.0
+      }
+    },
+    {
+      "case": "end_cap_remove",
+      "source_episode": 50,
+      "v1_success": true,
+      "v2_success": false,
+      "simulation_seconds": 7.760000000000926,
+      "wall_seconds": 5.143947079777718,
+      "warnings": 0,
+      "quality_failures": [],
+      "rejected_actions": [
+        {
+          "index": 5,
+          "command": "release",
+          "error": "contact-v2 has no release event: hold the physical button/clip and extract through contacts"
+        }
+      ],
+      "final_connections": {
+        "roller": {
+          "button_held": false,
+          "catch_engaged": false,
+          "socket_engaged": false,
+          "near_end_lift_m": -0.046206314374152346,
+          "socket_overlap_m": 0.2439675652723382
+        },
+        "end_cap": {
+          "engaged": true,
+          "axial_extraction_m": -0.00028767107373005036,
+          "radial_offset_m": 0.00027809084688398274,
+          "bearing_normal_load_n": 0.17621329835425953
+        },
+        "scraper": {
+          "button_held": false,
+          "catch_engaged": true,
+          "guide_engaged": true,
+          "lift_m": -2.8370465939286937e-06
+        },
+        "water_tank_lid": {
+          "catch_engaged": true,
+          "latch_angle_rad": -0.00010597382481197767,
+          "seal_gap_m": -1.4595505931125647e-06
+        },
+        "water_tank": {
+          "seal_contact": true,
+          "lift_m": -8.944418847578461e-06,
+          "water_mass_kg": 2.0
+        }
+      },
+      "peak_coupling_force_n": 2.6659590832184086,
+      "max_tank_tilt_deg": 1.289169934879393e-05,
+      "max_grasp_duration_s": {
+        "roller": 4.470999999999828,
+        "end_cap": 0.0,
+        "scraper": 0.0,
+        "water_tank": 0.0,
+        "water_tank_lid": 0.0
+      }
+    },
+    {
+      "case": "end_cap_install",
+      "source_episode": 51,
+      "v1_success": true,
+      "v2_success": false,
+      "simulation_seconds": 24.070000000006434,
+      "wall_seconds": 14.63500964641571,
+      "warnings": 0,
+      "quality_failures": [],
+      "rejected_actions": [
+        {
+          "index": 33,
+          "command": "latch",
+          "error": "contact-v2 has no latch event: align, insert and physically close the catch"
+        },
+        {
+          "index": 36,
+          "command": "latch",
+          "error": "contact-v2 has no latch event: align, insert and physically close the catch"
+        },
+        {
+          "index": 39,
+          "command": "latch",
+          "error": "contact-v2 has no latch event: align, insert and physically close the catch"
+        },
+        {
+          "index": 42,
+          "command": "latch",
+          "error": "contact-v2 has no latch event: align, insert and physically close the catch"
+        },
+        {
+          "index": 45,
+          "command": "latch",
+          "error": "contact-v2 has no latch event: align, insert and physically close the catch"
+        },
+        {
+          "index": 48,
+          "command": "latch",
+          "error": "contact-v2 has no latch event: align, insert and physically close the catch"
+        },
+        {
+          "index": 51,
+          "command": "latch",
+          "error": "contact-v2 has no latch event: align, insert and physically close the catch"
+        },
+        {
+          "index": 54,
+          "command": "latch",
+          "error": "contact-v2 has no latch event: align, insert and physically close the catch"
+        },
+        {
+          "index": 57,
+          "command": "latch",
+          "error": "contact-v2 has no latch event: align, insert and physically close the catch"
+        }
+      ],
+      "final_connections": {
+        "roller": {
+          "button_held": false,
+          "catch_engaged": false,
+          "socket_engaged": false,
+          "near_end_lift_m": -0.04618335145777025,
+          "socket_overlap_m": 0.01427022163915955
+        },
+        "end_cap": {
+          "engaged": false,
+          "axial_extraction_m": 0.010524855543287762,
+          "radial_offset_m": 0.00021339102946808583,
+          "bearing_normal_load_n": 0.0
+        },
+        "scraper": {
+          "button_held": false,
+          "catch_engaged": true,
+          "guide_engaged": true,
+          "lift_m": -2.8370465939286937e-06
+        },
+        "water_tank_lid": {
+          "catch_engaged": true,
+          "latch_angle_rad": -0.00010597382481225746,
+          "seal_gap_m": -1.4595505937732305e-06
+        },
+        "water_tank": {
+          "seal_contact": true,
+          "lift_m": -8.944418847578461e-06,
+          "water_mass_kg": 2.0
+        }
+      },
+      "peak_coupling_force_n": 0.01516923222104082,
+      "max_tank_tilt_deg": 1.289169934879393e-05,
+      "max_grasp_duration_s": {
+        "roller": 0.0,
+        "end_cap": 7.8510000000009565,
+        "scraper": 0.0,
+        "water_tank": 0.0,
+        "water_tank_lid": 0.0
+      }
+    },
+    {
+      "case": "water_tank_lid_remove",
+      "source_episode": 52,
+      "v1_success": true,
+      "v2_success": false,
+      "simulation_seconds": 13.899999999997736,
+      "wall_seconds": 7.727134320884943,
+      "warnings": 0,
+      "quality_failures": [
+        "dropped_target"
+      ],
+      "rejected_actions": [
+        {
+          "index": 10,
+          "command": "release",
+          "error": "contact-v2 has no release event: hold the physical button/clip and extract through contacts"
+        }
+      ],
+      "final_connections": {
+        "roller": {
+          "button_held": false,
+          "catch_engaged": true,
+          "socket_engaged": true,
+          "near_end_lift_m": -0.00021900622504317235,
+          "socket_overlap_m": 0.010006259654723534
+        },
+        "end_cap": {
+          "engaged": true,
+          "axial_extraction_m": -6.568570617187607e-05,
+          "radial_offset_m": 0.0005738691368678026,
+          "bearing_normal_load_n": 0.2923543889663449
+        },
+        "scraper": {
+          "button_held": false,
+          "catch_engaged": true,
+          "guide_engaged": true,
+          "lift_m": -2.8370465939286937e-06
+        },
+        "water_tank_lid": {
+          "catch_engaged": false,
+          "latch_angle_rad": 1.0713689755425968,
+          "seal_gap_m": -0.07769173271810614
+        },
+        "water_tank": {
+          "seal_contact": false,
+          "lift_m": -0.1450098363311093,
+          "water_mass_kg": 2.0
+        }
+      },
+      "peak_coupling_force_n": 2.5500231778654,
+      "max_tank_tilt_deg": 0.01931524178800608,
+      "max_grasp_duration_s": {
+        "roller": 0.0,
+        "end_cap": 0.0,
+        "scraper": 0.0,
+        "water_tank": 0.0,
+        "water_tank_lid": 2.050999999999885
+      }
+    },
+    {
+      "case": "water_tank_lid_install",
+      "source_episode": 53,
+      "v1_success": true,
+      "v2_success": false,
+      "simulation_seconds": 13.72999999999783,
+      "wall_seconds": 6.7898521684110165,
+      "warnings": 0,
+      "quality_failures": [],
+      "rejected_actions": [
+        {
+          "index": 22,
+          "command": "latch",
+          "error": "contact-v2 has no latch event: align, insert and physically close the catch"
+        }
+      ],
+      "final_connections": {
+        "roller": {
+          "button_held": false,
+          "catch_engaged": true,
+          "socket_engaged": true,
+          "near_end_lift_m": -0.00021745576267656608,
+          "socket_overlap_m": 0.01003012432593133
+        },
+        "end_cap": {
+          "engaged": true,
+          "axial_extraction_m": -2.8500992244876793e-05,
+          "radial_offset_m": 0.0005829847615926475,
+          "bearing_normal_load_n": 0.41348578321652485
+        },
+        "scraper": {
+          "button_held": false,
+          "catch_engaged": true,
+          "guide_engaged": true,
+          "lift_m": -2.8370465939286937e-06
+        },
+        "water_tank_lid": {
+          "catch_engaged": false,
+          "latch_angle_rad": 0.017632314882410235,
+          "seal_gap_m": -0.14258760973462634
+        },
+        "water_tank": {
+          "seal_contact": false,
+          "lift_m": -0.1450109999375292,
+          "water_mass_kg": 2.0
+        }
+      },
+      "peak_coupling_force_n": 2.692624645097615,
+      "max_tank_tilt_deg": 0.0022867295536272004,
+      "max_grasp_duration_s": {
+        "roller": 0.0,
+        "end_cap": 0.0,
+        "scraper": 0.0,
+        "water_tank": 1.659999999999928,
+        "water_tank_lid": 0.2820000000000002
+      }
+    },
+    {
+      "case": "water_tank_remove",
+      "source_episode": 54,
+      "v1_success": false,
+      "v2_success": false,
+      "simulation_seconds": 7.100000000000706,
+      "wall_seconds": 4.275520343333483,
+      "warnings": 0,
+      "quality_failures": [],
+      "rejected_actions": [
+        {
+          "index": 5,
+          "command": "release",
+          "error": "contact-v2 has no release event: hold the physical button/clip and extract through contacts"
+        }
+      ],
+      "final_connections": {
+        "roller": {
+          "button_held": false,
+          "catch_engaged": true,
+          "socket_engaged": true,
+          "near_end_lift_m": -0.000220473835249424,
+          "socket_overlap_m": 0.01001256406909858
+        },
+        "end_cap": {
+          "engaged": true,
+          "axial_extraction_m": -0.00017009098719786332,
+          "radial_offset_m": 0.0005800088283660512,
+          "bearing_normal_load_n": 0.3680728042785023
+        },
+        "scraper": {
+          "button_held": false,
+          "catch_engaged": true,
+          "guide_engaged": true,
+          "lift_m": -2.8370465939286937e-06
+        },
+        "water_tank_lid": {
+          "catch_engaged": true,
+          "latch_angle_rad": -0.00010597384069113269,
+          "seal_gap_m": -1.4595896824376107e-06
+        },
+        "water_tank": {
+          "seal_contact": true,
+          "lift_m": -8.944418847467439e-06,
+          "water_mass_kg": 2.0
+        }
+      },
+      "peak_coupling_force_n": 2.630656104164523,
+      "max_tank_tilt_deg": 0.0006214000149110443,
+      "max_grasp_duration_s": {
+        "roller": 0.0,
+        "end_cap": 0.0,
+        "scraper": 0.0,
+        "water_tank": 0.0,
+        "water_tank_lid": 0.0
+      }
+    },
+    {
+      "case": "water_tank_install",
+      "source_episode": 55,
+      "v1_success": false,
+      "v2_success": false,
+      "simulation_seconds": 9.20000000000034,
+      "wall_seconds": 5.521226774901152,
+      "warnings": 0,
+      "quality_failures": [],
+      "rejected_actions": [
+        {
+          "index": 10,
+          "command": "latch",
+          "error": "contact-v2 has no latch event: align, insert and physically close the catch"
+        }
+      ],
+      "final_connections": {
+        "roller": {
+          "button_held": false,
+          "catch_engaged": true,
+          "socket_engaged": true,
+          "near_end_lift_m": -0.0002209331300866979,
+          "socket_overlap_m": 0.009996089660564497
+        },
+        "end_cap": {
+          "engaged": true,
+          "axial_extraction_m": -0.0002434000993258468,
+          "radial_offset_m": 0.0005698311890853121,
+          "bearing_normal_load_n": 0.24998207344481513
+        },
+        "scraper": {
+          "button_held": false,
+          "catch_engaged": true,
+          "guide_engaged": true,
+          "lift_m": -2.8370465939286937e-06
+        },
+        "water_tank_lid": {
+          "catch_engaged": true,
+          "latch_angle_rad": -0.00010597371470674784,
+          "seal_gap_m": -1.459573585588155e-06
+        },
+        "water_tank": {
+          "seal_contact": false,
+          "lift_m": -0.14501032401274716,
+          "water_mass_kg": 2.0
+        }
+      },
+      "peak_coupling_force_n": 9.217401113398292,
+      "max_tank_tilt_deg": 5.877164373405682,
+      "max_grasp_duration_s": {
+        "roller": 0.0,
+        "end_cap": 0.0,
+        "scraper": 0.0,
+        "water_tank": 0.0,
+        "water_tank_lid": 0.8590000000000007
+      }
+    }
+  ]
+}
