@@ -1,0 +1,34 @@
+1.4 [-0.359   -0.29     0.41973] []
+1.75 [-0.359   -0.29     0.41973] []
+2.67 [-0.359   -0.29     0.41973] []
+2.97 [-0.359   -0.29     0.41973] []
+3.52 [-0.35898 -0.29042  0.41974] [('roller', 'left_left_finger'), ('roller', 'left_left_pad'), ('roller', 'left_right_finger'), ('roller', 'left_right_pad')]
+release end_cap mounted False
+3.88 [-0.35338 -0.28999  0.41985] [('roller', 'left_left_finger'), ('roller', 'left_left_pad'), ('roller', 'left_right_finger'), ('roller', 'left_right_pad')]
+[-2.136e-01 -2.903e-01  4.198e-01  9.999e-01  9.700e-03 -2.000e-04
+ -4.100e-03]
+4.24 [-0.33894 -0.28729  0.41992] [('roller', 'left_left_finger'), ('roller', 'left_left_pad'), ('roller', 'left_right_finger'), ('roller', 'left_right_pad')]
+[-1.934e-01 -2.885e-01  4.198e-01  9.999e-01  1.290e-02 -1.000e-04
+ -6.400e-03]
+4.6 [-0.32297 -0.28519  0.41984] [('roller', 'left_left_finger'), ('roller', 'left_left_pad'), ('roller', 'left_right_finger'), ('roller', 'left_right_pad')]
+[-1.700e-01 -2.880e-01  4.198e-01  9.999e-01  1.320e-02 -1.000e-04
+ -7.100e-03]
+4.96 [-0.30614 -0.28548  0.41992] [('roller', 'left_left_finger'), ('roller', 'left_left_pad'), ('roller', 'left_right_finger'), ('roller', 'left_right_pad')]
+[-1.460e-01 -2.883e-01  4.198e-01  9.999e-01  1.100e-02 -1.000e-04
+ -7.100e-03]
+5.32 [-0.30577 -0.28136  0.41994] [('roller', 'left_left_finger'), ('roller', 'left_left_pad'), ('roller', 'left_right_finger'), ('roller', 'left_right_pad')]
+[-0.1239 -0.2889  0.4198  0.9999  0.0088 -0.     -0.0066]
+5.68 [-0.30477 -0.27721  0.41994] [('roller', 'left_left_finger'), ('roller', 'left_left_pad'), ('roller', 'left_right_finger'), ('roller', 'left_right_pad')]
+[-1.015e-01 -2.891e-01  4.198e-01  1.000e+00  7.500e-03 -1.000e-04
+ -6.100e-03]
+6.04 [-0.30304 -0.27301  0.41994] [('roller', 'left_left_finger'), ('roller', 'left_left_pad'), ('roller', 'left_right_finger'), ('roller', 'left_right_pad')]
+[-7.920e-02 -2.891e-01  4.198e-01  1.000e+00  6.700e-03 -3.000e-04
+ -5.600e-03]
+6.4 [-0.30057 -0.26906  0.41994] [('roller', 'left_left_finger'), ('roller', 'left_left_pad'), ('roller', 'left_right_finger'), ('roller', 'left_right_pad')]
+[-5.730e-02 -2.891e-01  4.198e-01  1.000e+00  5.900e-03 -1.000e-04
+ -5.200e-03]
+6.76 [-0.29781 -0.26588  0.41994] [('roller', 'left_left_finger'), ('roller', 'left_left_pad'), ('roller', 'left_right_finger'), ('roller', 'left_right_pad')]
+[-3.510e-02 -2.890e-01  4.198e-01  1.000e+00  5.500e-03 -2.000e-04
+ -5.000e-03]
+7.76 [-0.28915 -0.26004  0.41994] [('roller', 'left_left_finger'), ('roller', 'left_left_pad'), ('roller', 'left_right_finger'), ('roller', 'left_right_pad')]
+{'case': 'end_cap_remove', 'episode': 50, 'success': True, 'simulation_seconds': 7.759999999999367, 'warnings': 0}

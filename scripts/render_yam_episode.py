@@ -12,6 +12,7 @@ from PIL import Image
 
 from robot_bench.dual_yam import DualYamTask
 from robot_bench.rtx_renderer import RTXRenderer
+from robot_bench.rtx_scene import camera_matrix
 
 
 def main():
@@ -27,6 +28,11 @@ def main():
     task.reset_case(expected['case'])
     renderer = RTXRenderer(task, args.output.parent / 'runtime', 1280, 720)
     renderer.set_view(args.view)
+    # Elevated task cameras keep wrist housings from occluding table contacts.
+    if args.view == 'roller':
+        renderer.camera = camera_matrix((-.25, -.48, 1.4), (-.25, -.26, .43))
+    elif args.view == 'tank':
+        renderer.camera = camera_matrix((.27, -.42, 1.45), (.27, -.19, .47))
     for _ in range(60):
         renderer.render()
     video = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo',

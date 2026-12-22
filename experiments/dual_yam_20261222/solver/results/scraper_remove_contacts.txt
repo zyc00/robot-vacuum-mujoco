@@ -1,0 +1,9 @@
+1.5 [-0.25  -0.083  0.473] []
+1.9 [-0.25  -0.083  0.473] []
+2.6 [-0.25  -0.083  0.473] []
+2.9 [-0.25  -0.083  0.473] [('chassis', 'left_right_pad')]
+3.4 [-0.25    -0.08292  0.47304] [('chassis', 'left_right_pad'), ('scraper', 'left_left_finger'), ('scraper', 'left_left_pad'), ('scraper', 'left_right_finger'), ('scraper', 'left_right_pad')]
+release scraper mounted False
+4.25 [-0.25005 -0.08247  0.55369] [('scraper', 'left_left_finger'), ('scraper', 'left_left_pad'), ('scraper', 'left_right_finger'), ('scraper', 'left_right_pad')]
+5.25 [-0.24985 -0.08121  0.56031] [('scraper', 'left_left_finger'), ('scraper', 'left_left_pad'), ('scraper', 'left_right_finger'), ('scraper', 'left_right_pad')]
+{'case': 'scraper_remove', 'episode': 46, 'success': True, 'simulation_seconds': 5.249999999999644, 'warnings': 0}

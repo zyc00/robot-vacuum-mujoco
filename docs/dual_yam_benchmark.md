@@ -5,6 +5,10 @@ renderer. The physics state is authoritative: the renderer receives body poses,
 and the coding agent receives images and an action API. Images are rendered from
 the actual simulation, not generated or interpolated video.
 
+The first isolated coding-agent run completed **8/10** cases in its final sweep.
+See the [experiment report and replayable action logs](../experiments/dual_yam_20261222/README.md)
+and [RTX videos](https://zyc00.github.io/robot-vacuum-mujoco/docs/dual_yam/).
+
 The YAM / linear_4310 model is from
 [MuJoCo Menagerie](https://github.com/google-deepmind/mujoco_menagerie/tree/c78175e250ba36b0c131b8886bdce64eb77bb22a/i2rt_yam),
 under its included MIT license. The upstream joint ranges, motor gains, force
@@ -132,6 +136,29 @@ PYTHONPATH=. .venv/bin/python scripts/replay_yam.py .cache/yam-rtx-evaluation
 This verifies evaluator/asset hashes, the success outcome, and final part poses.
 For a new experiment, use a fresh output directory and an unused service port;
 do not change evaluator sources or assets while a scored run is active.
+
+Inspect collateral tank tipping separately from the frozen primary score:
+
+```bash
+PYTHONPATH=. .venv/bin/python scripts/audit_yam_rollouts.py .cache/yam-rtx-evaluation
+```
+
+The diagnostic reports tank tilt from the 20 Hz trajectory and flags excursions
+above 20 degrees. This is a handling-quality diagnostic, not a simulated spill
+measurement. The current primary removal predicate does not require the parent
+tank to remain upright, so a successful score alone is not sufficient evidence of
+good handling. Both outcomes should be reported.
+
+To make a shareable RTX video, replay a recorded episode after the live agent run
+has finished. This re-simulates the saved motor actions; it does not animate saved
+object poses. Avoid running a second renderer during a live FPS measurement.
+
+```bash
+PYTHONPATH=. NVIDIA_OMNIVERSE_PRODUCT_TELEMETRY_DISABLED=1 \
+  .venv-rtx/bin/python scripts/render_yam_episode.py \
+  .cache/yam-rtx-evaluation/024_water_tank_lid_remove \
+  --output .cache/replays/lid_remove.mp4 --view overview
+```
 
 ## Validation
 

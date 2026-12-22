@@ -1,0 +1,15 @@
+1.4 [-0.2     -0.24     0.39999] []
+1.8 [-0.2     -0.24     0.39999] []
+2.8 [-0.2     -0.24     0.39999] []
+3.15 [-0.2     -0.24     0.39999] [('chassis', 'left_left_finger')]
+3.75 [-0.20014 -0.23887  0.40006] [('scraper', 'left_left_finger'), ('scraper', 'left_left_pad'), ('scraper', 'left_right_finger'), ('scraper', 'left_right_pad')]
+4.75 [-0.20225 -0.24252  0.51026] [('scraper', 'left_left_finger'), ('scraper', 'left_left_pad'), ('scraper', 'left_right_finger'), ('scraper', 'left_right_pad')]
+5.1 [-0.20071 -0.24149  0.51716] [('scraper', 'left_left_finger'), ('scraper', 'left_left_pad'), ('scraper', 'left_right_finger'), ('scraper', 'left_right_pad')]
+6.6 [-0.2429  -0.09172  0.51512] [('scraper', 'left_left_finger'), ('scraper', 'left_left_pad'), ('scraper', 'left_right_finger'), ('scraper', 'left_right_pad')]
+7.1 [-0.24832 -0.08444  0.51355] [('scraper', 'left_left_finger'), ('scraper', 'left_left_pad'), ('scraper', 'left_right_finger'), ('scraper', 'left_right_pad')]
+{'pose': [-0.24832190439050844, -0.08443743662247453, 0.5135532108033041, 0.9864455001244882, 0.006467915162414529, -0.16342155416266396, 0.013298007093545089], 'mounted': False, 'removed': False, 'position_error_m': 0.040613361537497006, 'orientation_error_rad': 0.32966931048233516, 'linear_speed_m_s': 0.00041373753901282397, 'angular_speed_rad_s': 0.021315658282819745}
+7.95 [-0.25049 -0.08074  0.4739 ] [('scraper', 'left_left_finger'), ('scraper', 'left_left_pad'), ('scraper', 'left_right_finger'), ('scraper', 'left_right_pad')]
+8.45 [-0.25062 -0.08083  0.47306] [('scraper', 'left_left_finger'), ('scraper', 'left_left_pad'), ('scraper', 'left_right_finger'), ('scraper', 'left_right_pad')]
+latch scraper mounted True
+9.45 [-0.25  -0.083  0.473] [('scraper', 'left_left_finger'), ('scraper', 'left_left_pad'), ('scraper', 'left_right_finger'), ('scraper', 'left_right_pad')]
+{'case': 'scraper_install', 'episode': 47, 'success': True, 'simulation_seconds': 9.449999999999825, 'warnings': 0}

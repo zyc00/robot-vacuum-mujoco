@@ -1,0 +1,9 @@
+{
+  "case": "end_cap_install",
+  "source_episode": 51,
+  "recorded_success": true,
+  "replay_success": true,
+  "frames": 723,
+  "simulation_seconds": 24.06999999999754,
+  "kind": "RTX rendering of an independent physics/action replay, plus 1 s final still"
+}

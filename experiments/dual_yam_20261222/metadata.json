@@ -1,0 +1,48 @@
+{
+  "date_utc": "2026-12-22",
+  "benchmark_commit": "13081a6df5d2d4179ac4e78c5af048f62d249a61",
+  "agent_thread_id": "01a29d4c-1c2d-7413-9fc5-3009d5279f0e",
+  "cli_version": "0.170.0",
+  "model_selection": "CLI default; no explicit model override",
+  "start_utc": "2026-12-22T10:28:46.522469+00:00",
+  "end_utc": "2026-12-22T10:48:01.849797+00:00",
+  "wall_seconds": 1155.3273277282715,
+  "returncode": 0,
+  "agent_episodes": 58,
+  "development_episodes": 48,
+  "final_sweep_episodes": [
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55
+  ],
+  "excluded_host_smoke_episode": 1,
+  "post_sweep_development_episodes": [
+    56,
+    57,
+    58,
+    59
+  ],
+  "controller_sha256": "6acd7943bc833ffc4cab6d7336b7ab0d0b77029dda33dbc67f0079cb4baa97cd",
+  "controller_unchanged_from_early_sweep_snapshot": true,
+  "state_access": "privileged poses, contacts, joints, sites plus RTX RGB",
+  "initial_conditions": "one deterministic reset per focused case; not randomized",
+  "isolation": {
+    "evaluator_write_blocked": true,
+    "error": "Read-only file system",
+    "visible_processes": 2
+  },
+  "usage": {
+    "input_tokens": 14835902,
+    "cached_input_tokens": 14695275,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 21300,
+    "reasoning_output_tokens": 3578
+  }
+}

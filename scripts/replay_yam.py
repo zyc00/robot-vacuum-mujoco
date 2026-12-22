@@ -41,15 +41,22 @@ def replay(directory):
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('run', type=Path)
+    p.add_argument('--output', type=Path, help='Optional verification report destination')
     args = p.parse_args()
     hashes = json.loads((args.run / 'source_hashes.json').read_text())
     changed = [name for name, digest in hashes.items()
                if hashlib.sha256((ROOT / name).read_bytes()).hexdigest() != digest]
-    results = [replay(path.parent) for path in sorted(args.run.glob('*/result.json'))]
+    episode_root = args.run / 'episodes' if (args.run / 'episodes').is_dir() else args.run
+    paths = sorted(episode_root.glob('*/result.json'))
+    if not paths:
+        p.error('No completed episode records found')
+    results = [replay(path.parent) for path in paths]
     report = {'source_unchanged': not changed, 'changed_files': changed, 'episodes': results,
               'all_outcomes_match': all(r['outcome_matches'] and r['max_part_pose_error'] < 1e-6
                                         for r in results)}
-    (args.run / 'replay_verification.json').write_text(json.dumps(report, indent=2))
+    output = args.output or args.run / 'replay_verification.json'
+    output.parent.mkdir(parents=True, exist_ok=True)
+    output.write_text(json.dumps(report, indent=2))
     print(json.dumps(report, indent=2))
     if changed or not report['all_outcomes_match']:
         raise SystemExit(1)

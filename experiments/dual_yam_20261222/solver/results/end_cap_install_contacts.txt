@@ -1,0 +1,83 @@
+2.0 [-0.40452 -0.22266  0.41994] []
+2.35 [-0.40333 -0.22477  0.41994] []
+3.1 [-0.40141 -0.2275   0.41994] []
+3.5 [-0.40121 -0.22775  0.41994] []
+4.9 [-0.40499 -0.22169  0.41994] []
+5.28 [-0.40583 -0.21962  0.41994] []
+6.13 [-0.40713 -0.21477  0.41994] []
+6.41 [-0.40736 -0.2131   0.41994] []
+6.96 [-0.40731 -0.21088  0.42001] [('end_cap', 'left_left_finger'), ('end_cap', 'left_left_pad'), ('end_cap', 'left_right_finger'), ('end_cap', 'left_right_pad')]
+7.71 [-0.40636 -0.21153  0.47831] [('end_cap', 'left_left_finger'), ('end_cap', 'left_left_pad'), ('end_cap', 'left_right_finger'), ('end_cap', 'left_right_pad')]
+9.06 [-0.40108 -0.29143  0.44938] [('end_cap', 'left_left_finger'), ('end_cap', 'left_left_pad'), ('end_cap', 'left_right_finger'), ('end_cap', 'left_right_pad')]
+9.56 [-0.39866 -0.29166  0.44958] [('end_cap', 'left_left_finger'), ('end_cap', 'left_left_pad'), ('end_cap', 'left_right_finger'), ('end_cap', 'left_right_pad')]
+10.21 [-0.39184 -0.2912   0.42571] [('end_cap', 'left_left_finger'), ('end_cap', 'left_left_pad'), ('end_cap', 'left_right_finger'), ('end_cap', 'left_right_pad')]
+10.61 [-0.38975 -0.29121  0.42381] [('end_cap', 'left_left_finger'), ('end_cap', 'left_left_pad'), ('end_cap', 'left_right_finger'), ('end_cap', 'left_right_pad')]
+11.01 [-0.38862 -0.2886   0.42082] [('end_cap', 'left_left_finger'), ('end_cap', 'left_left_pad'), ('end_cap', 'left_right_finger'), ('end_cap', 'left_right_pad'), ('world', 'left_wrist_camera')]
+11.26 [-0.3896  -0.29     0.42207] [('end_cap', 'left_left_finger'), ('end_cap', 'left_left_pad'), ('end_cap', 'left_right_finger'), ('end_cap', 'left_right_pad'), ('world', 'left_wrist_camera')]
+[-0.3896  -0.29     0.42207  0.99971  0.01711  0.01125  0.0128 ] [-0.22    -0.29     0.41979  1.       0.       0.       0.     ]
+11.66 [-0.38814 -0.29007  0.4203 ] [('end_cap', 'left_left_finger'), ('end_cap', 'left_left_pad'), ('end_cap', 'left_right_finger'), ('end_cap', 'left_right_pad'), ('world', 'left_wrist_camera')]
+11.91 [-0.38687 -0.28961  0.42025] [('end_cap', 'left_left_finger'), ('end_cap', 'left_left_pad'), ('end_cap', 'left_right_finger'), ('end_cap', 'left_right_pad'), ('world', 'left_wrist_camera')]
+[-0.38687 -0.28961  0.42025  0.99921  0.02278  0.03259  0.00162] [-0.22    -0.29     0.41979  1.       0.       0.       0.     ]
+12.36 [-0.38667 -0.28938  0.42039] [('end_cap', 'left_left_finger'), ('end_cap', 'left_left_pad'), ('end_cap', 'left_right_finger'), ('end_cap', 'left_right_pad'), ('roller', 'right_left_finger'), ('world', 'left_wrist_camera')]
+12.61 [-0.38676 -0.28934  0.42046] [('end_cap', 'left_left_finger'), ('end_cap', 'left_left_pad'), ('end_cap', 'left_right_finger'), ('end_cap', 'left_right_pad'), ('roller', 'right_left_finger'), ('world', 'left_wrist_camera')]
+[-0.38676 -0.28934  0.42046  0.99883  0.0251   0.04124 -0.00135] [-2.2968e-01 -2.8967e-01  4.1979e-01  9.9997e-01  4.7700e-03  3.0000e-05
+  6.0300e-03]
+13.06 [-0.38744 -0.2893   0.42066] [('end_cap', 'left_left_finger'), ('end_cap', 'left_left_pad'), ('end_cap', 'left_right_finger'), ('end_cap', 'left_right_pad'), ('right_left_pad', 'right_right_pad'), ('roller', 'right_left_finger'), ('world', 'left_wrist_camera')]
+13.31 [-0.38801 -0.28925  0.42083] [('end_cap', 'left_left_finger'), ('end_cap', 'left_left_pad'), ('end_cap', 'left_right_finger'), ('end_cap', 'left_right_pad'), ('right_left_pad', 'right_right_pad'), ('roller', 'right_left_finger'), ('world', 'left_wrist_camera')]
+[-0.38801 -0.28925  0.42083  0.99789  0.02744  0.05568 -0.01883] [-2.3144e-01 -2.8918e-01  4.1979e-01  9.9996e-01 -7.2300e-03 -3.0000e-05
+  6.0300e-03]
+13.76 [-0.39283 -0.28698  0.41985] [('end_cap', 'left_left_finger'), ('end_cap', 'left_left_pad'), ('end_cap', 'left_right_finger'), ('end_cap', 'left_right_pad'), ('right_left_pad', 'right_right_pad'), ('roller', 'left_right_finger'), ('roller', 'left_right_pad'), ('roller', 'right_left_finger')]
+14.01 [-0.39415 -0.28636  0.41967] [('end_cap', 'left_left_finger'), ('end_cap', 'left_left_pad'), ('end_cap', 'left_right_finger'), ('end_cap', 'left_right_pad'), ('right_left_pad', 'right_right_pad'), ('roller', 'left_right_finger'), ('roller', 'left_right_pad'), ('roller', 'right_left_finger')]
+[-0.39415 -0.28636  0.41967  0.99784  0.02736  0.01171 -0.05855] [-2.4546e-01 -2.8786e-01  4.1979e-01  9.9978e-01 -2.0910e-02 -2.0000e-05
+  2.4300e-03]
+14.36 [-0.39423 -0.28631  0.41974] [('end_cap', 'left_left_finger'), ('end_cap', 'left_left_pad'), ('end_cap', 'left_right_finger'), ('end_cap', 'left_right_pad'), ('roller', 'left_right_finger'), ('roller', 'right_left_finger')]
+14.76 [-0.39201 -0.28529  0.41985] [('roller', 'right_left_finger')]
+15.51 [-0.39218 -0.2851   0.41985] [('roller', 'right_left_finger')]
+15.91 [-0.39232 -0.28516  0.41985] [('roller', 'right_left_finger')]
+17.36 [-0.39281 -0.28545  0.41985] [('roller', 'right_left_finger')]
+17.76 [-0.39292 -0.28553  0.41985] [('roller', 'right_left_finger')]
+18.21 [-0.39305 -0.28562  0.41985] [('roller', 'right_left_finger')]
+18.46 [-0.39312 -0.28567  0.41985] [('roller', 'right_left_finger')]
+[-0.39312 -0.28567  0.41985  0.9969  -0.01385  0.02997 -0.07136] [-2.4591e-01 -2.8940e-01  4.1980e-01  9.9996e-01  8.7200e-03 -1.0000e-05
+ -4.0000e-04]
+Guard declined end_cap: position_error_m=0.0089785 exceeds 0.003
+18.91 [-0.38662 -0.28974  0.41998] [('end_cap', 'left_right_finger'), ('roller', 'right_left_finger')]
+19.16 [-0.3849  -0.29004  0.42003] [('end_cap', 'left_right_finger'), ('roller', 'right_left_finger')]
+[-0.3849  -0.29004  0.42003  0.98926 -0.1418   0.03122  0.01673] [-2.4606e-01 -2.8944e-01  4.1980e-01  9.9996e-01  8.6600e-03 -2.0000e-05
+ -4.4000e-04]
+Guard declined end_cap: orientation_error_rad=0.3103 exceeds 0.10472
+19.61 [-0.38408 -0.28917  0.42023] [('end_cap', 'left_right_finger'), ('left_left_pad', 'left_right_pad'), ('roller', 'right_left_finger')]
+19.86 [-0.38316 -0.28909  0.41984] [('end_cap', 'left_right_finger'), ('left_left_pad', 'left_right_pad'), ('roller', 'right_left_finger')]
+[-0.38316 -0.28909  0.41984  0.99198 -0.12475  0.02011  0.00174] [-2.4543e-01 -2.8948e-01  4.1979e-01  9.9996e-01  8.6000e-03  0.0000e+00
+ -5.0000e-04]
+Guard declined end_cap: orientation_error_rad=0.27039 exceeds 0.10472
+20.11 [-0.38333 -0.29052  0.42002] [('end_cap', 'left_right_finger'), ('left_left_pad', 'left_right_pad'), ('roller', 'right_left_finger')]
+20.36 [-0.38311 -0.29107  0.4199 ] [('end_cap', 'left_right_finger'), ('left_left_pad', 'left_right_pad'), ('roller', 'right_left_finger')]
+[-0.38311 -0.29107  0.4199   0.99502 -0.09523  0.02883  0.00551] [-2.4504e-01 -2.9082e-01  4.1982e-01  9.9951e-01  3.1380e-02  6.0000e-05
+  1.8700e-03]
+Guard declined end_cap: orientation_error_rad=0.26009 exceeds 0.10472
+20.61 [-0.38298 -0.29236  0.41986] [('end_cap', 'left_right_finger'), ('left_left_pad', 'left_right_pad'), ('roller', 'right_left_finger')]
+20.86 [-0.38286 -0.29286  0.41981] [('end_cap', 'left_right_finger'), ('left_left_pad', 'left_right_pad'), ('roller', 'right_left_finger')]
+[-0.38286 -0.29286  0.41981  0.99782 -0.05962  0.02707  0.00821] [-2.4485e-01 -2.9208e-01  4.1982e-01  9.9819e-01  6.0030e-02  2.1000e-04
+  3.2600e-03]
+Guard declined end_cap: orientation_error_rad=0.24562 exceeds 0.10472
+21.11 [-0.38275 -0.29427  0.41984] [('end_cap', 'left_right_finger'), ('left_left_pad', 'left_right_pad'), ('roller', 'right_left_finger')]
+21.36 [-0.38263 -0.29492  0.41978] [('end_cap', 'left_right_finger'), ('left_left_pad', 'left_right_pad'), ('roller', 'right_left_finger')]
+[-0.38263 -0.29492  0.41978  0.99945 -0.01759  0.0264   0.00965] [-2.4466e-01 -2.9349e-01  4.1980e-01  9.9622e-01  8.6670e-02  5.4000e-04
+  6.0900e-03]
+Guard declined end_cap: orientation_error_rad=0.21513 exceeds 0.10472
+21.68 [-0.38219 -0.29476  0.41977] [('end_cap', 'left_right_finger'), ('left_left_pad', 'left_right_pad'), ('roller', 'right_left_finger')]
+21.93 [-0.38194 -0.29496  0.41972] [('end_cap', 'left_right_finger'), ('left_left_pad', 'left_right_pad'), ('roller', 'right_left_finger')]
+[-0.38194 -0.29496  0.41972  0.9987  -0.04256  0.0246   0.01378] [-2.4406e-01 -2.9108e-01  4.1979e-01  9.9986e-01 -1.5900e-03 -2.0000e-05
+  1.6590e-02]
+Guard declined end_cap: collision penetration 0.00021069 m exceeds 0.0002
+22.25 [-0.38168 -0.29498  0.41972] [('end_cap', 'left_right_finger'), ('left_left_pad', 'left_right_pad'), ('roller', 'right_left_finger')]
+22.5 [-0.38152 -0.29496  0.41972] [('end_cap', 'left_right_finger'), ('left_left_pad', 'left_right_pad'), ('roller', 'right_left_finger')]
+[-0.38152 -0.29496  0.41972  0.99722 -0.06832  0.02279  0.0191 ] [-0.24372 -0.28989  0.41982  0.99834 -0.05367 -0.00112  0.02104]
+Guard declined end_cap: collision penetration 0.00020382 m exceeds 0.0002
+22.82 [-0.38142 -0.29509  0.41971] [('end_cap', 'left_right_finger'), ('left_left_pad', 'left_right_pad'), ('roller', 'right_left_finger')]
+23.07 [-0.38135 -0.29503  0.41971] [('chassis', 'right_wrist_camera'), ('end_cap', 'left_right_finger'), ('left_left_pad', 'left_right_pad'), ('roller', 'right_left_finger')]
+[-0.38135 -0.29503  0.41971  0.99692 -0.0724   0.02267  0.01994] [-0.24356 -0.28972  0.41982  0.99808 -0.05806 -0.00125  0.02147]
+latch end_cap mounted True
+24.07 [-0.38164 -0.29531  0.41965] [('chassis', 'right_wrist_camera'), ('end_cap', 'left_right_finger'), ('left_left_pad', 'left_right_pad'), ('roller', 'right_left_finger')]
+{'case': 'end_cap_install', 'episode': 51, 'success': True, 'simulation_seconds': 24.06999999999754, 'warnings': 0}

@@ -1,0 +1,12 @@
+2.1 [ 0.1     -0.2      0.39999] []
+2.65 [ 0.1     -0.2      0.39999] []
+3.3 [ 0.1     -0.2      0.39999] []
+3.65 [ 0.1     -0.2      0.39999] []
+4.25 [ 0.1     -0.19999  0.39999] [('water_tank_lid', 'right_left_finger'), ('water_tank_lid', 'right_left_pad'), ('water_tank_lid', 'right_right_finger'), ('water_tank_lid', 'right_right_pad')]
+5.1 [ 0.08864 -0.23707  0.42856] [('water_tank_lid', 'right_left_finger'), ('water_tank_lid', 'right_left_pad'), ('water_tank_lid', 'right_right_finger')]
+5.5 [ 0.08644 -0.24217  0.43148] [('water_tank', 'right_left_pad'), ('water_tank_lid', 'right_left_finger'), ('water_tank_lid', 'right_left_pad'), ('water_tank_lid', 'right_right_finger')]
+6.85 [ 0.04804 -0.30787  0.48825] [('water_tank', 'right_left_pad'), ('water_tank_lid', 'right_left_finger'), ('water_tank_lid', 'right_left_pad'), ('water_tank_lid', 'right_right_pad')]
+8.2 [ 0.09917 -0.17492  0.53051] [('right_left_pad', 'right_right_pad')]
+Guard declined water_tank: position_error_m=0.4304 exceeds 0.003
+9.2 [ 0.09966 -0.18422  0.51747] [('right_left_pad', 'right_right_pad')]
+{'case': 'water_tank_install', 'episode': 55, 'success': False, 'simulation_seconds': 9.199999999999742, 'warnings': 0}

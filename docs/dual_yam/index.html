@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>双臂 YAM · 实时 RTX 与 agent 测试</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#111717;color:#edf0eb;font:16px/1.7 system-ui,sans-serif}main{max-width:1200px;margin:auto;padding:28px}a{color:#a6d3c0;text-underline-offset:4px}nav{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}h1{font-size:clamp(26px,4vw,40px);line-height:1.25;font-weight:550;margin-top:36px}h2{font-size:22px;font-weight:550;margin-top:36px}p{max-width:950px}.muted,figcaption{color:#aab8b0}.metrics{display:flex;gap:36px;flex-wrap:wrap;padding:18px 0}.metrics strong{display:block;font-size:30px;font-weight:550}.metrics span{color:#aab8b0;font-size:14px}figure{margin:24px 0}video,img{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:10px;background:#25302d}figcaption{padding:10px 0;font-size:14px}table{border-collapse:collapse;width:100%;max-width:720px}td,th{text-align:left;padding:10px;border-bottom:1px solid #35433d}.pass{color:#aed9bc}.fail{color:#edc298}footer{margin-top:40px;border-top:1px solid #35433d;padding:20px 0;font-size:14px}@media(max-width:600px){main{padding:16px}.metrics{gap:24px}}
+</style>
+<main>
+<nav><a href="../../">← 模型与材质图库</a><a href="https://github.com/zyc00/robot-vacuum-mujoco">GitHub 项目 ↗</a></nav>
+<h1>双臂 YAM · 实时渲染与操作测试</h1>
+<p>两台 YAM 在 MuJoCo 中通过夹爪接触完成维护动作，Omniverse RTX 根据真实仿真位姿渲染。透明水箱、液面、塑料和金属材质已经接入实时场景。</p>
+<div class="metrics"><div><strong>≈29 FPS</strong><span>720p · HTTPS 浏览器实测</span></div><div><strong>500 Hz</strong><span>物理模拟频率</span></div><div><strong id="score">— / 10</strong><span>独立 agent 最终测试</span></div></div>
+<p class="muted">性能来自 RTX 4090；浏览器测试经公网隧道在服务器本机完成，远端网络可能影响帧率。动作执行期间按实时速度推进，等待 agent 下一条指令时暂停物理；未启用插帧。</p>
+<figure><img src="live_rtx.webp" width="1280" height="720" alt="两台 YAM 与透明水箱的实际 RTX 截帧"><figcaption>实际实时场景截帧。下方视频来自保存的电机动作的独立物理回放。</figcaption></figure>
+<h2>双臂协作装回端盖</h2>
+<figure><video controls playsinline preload="metadata" poster="end_cap_install.webp" width="1280" height="720"><source src="end_cap_install.mp4" type="video/mp4"></video><figcaption>一只手对齐端盖轴，另一只手移动和旋转滚筒；对齐、速度和碰撞检查通过后才允许锁定。视频为 RTX 动作回放。</figcaption></figure>
+<h2>打开卡扣，取下水箱盖</h2>
+<figure><video controls playsinline preload="metadata" poster="lid_remove.webp" width="1280" height="720"><source src="lid_remove.mp4" type="video/mp4"></video><figcaption>夹爪打开黑色翻扣后分离箱盖。最终方案保持水箱直立；液面为静态视觉模型，尚未模拟流体。视频为 RTX 动作回放。</figcaption></figure>
+<h2>最终控制器的十项测试</h2>
+<p>一个全新、文件写入与进程隔离的 coding-agent session 编写并调试控制器。以下是每项任务一次的固定初始状态测试，不代表随机场景的泛化成功率。Agent 可以读取物体位姿和接触信息，因此这是带状态辅助的基线。</p>
+<table><thead><tr><th>部件</th><th>拆下</th><th>装回</th></tr></thead><tbody id="results"><tr><td colspan="3">正在读取评测记录…</td></tr></tbody></table>
+<p><a href="https://github.com/zyc00/robot-vacuum-mujoco/blob/main/experiments/dual_yam_20261222/README.md">查看实验报告、控制器与可回放动作记录 ↗</a></p>
+<footer>这是十个独立部件任务，部分前置拆卸在重置时完成，并非从整机开始的一次完整拆装。模型基于参考视频估计，质量、摩擦和卡扣弹性尚未通过实物标定。<br><a href="https://github.com/zyc00/robot-vacuum-mujoco/blob/main/docs/dual_yam_benchmark.md">运行与评测说明</a></footer>
+</main>
+<script>
+fetch('../../experiments/dual_yam_20261222/final_results.json').then(r=>{if(!r.ok)throw Error('load');return r.json()}).then(rows=>{
+ document.getElementById('score').textContent=rows.filter(r=>r.success).length+' / '+rows.length;
+ const body=document.getElementById('results');body.replaceChildren();
+ for(const [key,label] of [['roller','滚筒'],['end_cap','端盖'],['scraper','刮条'],['water_tank','水箱'],['water_tank_lid','水箱盖']]){
+  const tr=document.createElement('tr'),name=document.createElement('td');name.textContent=label;tr.append(name);
+  for(const action of ['remove','install']){const row=rows.find(r=>r.case===key+'_'+action),td=document.createElement('td');td.textContent=row?(row.success?'成功':'未完成'):'无记录';td.className=row?.success?'pass':'fail';tr.append(td)}body.append(tr);
+ }
+}).catch(()=>{document.getElementById('results').textContent='评测记录暂时无法加载，请使用上方 GitHub 链接查看。'});
+</script>
+</html>

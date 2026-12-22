@@ -1,0 +1,18 @@
+1.4 [-0.22    -0.29     0.41979] []
+1.75 [-0.22    -0.29     0.41979] []
+2.67 [-0.22    -0.29     0.41979] []
+2.97 [-0.22    -0.29     0.41979] []
+3.52 [-0.21996 -0.29067  0.41981] [('roller', 'left_left_finger'), ('roller', 'left_left_pad'), ('roller', 'left_right_finger'), ('roller', 'left_right_pad')]
+{'pose': [-0.21996163262385385, -0.2906728986221176, 0.4198136784525113, 0.999929364675196, 0.011884596007214355, -7.255911566516249e-07, 0.00014845025122183782], 'mounted': False, 'removed': True, 'position_error_m': 0.18410987785289837, 'orientation_error_rad': 0.02377160598324838, 'linear_speed_m_s': 0.0012282734466697175, 'angular_speed_rad_s': 0.02631811697177345}
+4.52 [-0.22073 -0.29335  0.53153] [('roller', 'left_left_finger'), ('roller', 'left_left_pad'), ('roller', 'left_right_finger'), ('roller', 'left_right_pad')]
+4.82 [-0.2198  -0.29246  0.53962] [('roller', 'left_left_finger'), ('roller', 'left_left_pad'), ('roller', 'left_right_finger'), ('roller', 'left_right_pad')]
+{'pose': [-0.21979943766603302, -0.29246178013011576, 0.5396249435082839, 0.9999859344992128, 0.004973988845301196, -0.0018372204439482556, 0.00012190054503133763], 'mounted': False, 'removed': True, 'position_error_m': 0.1944875051997824, 'orientation_error_rad': 0.010607745758783167, 'linear_speed_m_s': 0.0028570887961419426, 'angular_speed_rad_s': 0.015730077085357497}
+6.47 [-0.24436 -0.12224  0.53856] [('roller', 'left_left_finger'), ('roller', 'left_left_pad'), ('roller', 'left_right_finger'), ('roller', 'left_right_pad')]
+7.07 [-0.24929 -0.11577  0.53613] [('roller', 'left_left_finger'), ('roller', 'left_left_pad'), ('roller', 'left_right_finger'), ('roller', 'left_right_pad')]
+7.87 [-0.24902 -0.11511  0.48518] [('roller', 'left_left_finger'), ('roller', 'left_left_pad'), ('roller', 'left_right_finger'), ('roller', 'left_right_pad')]
+8.32 [-0.24927 -0.11661  0.48067] [('chassis', 'left_right_pad'), ('roller', 'left_left_finger'), ('roller', 'left_left_pad'), ('roller', 'left_right_finger'), ('roller', 'left_right_pad')]
+8.64 [-0.24873 -0.11523  0.46479] [('chassis', 'left_left_pad')]
+9.09 [-0.24873 -0.11523  0.46479] [('chassis', 'left_left_pad')]
+latch roller mounted True
+10.09 [-0.25  -0.115  0.466] [('chassis', 'left_left_finger'), ('chassis', 'left_left_pad')]
+{'case': 'roller_install', 'episode': 49, 'success': True, 'simulation_seconds': 10.090000000000039, 'warnings': 0}

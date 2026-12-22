@@ -11,6 +11,10 @@ __pycache__/
 .codex/
 .agents/
 *.mp4
+# Public, re-simulated benchmark demos; reference videos stay private.
+!/docs/dual_yam/end_cap_install.mp4
+!/docs/dual_yam/lid_remove.mp4
+/docs/dual_yam/runtime/
 /Weixin Image_*.jpg
 dist/
 *.log

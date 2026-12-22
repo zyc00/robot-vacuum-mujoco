@@ -1,0 +1,13 @@
+1.65 [0.43  0.1   0.545] []
+2.15 [0.43  0.1   0.545] []
+3.1 [0.43  0.1   0.545] [('water_tank_lid', 'right_left_pad')]
+3.5 [0.43  0.1   0.545] [('water_tank_lid', 'right_left_finger')]
+4.0 [0.43  0.1   0.545] [('right_left_pad', 'right_right_pad'), ('water_tank_lid', 'right_left_finger')]
+release water_tank mounted False
+4.42 [0.43    0.1     0.54499] [('right_left_pad', 'right_right_pad')]
+4.84 [0.43    0.1     0.54499] [('right_left_pad', 'right_right_pad')]
+5.26 [0.43    0.1     0.54499] [('right_left_pad', 'right_right_pad')]
+5.68 [0.43    0.1     0.54499] [('right_left_pad', 'right_right_pad')]
+6.1 [0.43    0.1     0.54499] [('right_left_pad', 'right_right_pad')]
+7.1 [0.43    0.1     0.54499] [('right_left_pad', 'right_right_pad')]
+{'case': 'water_tank_remove', 'episode': 54, 'success': False, 'simulation_seconds': 7.09999999999944, 'warnings': 0}

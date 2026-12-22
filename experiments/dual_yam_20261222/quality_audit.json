@@ -1,0 +1,479 @@
+{
+  "purpose": "Additional action-quality diagnostic; not the frozen primary success predicate",
+  "sampling_hz": 20,
+  "tank_water_simulation": false,
+  "episodes": [
+    {
+      "episode": 1,
+      "case": "water_tank_lid_remove",
+      "evaluator_success": false,
+      "max_tank_tilt_degrees": 5.6277867875407855e-05,
+      "final_tank_tilt_degrees": 5.6277867875407855e-05,
+      "tank_tipped_over_20_degrees": false
+    },
+    {
+      "episode": 2,
+      "case": "end_cap_remove",
+      "evaluator_success": false,
+      "max_tank_tilt_degrees": 0.0005470437630496328,
+      "final_tank_tilt_degrees": 0.0005470437630496328,
+      "tank_tipped_over_20_degrees": false
+    },
+    {
+      "episode": 3,
+      "case": "scraper_remove",
+      "evaluator_success": false,
+      "max_tank_tilt_degrees": 0.0005470437630496328,
+      "final_tank_tilt_degrees": 0.0005470437630496328,
+      "tank_tipped_over_20_degrees": false
+    },
+    {
+      "episode": 4,
+      "case": "scraper_remove",
+      "evaluator_success": true,
+      "max_tank_tilt_degrees": 0.0005470437630496328,
+      "final_tank_tilt_degrees": 0.0005470437630496328,
+      "tank_tipped_over_20_degrees": false
+    },
+    {
+      "episode": 5,
+      "case": "end_cap_remove",
+      "evaluator_success": false,
+      "max_tank_tilt_degrees": 0.0005470437630496328,
+      "final_tank_tilt_degrees": 0.0005470437630496328,
+      "tank_tipped_over_20_degrees": false
+    },
+    {
+      "episode": 6,
+      "case": "end_cap_remove",
+      "evaluator_success": false,
+      "max_tank_tilt_degrees": 0.0005470437630496328,
+      "final_tank_tilt_degrees": 0.0005470437630496328,
+      "tank_tipped_over_20_degrees": false
+    },
+    {
+      "episode": 7,
+      "case": "scraper_install",
+      "evaluator_success": false,
+      "max_tank_tilt_degrees": 0.0005470437630496328,
+      "final_tank_tilt_degrees": 0.0005470437630496328,
+      "tank_tipped_over_20_degrees": false
+    },
+    {
+      "episode": 8,
+      "case": "scraper_install",
+      "evaluator_success": true,
+      "max_tank_tilt_degrees": 0.0005470437630496328,
+      "final_tank_tilt_degrees": 0.0005470437630496328,
+      "tank_tipped_over_20_degrees": false
+    },
+    {
+      "episode": 9,
+      "case": "roller_remove",
+      "evaluator_success": false,
+      "max_tank_tilt_degrees": 0.0005470437630496328,
+      "final_tank_tilt_degrees": 0.0005470437630496328,
+      "tank_tipped_over_20_degrees": false
+    },
+    {
+      "episode": 10,
+      "case": "roller_remove",
+      "evaluator_success": false,
+      "max_tank_tilt_degrees": 0.0005470437630496328,
+      "final_tank_tilt_degrees": 0.0005470437630496328,
+      "tank_tipped_over_20_degrees": false
+    },
+    {
+      "episode": 11,
+      "case": "roller_remove",
+      "evaluator_success": true,
+      "max_tank_tilt_degrees": 0.0005470437630496328,
+      "final_tank_tilt_degrees": 0.0005470437630496328,
+      "tank_tipped_over_20_degrees": false
+    },
+    {
+      "episode": 12,
+      "case": "end_cap_remove",
+      "evaluator_success": false,
+      "max_tank_tilt_degrees": 0.0005470437630496328,
+      "final_tank_tilt_degrees": 0.0005470437630496328,
+      "tank_tipped_over_20_degrees": false
+    },
+    {
+      "episode": 13,
+      "case": "end_cap_remove",
+      "evaluator_success": true,
+      "max_tank_tilt_degrees": 0.0005470437630496328,
+      "final_tank_tilt_degrees": 0.0005470437630496328,
+      "tank_tipped_over_20_degrees": false
+    },
+    {
+      "episode": 14,
+      "case": "roller_install",
+      "evaluator_success": true,
+      "max_tank_tilt_degrees": 0.0005470437630496328,
+      "final_tank_tilt_degrees": 0.0005470437630496328,
+      "tank_tipped_over_20_degrees": false
+    },
+    {
+      "episode": 15,
+      "case": "end_cap_install",
+      "evaluator_success": false,
+      "max_tank_tilt_degrees": 0.0005470437630496328,
+      "final_tank_tilt_degrees": 0.0005470437630496328,
+      "tank_tipped_over_20_degrees": false
+    },
+    {
+      "episode": 16,
+      "case": "water_tank_lid_remove",
+      "evaluator_success": false,
+      "max_tank_tilt_degrees": 3.0860106823891784,
+      "final_tank_tilt_degrees": 5.6277867875407855e-05,
+      "tank_tipped_over_20_degrees": false
+    },
+    {
+      "episode": 17,
+      "case": "water_tank_lid_remove",
+      "evaluator_success": false,
+      "max_tank_tilt_degrees": 5.6277867875407855e-05,
+      "final_tank_tilt_degrees": 5.6277867875407855e-05,
+      "tank_tipped_over_20_degrees": false
+    },
+    {
+      "episode": 18,
+      "case": "water_tank_lid_remove",
+      "evaluator_success": false,
+      "max_tank_tilt_degrees": 5.6277867875407855e-05,
+      "final_tank_tilt_degrees": 5.6277867875407855e-05,
+      "tank_tipped_over_20_degrees": false
+    },
+    {
+      "episode": 19,
+      "case": "water_tank_lid_remove",
+      "evaluator_success": false,
+      "max_tank_tilt_degrees": 5.6277867875407855e-05,
+      "final_tank_tilt_degrees": 5.6277867875407855e-05,
+      "tank_tipped_over_20_degrees": false
+    },
+    {
+      "episode": 20,
+      "case": "water_tank_lid_remove",
+      "evaluator_success": false,
+      "max_tank_tilt_degrees": 0.00035899126009080937,
+      "final_tank_tilt_degrees": 5.6277867875407855e-05,
+      "tank_tipped_over_20_degrees": false
+    },
+    {
+      "episode": 21,
+      "case": "water_tank_lid_remove",
+      "evaluator_success": false,
+      "max_tank_tilt_degrees": 0.0038680236486978476,
+      "final_tank_tilt_degrees": 0.003740842917771834,
+      "tank_tipped_over_20_degrees": false
+    },
+    {
+      "episode": 22,
+      "case": "water_tank_lid_remove",
+      "evaluator_success": true,
+      "max_tank_tilt_degrees": 37.252422679642,
+      "final_tank_tilt_degrees": 37.252422679642,
+      "tank_tipped_over_20_degrees": true
+    },
+    {
+      "episode": 23,
+      "case": "water_tank_lid_remove",
+      "evaluator_success": false,
+      "max_tank_tilt_degrees": 50.39803913771057,
+      "final_tank_tilt_degrees": 50.39803913771057,
+      "tank_tipped_over_20_degrees": true
+    },
+    {
+      "episode": 24,
+      "case": "water_tank_lid_remove",
+      "evaluator_success": true,
+      "max_tank_tilt_degrees": 0.0038680236486978476,
+      "final_tank_tilt_degrees": 0.0,
+      "tank_tipped_over_20_degrees": false
+    },
+    {
+      "episode": 25,
+      "case": "end_cap_install",
+      "evaluator_success": false,
+      "max_tank_tilt_degrees": 0.0005470437630496328,
+      "final_tank_tilt_degrees": 0.0005470437630496328,
+      "tank_tipped_over_20_degrees": false
+    },
+    {
+      "episode": 26,
+      "case": "end_cap_install",
+      "evaluator_success": false,
+      "max_tank_tilt_degrees": 0.0005470437630496328,
+      "final_tank_tilt_degrees": 0.0005470437630496328,
+      "tank_tipped_over_20_degrees": false
+    },
+    {
+      "episode": 27,
+      "case": "end_cap_install",
+      "evaluator_success": false,
+      "max_tank_tilt_degrees": 0.0005470437630496328,
+      "final_tank_tilt_degrees": 0.0005470437630496328,
+      "tank_tipped_over_20_degrees": false
+    },
+    {
+      "episode": 28,
+      "case": "end_cap_install",
+      "evaluator_success": false,
+      "max_tank_tilt_degrees": 0.0005470437630496328,
+      "final_tank_tilt_degrees": 0.0005470437630496328,
+      "tank_tipped_over_20_degrees": false
+    },
+    {
+      "episode": 29,
+      "case": "end_cap_install",
+      "evaluator_success": false,
+      "max_tank_tilt_degrees": 0.0005470437630496328,
+      "final_tank_tilt_degrees": 0.0005470437630496328,
+      "tank_tipped_over_20_degrees": false
+    },
+    {
+      "episode": 30,
+      "case": "end_cap_install",
+      "evaluator_success": false,
+      "max_tank_tilt_degrees": 0.0005470437630496328,
+      "final_tank_tilt_degrees": 0.0005470437630496328,
+      "tank_tipped_over_20_degrees": false
+    },
+    {
+      "episode": 31,
+      "case": "end_cap_install",
+      "evaluator_success": false,
+      "max_tank_tilt_degrees": 0.0005470437630496328,
+      "final_tank_tilt_degrees": 0.0005470437630496328,
+      "tank_tipped_over_20_degrees": false
+    },
+    {
+      "episode": 32,
+      "case": "water_tank_remove",
+      "evaluator_success": false,
+      "max_tank_tilt_degrees": 0.004687409842009412,
+      "final_tank_tilt_degrees": 5.6277867875407855e-05,
+      "tank_tipped_over_20_degrees": false
+    },
+    {
+      "episode": 33,
+      "case": "water_tank_install",
+      "evaluator_success": false,
+      "max_tank_tilt_degrees": 15.633119644340283,
+      "final_tank_tilt_degrees": 15.54483249816204,
+      "tank_tipped_over_20_degrees": false
+    },
+    {
+      "episode": 34,
+      "case": "water_tank_lid_install",
+      "evaluator_success": false,
+      "max_tank_tilt_degrees": 24.044657502995605,
+      "final_tank_tilt_degrees": 24.044657502995605,
+      "tank_tipped_over_20_degrees": true
+    },
+    {
+      "episode": 35,
+      "case": "end_cap_install",
+      "evaluator_success": false,
+      "max_tank_tilt_degrees": 0.0005470437630496328,
+      "final_tank_tilt_degrees": 0.0005470437630496328,
+      "tank_tipped_over_20_degrees": false
+    },
+    {
+      "episode": 36,
+      "case": "end_cap_install",
+      "evaluator_success": false,
+      "max_tank_tilt_degrees": 0.0005470437630496328,
+      "final_tank_tilt_degrees": 0.0005470437630496328,
+      "tank_tipped_over_20_degrees": false
+    },
+    {
+      "episode": 37,
+      "case": "water_tank_install",
+      "evaluator_success": false,
+      "max_tank_tilt_degrees": 95.38350141791977,
+      "final_tank_tilt_degrees": 88.97748899002812,
+      "tank_tipped_over_20_degrees": true
+    },
+    {
+      "episode": 38,
+      "case": "water_tank_lid_install",
+      "evaluator_success": false,
+      "max_tank_tilt_degrees": 2.9310770012816336,
+      "final_tank_tilt_degrees": 0.0,
+      "tank_tipped_over_20_degrees": false
+    },
+    {
+      "episode": 39,
+      "case": "water_tank_remove",
+      "evaluator_success": false,
+      "max_tank_tilt_degrees": 0.0009926564439474814,
+      "final_tank_tilt_degrees": 5.6277867875407855e-05,
+      "tank_tipped_over_20_degrees": false
+    },
+    {
+      "episode": 40,
+      "case": "end_cap_install",
+      "evaluator_success": true,
+      "max_tank_tilt_degrees": 0.0005470437630496328,
+      "final_tank_tilt_degrees": 0.0005470437630496328,
+      "tank_tipped_over_20_degrees": false
+    },
+    {
+      "episode": 41,
+      "case": "water_tank_lid_install",
+      "evaluator_success": false,
+      "max_tank_tilt_degrees": 0.0,
+      "final_tank_tilt_degrees": 0.0,
+      "tank_tipped_over_20_degrees": false
+    },
+    {
+      "episode": 42,
+      "case": "water_tank_lid_install",
+      "evaluator_success": false,
+      "max_tank_tilt_degrees": 7.39264525740241,
+      "final_tank_tilt_degrees": 0.0,
+      "tank_tipped_over_20_degrees": false
+    },
+    {
+      "episode": 43,
+      "case": "water_tank_lid_install",
+      "evaluator_success": false,
+      "max_tank_tilt_degrees": 61.90247976195252,
+      "final_tank_tilt_degrees": 58.64751233019253,
+      "tank_tipped_over_20_degrees": true
+    },
+    {
+      "episode": 44,
+      "case": "water_tank_lid_install",
+      "evaluator_success": false,
+      "max_tank_tilt_degrees": 58.095707022236994,
+      "final_tank_tilt_degrees": 58.095707022236994,
+      "tank_tipped_over_20_degrees": true
+    },
+    {
+      "episode": 45,
+      "case": "water_tank_lid_install",
+      "evaluator_success": true,
+      "max_tank_tilt_degrees": 0.14070616983005907,
+      "final_tank_tilt_degrees": 0.000926724395234811,
+      "tank_tipped_over_20_degrees": false
+    },
+    {
+      "episode": 46,
+      "case": "scraper_remove",
+      "evaluator_success": true,
+      "max_tank_tilt_degrees": 0.0005470437630496328,
+      "final_tank_tilt_degrees": 0.0005470437630496328,
+      "tank_tipped_over_20_degrees": false
+    },
+    {
+      "episode": 47,
+      "case": "scraper_install",
+      "evaluator_success": true,
+      "max_tank_tilt_degrees": 0.0005470437630496328,
+      "final_tank_tilt_degrees": 0.0005470437630496328,
+      "tank_tipped_over_20_degrees": false
+    },
+    {
+      "episode": 48,
+      "case": "roller_remove",
+      "evaluator_success": true,
+      "max_tank_tilt_degrees": 0.0005470437630496328,
+      "final_tank_tilt_degrees": 0.0005470437630496328,
+      "tank_tipped_over_20_degrees": false
+    },
+    {
+      "episode": 49,
+      "case": "roller_install",
+      "evaluator_success": true,
+      "max_tank_tilt_degrees": 0.0005470437630496328,
+      "final_tank_tilt_degrees": 0.0005470437630496328,
+      "tank_tipped_over_20_degrees": false
+    },
+    {
+      "episode": 50,
+      "case": "end_cap_remove",
+      "evaluator_success": true,
+      "max_tank_tilt_degrees": 0.0005470437630496328,
+      "final_tank_tilt_degrees": 0.0005470437630496328,
+      "tank_tipped_over_20_degrees": false
+    },
+    {
+      "episode": 51,
+      "case": "end_cap_install",
+      "evaluator_success": true,
+      "max_tank_tilt_degrees": 0.0005470437630496328,
+      "final_tank_tilt_degrees": 0.0005470437630496328,
+      "tank_tipped_over_20_degrees": false
+    },
+    {
+      "episode": 52,
+      "case": "water_tank_lid_remove",
+      "evaluator_success": true,
+      "max_tank_tilt_degrees": 0.0038680236486978476,
+      "final_tank_tilt_degrees": 0.0,
+      "tank_tipped_over_20_degrees": false
+    },
+    {
+      "episode": 53,
+      "case": "water_tank_lid_install",
+      "evaluator_success": true,
+      "max_tank_tilt_degrees": 0.14070616983005907,
+      "final_tank_tilt_degrees": 0.000926724395234811,
+      "tank_tipped_over_20_degrees": false
+    },
+    {
+      "episode": 54,
+      "case": "water_tank_remove",
+      "evaluator_success": false,
+      "max_tank_tilt_degrees": 0.0009926564439474814,
+      "final_tank_tilt_degrees": 5.6277867875407855e-05,
+      "tank_tipped_over_20_degrees": false
+    },
+    {
+      "episode": 55,
+      "case": "water_tank_install",
+      "evaluator_success": false,
+      "max_tank_tilt_degrees": 95.38350141791977,
+      "final_tank_tilt_degrees": 88.97748899002814,
+      "tank_tipped_over_20_degrees": true
+    },
+    {
+      "episode": 56,
+      "case": "water_tank_remove",
+      "evaluator_success": false,
+      "max_tank_tilt_degrees": 2.353813257090182,
+      "final_tank_tilt_degrees": 0.2962344016625457,
+      "tank_tipped_over_20_degrees": false
+    },
+    {
+      "episode": 57,
+      "case": "water_tank_remove",
+      "evaluator_success": false,
+      "max_tank_tilt_degrees": 0.8843167914128175,
+      "final_tank_tilt_degrees": 5.6277867875407855e-05,
+      "tank_tipped_over_20_degrees": false
+    },
+    {
+      "episode": 58,
+      "case": "water_tank_remove",
+      "evaluator_success": false,
+      "max_tank_tilt_degrees": 0.9596352384160274,
+      "final_tank_tilt_degrees": 5.6277867875407855e-05,
+      "tank_tipped_over_20_degrees": false
+    },
+    {
+      "episode": 59,
+      "case": "water_tank_remove",
+      "evaluator_success": false,
+      "max_tank_tilt_degrees": 1.0528257042746287,
+      "final_tank_tilt_degrees": 0.0023258268750181266,
+      "tank_tipped_over_20_degrees": false
+    }
+  ]
+}

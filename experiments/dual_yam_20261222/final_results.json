@@ -1,0 +1,82 @@
+[
+  {
+    "episode": 46,
+    "case": "scraper_remove",
+    "success": true,
+    "simulation_seconds": 5.249999999999644,
+    "actions": 8,
+    "warnings": 0
+  },
+  {
+    "episode": 47,
+    "case": "scraper_install",
+    "success": true,
+    "simulation_seconds": 9.449999999999825,
+    "actions": 13,
+    "warnings": 0
+  },
+  {
+    "episode": 48,
+    "case": "roller_remove",
+    "success": true,
+    "simulation_seconds": 10.610000000000213,
+    "actions": 18,
+    "warnings": 0
+  },
+  {
+    "episode": 49,
+    "case": "roller_install",
+    "success": true,
+    "simulation_seconds": 10.090000000000039,
+    "actions": 15,
+    "warnings": 0
+  },
+  {
+    "episode": 50,
+    "case": "end_cap_remove",
+    "success": true,
+    "simulation_seconds": 7.759999999999367,
+    "actions": 16,
+    "warnings": 0
+  },
+  {
+    "episode": 51,
+    "case": "end_cap_install",
+    "success": true,
+    "simulation_seconds": 24.06999999999754,
+    "actions": 59,
+    "warnings": 0
+  },
+  {
+    "episode": 52,
+    "case": "water_tank_lid_remove",
+    "success": true,
+    "simulation_seconds": 13.900000000001311,
+    "actions": 28,
+    "warnings": 0
+  },
+  {
+    "episode": 53,
+    "case": "water_tank_lid_install",
+    "success": true,
+    "simulation_seconds": 13.730000000001255,
+    "actions": 24,
+    "warnings": 0
+  },
+  {
+    "episode": 54,
+    "case": "water_tank_remove",
+    "success": false,
+    "simulation_seconds": 7.09999999999944,
+    "actions": 12,
+    "warnings": 0
+  },
+  {
+    "episode": 55,
+    "case": "water_tank_install",
+    "success": false,
+    "simulation_seconds": 9.199999999999742,
+    "actions": 12,
+    "warnings": 0
+  }
+]

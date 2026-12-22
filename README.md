@@ -10,6 +10,8 @@
 
 [部署、任务定义、隔离与评测说明](docs/dual_yam_benchmark.md)。动作执行期间实时推进，等待 agent 下一条动作时暂停物理。当前基线允许读取位姿和接触信息，属于带状态辅助的 coding-agent 测试。
 
+首个独立 agent session 的最终测试 **8/10 成功**：滚筒、端盖、刮条和水箱盖的拆装均通过，水箱整体取放未通过。十项均为固定初始状态下的一次测试；全部动作已独立回放核验。[观看双臂操作视频与结果](https://zyc00.github.io/robot-vacuum-mujoco/docs/dual_yam/) · [实验报告、控制器与动作记录](experiments/dual_yam_20261222/README.md)。
+
 ![双臂 YAM 与透明水箱的实时 RTX 截帧](docs/dual_yam/live_rtx.webp)
 
 ![机器人与基站的光追总览](assets/maintenance_vacuum/appearance/renders/hero.png)
