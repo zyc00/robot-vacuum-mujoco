@@ -20,7 +20,7 @@ MATERIALS = {
     "abs_ivory": dict(color=[.84,.85,.82], roughness=.28, metallic=0., tile_m=.025, bump_m=.000012, kind="grain"),
     "station_graphite": dict(color=[.19,.185,.175], roughness=.33, metallic=0., tile_m=.035, bump_m=.000012, kind="grain"),
     "tank_lid": dict(color=[.17,.165,.155], roughness=.30, metallic=0., tile_m=.03, bump_m=.000008, kind="grain"),
-    "tank_polymer": dict(color=[.89,.88,.83], roughness=.26, metallic=0., tile_m=.04, bump_m=.000004, kind="grain", transmission=.025, ior=1.47),
+    "tank_polymer": dict(color=[.965,.977,.98], roughness=.075, metallic=0., tile_m=.04, bump_m=.0000005, kind="clear", transmission=1., ior=1.47, preview_alpha=.18),
     "tire_rubber": dict(color=[.16,.165,.16], roughness=.62, metallic=0., tile_m=.025, bump_m=.000015, kind="rubber"),
     "blade_rubber": dict(color=[.065,.072,.074], roughness=.57, metallic=0., tile_m=.02, bump_m=.000012, kind="rubber"),
     "blue_polymer": dict(color=[.045,.30,.58], roughness=.29, metallic=0., tile_m=.02, bump_m=.000012, kind="grain"),
@@ -49,6 +49,7 @@ def material_for(mesh):
         return "station_graphite"
     if part == "water_tank":
         return "tank_lid" if component == "lid_with_finger_recess" else "tank_polymer"
+    if part == "water_tank_lid":return "tank_lid"
     raise ValueError(mesh)
 
 
@@ -91,8 +92,14 @@ def make_textures(name, settings, directory, seed):
     elif settings["kind"]=="rubber":
         variation=1+.025*medium+.012*broad
         relief=.5+.10*medium+.065*fine
+    elif settings["kind"]=="clear":
+        # Keep transparent moulded panels clear instead of frosting them with grain.
+        variation=1+.0015*medium+.0005*fine
+        relief=.5+.025*medium+.012*fine
     albedo=np.clip(albedo*variation[:,:,None],0,1)
     roughness=np.clip(settings["roughness"]+.035*medium+.012*fine,.06,.99)
+    if settings["kind"]=="clear":
+        roughness=np.clip(settings["roughness"]+.004*medium+.002*fine,.03,.12)
     relief=np.clip(relief,0,1)
     # Tangent-space OpenGL normals; PNG rows go down while UV V goes up.
     du=(np.roll(relief,-1,1)-np.roll(relief,1,1))*.5
@@ -154,7 +161,7 @@ def apply_mjcf(asset, specification):
             assets.remove(node)
     for name,p in specification['materials'].items():
         ET.SubElement(assets,'texture',name='pbr_tex_'+name,type='2d',file='../appearance/'+p['maps']['basecolor'])
-        ET.SubElement(assets,'material',name='pbr_'+name,texture='pbr_tex_'+name,rgba='1 1 1 1',
+        ET.SubElement(assets,'material',name='pbr_'+name,texture='pbr_tex_'+name,rgba=f'1 1 1 {p.get("preview_alpha",1)}',
                       specular=str(.25 if p['metallic']==0 else .65),shininess=str((1-p['roughness'])**2),texuniform='false')
     for mesh in assets.findall('mesh'):
         name=mesh.get('name')
@@ -185,11 +192,13 @@ def build_appearance(asset=ASSET):
     specification={
         'schema_version':1,'units':'m','color_space':{'basecolor':'sRGB','roughness':'linear','normal':'linear OpenGL +Y','height':'linear'},
         'design':'Visual estimates from supplied videos and official product images; not measured BRDFs or manufacturer materials.',
-        'physics':'Existing collision geometry, masses, inertias, joints and mount constraints are unchanged.',
+        'physics':'Material generation preserves the current task geometry and dynamics; the tank lid and clip are separate mechanisms defined by build_maintenance.',
         'authorship':'Procedurally authored texture maps. Source photos and raw user videos are not redistributed.',
         'sources':[
             {'id':'video_roller','reference':'User video 1, 10–36 s','observations':'Dark pebbled underside, dark rubber tread, grey-white pile with blue helix, blue service tabs.'},
             {'id':'video_tank','reference':'User video 2, 0–6 s','observations':'Graphite lid and station; pale reservoir. Model identity not established.'},
+            {'id':'user_tank_correction','reference':'User clarification, 2026-12-21','observations':'The reservoir is transparent and the liquid level is visible. Fill level and optical constants are illustrative presets, not measurements.'},
+            {'id':'tank_clip_photo','reference':'User close-up and clarification, 2026-12-21','observations':'Dark flap with oblong opening engages a translucent catch on the reservoir; user confirmed lid-to-reservoir attachment.'},
             {'id':'t90s_official','url':'https://mall.ecovacs.cn/trade-in-detail-21-6413.html?referer=trade_in_index','observations':'White exterior variant, blue details; product identity T90S PRO matches video 1 title.'},
             {'id':'t90_official','url':'https://www.ecovacs.com/us/shop/deebot-robotic-vacuum-cleaner/deebot-t90-pro-omni','observations':'Microfiber roller; fine point-cloud surface finish. Used for material-family context, not model equivalence.'}],
         'materials':{},'components':{},'hidden_components':[]}

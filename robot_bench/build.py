@@ -387,6 +387,21 @@ def create_manifest_and_cad(parts, out=OUT, metadata=None, part_overrides=None):
         mesh.visual.vertex_colors=np.array(COLORS["blue"])*255
         transform=np.eye(4);transform[:3,3]=position
         glb.add_geometry(mesh,node_name=name,geom_name=name,transform=transform)
+    for latch in meta.get("latches", []):
+        name=latch['name']
+        flap=cq.Workplane('YZ').center(0,-22).rect(43,49).extrude(3.3).edges('|X').fillet(4).translate((-.5,0,0))
+        opening=cq.Workplane('YZ').center(0,-33.5).rect(26,6.5).extrude(5).edges('|X').fillet(2.4).translate((-1,0,0))
+        shape=flap.cut(opening)
+        cq.exporters.export(shape,str(out/'cad'/f'{name}.step'))
+        position=np.array(meta['parts'][latch['parent']]['assembled_pose'][:3])+latch['pos_local']
+        assembly.add(shape,name=name,color=cq.Color(*COLORS['dark']),loc=cq.Location(cq.Vector(*(position*1000))))
+        vertices,faces=shape.val().tessellate(.12,.15)
+        mesh=trimesh.Trimesh(vertices=np.array([v.toTuple() for v in vertices])*.001,faces=faces,process=True)
+        if not mesh.is_watertight:raise ValueError(f'Invalid latch CAD: {name}')
+        (out/'meshes'/f'{name}.obj').write_text(trimesh.exchange.obj.export_obj(mesh))
+        mesh.visual.vertex_colors=np.array(COLORS['dark'])*255
+        transform=np.eye(4);transform[:3,3]=position
+        glb.add_geometry(mesh,node_name=name,geom_name=name,transform=transform)
     assembly.export(str(out / "cad" / "assembly.step"))
     glb.export(str(out / "assembly.glb"))
     (out / "manifest.json").write_text(json.dumps(meta, indent=2, ensure_ascii=False)+"\n")
@@ -417,6 +432,8 @@ def write_mjcf(meta, out=OUT):
     for p in meta["parts"].values():
         for v in p["visuals"]:
             ET.SubElement(assets, "mesh", name=v["mesh"], file=v["mesh"]+".obj")
+    for latch in meta.get('latches',[]):
+        ET.SubElement(assets,'mesh',name=latch['name'],file=latch['name']+'.obj')
     world = ET.SubElement(root, "worldbody")
     ET.SubElement(world, "light", pos="0 -1 2", dir="0 0 -1", diffuse="0.8 0.8 0.8", directional="true")
     ET.SubElement(world, "light", pos="1 1 1.6", dir="-1 -1 -1", diffuse="0.5 0.5 0.5")
@@ -461,6 +478,20 @@ def write_mjcf(meta, out=OUT):
                           rgba="0.1 0.55 0.9 1", mass="0.003")
             ET.SubElement(bb, "site", name=f"press_{button['name']}", pos="0 0 0.0025",
                           size="0.002", group="4", rgba="1 0.5 0.1 1")
+        for latch in meta.get('latches',[]):
+            if latch['parent']!=name:continue
+            bb=ET.SubElement(body,'body',name=latch['name'],pos=fmt(latch['pos_local']))
+            ET.SubElement(bb,'joint',name=latch['name'],type='hinge',axis=fmt(latch['axis']),
+                          range=fmt(latch['range_rad']),stiffness=str(latch['stiffness_nm_rad']),
+                          damping=str(latch['damping_nms_rad']),springref='0')
+            mass=latch['mass_kg'];x,y,z=.0033,.043,.049
+            inertia=mass/12*np.array([y*y+z*z,x*x+z*z,x*x+y*y])
+            ET.SubElement(bb,'inertial',pos='.00115 0 -.022',mass=str(mass),diaginertia=fmt(inertia))
+            ET.SubElement(bb,'geom',name=latch['name']+'_coarse',mesh=latch['name'],material='dark',**{'class':'visual'})
+            for i,g in enumerate(latch['collision']):
+                attrs={k:fmt(value) if isinstance(value,(list,tuple)) else value for k,value in g.items()}
+                ET.SubElement(bb,'geom',name=f'col_{latch["name"]}_{i}',**{'class':'collision'},**attrs)
+            ET.SubElement(bb,'site',name='pull_'+latch['name'],pos='.003 0 -.041',size='.002',group='4',rgba='1 .5 .1 1')
     equality = ET.SubElement(root, "equality")
     for name, p in meta["parts"].items():
         if not p["fixed"]:

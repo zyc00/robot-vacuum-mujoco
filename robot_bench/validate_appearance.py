@@ -1,5 +1,6 @@
 """Check portable material exports without requiring an RTX installation."""
 import json
+import struct
 from pathlib import Path
 
 import mujoco
@@ -27,6 +28,8 @@ def main():
     model=mujoco.MjModel.from_xml_path(str(ASSET/'mjcf'/'scene.xml'))
     assert model.ntex==len(spec['materials'])
     stages=[]
+    details=json.loads((out/'details/manifest.json').read_text())
+    transparent={name:mat['preview_alpha'] for name,mat in details['materials'].items() if mat.get('preview_alpha',1)<1}
     for name in ['vacuum_materials.usdc','studio.usdc','studio_rtx.usda']:
         path=out/name;stage=Usd.Stage.Open(str(path));assert stage
         assert UsdGeom.GetStageMetersPerUnit(stage)==1
@@ -40,7 +43,11 @@ def main():
                 material=UsdShade.MaterialBindingAPI(prim).ComputeBoundMaterial()[0]
                 assert material,prim.GetPath()
                 meshes.append(str(prim.GetPath()))
-            if prim.IsA(UsdShade.Material):materials.append(str(prim.GetPath()))
+            if prim.IsA(UsdShade.Material):
+                materials.append(str(prim.GetPath()))
+                if prim.GetName() in transparent:
+                    shader=UsdShade.Material(prim).ComputeSurfaceSource()[0]
+                    assert abs(shader.GetInput('opacity').Get()-transparent[prim.GetName()])<1e-6,prim.GetPath()
             for attr in prim.GetAttributes():
                 if str(attr.GetTypeName())=='asset':
                     asset=attr.Get()
@@ -51,15 +58,25 @@ def main():
         assert len(meshes)>=68
         if name=='vacuum_materials.usdc':
             cache=UsdGeom.XformCache()
-            for body in ['chassis','roller','end_cap','scraper','station','water_tank']:
+            for body in ['chassis','roller','end_cap','scraper','station','water_tank','water_tank_lid','water_tank_lid/tank_lid_latch']:
                 prim=stage.GetPrimAtPath('/Vacuum/'+body);assert prim,body
                 matrix=cache.GetLocalToWorldTransform(prim)
                 # USD visual body origins must match MuJoCo's initialized world poses.
                 data=mujoco.MjData(model);mujoco.mj_forward(model,data)
-                assert np.allclose(np.array(matrix.ExtractTranslation()),data.body(body).xpos,atol=1e-6),body
+                assert np.allclose(np.array(matrix.ExtractTranslation()),data.body(body.split('/')[-1]).xpos,atol=1e-6),body
         stages.append({'file':name,'meshes':len(meshes),'materials':len(materials),'relative_texture_references':len(assets)})
+    raw=(out/'vacuum_materials.glb').read_bytes();length,kind=struct.unpack_from('<II',raw,12)
+    assert kind==0x4E4F534A
+    gltf=json.loads(raw[20:20+length])
+    for name,ior in [('tank_polymer',1.47),('clear_water',1.333)]:
+        matches=[m for m in gltf['materials'] if m.get('name')==name]
+        assert matches,name
+        for mat in matches:
+            assert mat['extensions']['KHR_materials_transmission']['transmissionFactor']==1,name
+            assert abs(mat['extensions']['KHR_materials_ior']['ior']-ior)<1e-5,name
     report={'material_sets':len(spec['materials']),'texture_maps':len(textures),'uv_meshes':len(spec['components']),
             'usd':stages,'mujoco_load':'pass','normal_maps':'pass','body_pose_parity':'pass',
+            'glb_transmission_and_ior':'pass','usd_transparency_fallback':'pass',
             'nvidia_rtx_runtime':'not run; these are portable visual assets, not an Isaac Lab task'}
     (out/'validation.json').write_text(json.dumps(report,indent=2)+'\n')
     print(json.dumps(report,indent=2))

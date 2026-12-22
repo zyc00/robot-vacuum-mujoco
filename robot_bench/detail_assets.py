@@ -21,7 +21,7 @@ def apply_details(asset):
     for name,mat in spec['materials'].items():
         if 'pbr_'+name in material_names:continue
         ET.SubElement(assets,'material',name='detail__mat_'+name,
-                      rgba=' '.join(str(x) for x in mat['color'])+' 1',
+                      rgba=' '.join(str(x) for x in mat['color'])+' '+str(mat.get('preview_alpha',1)),
                       specular=str(.3+.4*mat['metallic']),shininess=str((1-mat['roughness'])**2))
     for mesh in spec['meshes']:
         material='pbr_'+mesh['material'] if 'pbr_'+mesh['material'] in material_names else 'detail__mat_'+mesh['material']

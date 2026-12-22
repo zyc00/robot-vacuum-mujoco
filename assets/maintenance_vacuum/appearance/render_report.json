@@ -4,12 +4,14 @@
   "devices": [
     "NVIDIA GeForce RTX 4090"
   ],
-  "revision": 2,
+  "revision": 3,
   "samples_max": 768,
   "adaptive_threshold": 0.003,
   "denoising": true,
   "color_management": "Filmic / Medium High Contrast",
-  "manufactured_detail_objects": 245,
+  "water_fill_depth_fraction": 0.6,
+  "water_model": "Static closed visual volume with meniscus; no fluid dynamics or added mass",
+  "manufactured_detail_objects": 253,
   "cosmetic_yarn_strands": 48000,
   "environment": "Poly Haven Studio Small 09, CC0; additional area lights",
   "resolution": [
@@ -19,22 +21,27 @@
   "renders": [
     {
       "shot": "hero",
-      "seconds": 26.85,
+      "seconds": 26.78,
       "pose_source": "kinematic illustration"
     },
     {
       "shot": "roller",
-      "seconds": 30.36,
+      "seconds": 30.06,
       "pose_source": "kinematic illustration"
     },
     {
       "shot": "exploded",
-      "seconds": 30.59,
+      "seconds": 30.51,
       "pose_source": "kinematic illustration"
     },
     {
       "shot": "tank",
-      "seconds": 30.92,
+      "seconds": 32.89,
+      "pose_source": "kinematic illustration"
+    },
+    {
+      "shot": "tank_open",
+      "seconds": 40.02,
       "pose_source": "kinematic illustration"
     }
   ],

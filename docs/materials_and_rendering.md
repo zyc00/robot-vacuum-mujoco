@@ -1,8 +1,8 @@
 # 材质与高质量渲染
 
-第二版在近似任务模型上细化视觉几何，保持原有拆装物理。新增轮胎齿块、主刷螺旋叶片、万向轮叉架、螺钉沉孔、底部盖板、光学窗口、刮条筋条和水箱成型细节；没有声称从视频恢复实物 BRDF、真实微观结构或精确尺寸。
+第二版在近似任务模型上细化视觉几何，本次另将箱盖拆为独立刚体并加入可转动翻扣，形成箱盖拆装任务。新增轮胎齿块、主刷螺旋叶片、万向轮叉架、螺钉沉孔、底部盖板、光学窗口、刮条筋条和水箱成型细节；没有声称从视频恢复实物 BRDF、真实微观结构或精确尺寸。
 
-[`scripts/visual_details.py`](../scripts/visual_details.py) 生成 245 个视觉细节对象，并将它们合并为 24 个按刚体和材质分组的 MuJoCo 视觉网格。它们没有新增碰撞或质量。STEP 与碰撞代理保留原有任务近似；高精度外观在 USD、GLB、Blender 与 `appearance/details/` 中。螺钉、标贴和传感器的具体规格属于参考视频指导下的建模估计，不是厂家数据。
+[`scripts/visual_details.py`](../scripts/visual_details.py) 生成 253 个视觉细节对象，并将它们合并为 28 个按刚体和材质分组的 MuJoCo 视觉网格。细化网格不新增碰撞或质量。箱盖和卡扣的任务模型另有碰撞代理、铰链及装配约束；原水箱的 0.75 kg 近似质量分配为箱体 0.62 kg、箱盖 0.125 kg、翻扣 0.005 kg。STEP 与碰撞代理仍为任务近似；高精度外观在 USD、GLB、Blender 与 `appearance/details/` 中。螺钉、标贴和传感器的具体规格属于参考视频指导下的建模估计，不是厂家数据。
 
 ## 依据与材质
 
@@ -12,7 +12,8 @@
 | 滚筒 | 视频 1 的 23–33 秒可见灰白绒面和蓝色斜纹 | 圆柱 UV、连续螺旋纹、细密绒面法线，以及仅用于外部渲染的 48,000 条弯曲纱线；减少第一版的大尺度斑驳 |
 | 轮胎与刮片 | 视频 1 可见深色轮胎纹路和深色刮片 | 非金属橡胶；修正旧模型中轮胎纹路的金属外观 |
 | 蓝色服务件 | 视频 1 中的卡扣、端盖和边刷轴座 | 较光滑的蓝色聚合物 |
-| 水箱和盖板 | 视频 2 的 0–6 秒可见浅色箱体、深色盖板和站体 | 浅色聚合物、石墨灰盖板；轻微透光是视觉估计 |
+| 水箱和盖板 | 视频 2 可见深色盖板和站体；用户补充箱体透明、可以看到液面 | 有壁厚的透明塑料，独立闭合水体及边缘弯月面；约六成水位仅为展示设定 |
+| 箱盖卡扣 | 用户近照及确认：卡扣连接箱盖与箱体 | 黑色带孔翻扣、透明凸舌；翻扣独立转动，打开后才能取盖，盖合并关扣后才能锁定 |
 | 外壳表面家族 | 科沃斯官方产品图 | 白色外缘与细颗粒涂层；不把不同地区、不同型号当成同一台实物 |
 
 原始产品照片和视频不随仓库发布。机器人 PBR 贴图由 [`robot_bench/materials.py`](../robot_bench/materials.py) 程序化原创生成；产品照片只用来判断外观，未直接复制到材质中。摄影棚 HDRI 和木质台面使用 Poly Haven 的 CC0 资产，见 [`THIRD_PARTY.md`](../assets/maintenance_vacuum/appearance/THIRD_PARTY.md)。
@@ -23,12 +24,13 @@
 
 ## 查看与重建
 
-[在线 HTTPS 图库与新旧对比](https://zyc00.github.io/robot-vacuum-mujoco/?v=2) · [GitHub 备用图库](gallery.md)。静态图库由 GitHub Pages 托管，不依赖本地 MuJoCo 服务的运行状态或端口。浏览器加载 WebP，点原图可下载完整 PNG。
+[在线 HTTPS 图库与新旧对比](https://zyc00.github.io/robot-vacuum-mujoco/?v=4) · [GitHub 备用图库](gallery.md)。静态图库由 GitHub Pages 托管，不依赖本地 MuJoCo 服务的运行状态或端口。浏览器加载 WebP，点原图可下载完整 PNG。
 
 - [`renders/hero.png`](../assets/maintenance_vacuum/appearance/renders/hero.png)：总览。
 - [`renders/roller.png`](../assets/maintenance_vacuum/appearance/renders/roller.png)：滚筒、轮胎和塑料近景。
 - [`renders/exploded.png`](../assets/maintenance_vacuum/appearance/renders/exploded.png)：静态拆分示意。
-- [`renders/tank.png`](../assets/maintenance_vacuum/appearance/renders/tank.png)：水箱提取示意。
+- [`renders/tank.png`](../assets/maintenance_vacuum/appearance/renders/tank.png)：透明水箱提取、液面与折射示意。
+- [`renders/tank_open.png`](../assets/maintenance_vacuum/appearance/renders/tank_open.png)：打开翻扣并取下箱盖的静态示意。
 - [`studio.blend`](../assets/maintenance_vacuum/appearance/studio.blend)：带灯光、相机的 Blender 场景。
 - [`vacuum_materials.glb`](../assets/maintenance_vacuum/appearance/vacuum_materials.glb)：带贴图的分件模型，glTF 的 Y-up 坐标约定。
 - [`vacuum_materials.usdc`](../assets/maintenance_vacuum/appearance/vacuum_materials.usdc)：分件 USD 模型，米、Z-up。
@@ -54,9 +56,13 @@ uv sync --extra render --cache-dir .cache/uv
 .venv/bin/python -m robot_bench.validate_appearance
 ```
 
-外部渲染使用 RTX 4090 / OptiX 的 Blender Cycles；默认 2800 × 1960、最多 768 samples、自适应采样阈值 0.003、降噪、12 次最大反弹、f/11 景深，以及 Filmic 色彩管理。Poly Haven 的摄影棚 HDRI 提供环境反射，辅以三盏面积光。配置与实测耗时写在 `render_report.json`。当前未在 NVIDIA RTX runtime 中执行这些场景；USD 的材质绑定、UV、相对贴图路径及零件世界位姿已验证。
+外部渲染使用 RTX 4090 / OptiX 的 Blender Cycles；默认 2800 × 1960、最多 768 samples、自适应采样阈值 0.003、降噪、20 次最大反弹、16 次透射反弹、f/11 景深，以及 Filmic 色彩管理。Poly Haven 的摄影棚 HDRI 提供环境反射，辅以三盏面积光。配置与实测耗时写在 `render_report.json`。当前未在 NVIDIA RTX runtime 中执行这些场景；USD 的材质绑定、UV、相对贴图路径及零件世界位姿已验证。
 
-实时浏览器查看器仍使用 MuJoCo 3.6 OpenGL，只显示基础色贴图与近似高光，不显示完整 PBR 法线、粗糙度贴图或细纤维。页面的“光追参考图”入口展示 Cycles 结果，明确与实时画面分开。
+透明箱体采用透射率 1、IOR 1.47 的塑料预设；水体采用 IOR 1.333。粗糙度和折射参数是建模预设，不是对实物的测量。`--water-fill 0.60` 可设置液面高度比例，范围 0–1；水体是闭合静态网格，随水箱刚体移动，没有新增质量、流体动力学或溢出逻辑。
+
+Blender/Cycles 使用真实透射材质；GLB 导出传输与折射率扩展。Blender 3.6 的 USD 导出会丢失透射设置，因此 `robot_bench.export_rtx` 为 USD Preview Surface 写入透明度近似，保证箱体与水体可见；NVIDIA 中的物理折射仍需设置对应透明材质。
+
+实时浏览器查看器仍使用 MuJoCo 3.6 OpenGL，只显示基础色贴图与近似高光，不显示完整 PBR 法线、粗糙度贴图或细纤维。水箱与水体采用透明度近似，不计算光学折射。页面的“光追参考图”入口展示 Cycles 结果，明确与实时画面分开。
 
 ## 选 Omniverse、Isaac Sim，还是 Isaac Lab
 

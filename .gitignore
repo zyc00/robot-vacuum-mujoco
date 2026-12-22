@@ -10,6 +10,7 @@ __pycache__/
 .codex/
 .agents/
 *.mp4
+/Weixin Image_*.jpg
 dist/
 *.log
 *.blend1

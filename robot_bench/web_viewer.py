@@ -68,15 +68,15 @@ class View:
         elif action == "preset":
             self.preset(command["name"])
         elif action == "pause":
-            if self.mode != "exploded":
+            if self.mode not in ("exploded","tank_open"):
                 self.paused = not self.paused
         elif action == "mode":
             mode = command["name"]
-            if mode not in ("assembled", "disassembled", "exploded"):
+            if mode not in ("assembled", "disassembled", "exploded", "tank_open"):
                 raise ValueError("Unknown scene mode")
             self.mode = mode
             self.task.reset("disassembled" if mode == "disassembled" else "assembled")
-            self.paused = mode == "exploded"
+            self.paused = mode in ("exploded","tank_open")
             if mode == "exploded":
                 # Pure geometry inspection. No physics stepping or policy claim.
                 pose = self.task.target_pose("roller"); pose[2] += .16
@@ -87,6 +87,16 @@ class View:
                 self.task.set_pose_for_preview("scraper", pose)
                 pose = self.task.target_pose("water_tank"); pose[2] += .22
                 self.task.set_pose_for_preview("water_tank", pose)
+            elif mode=='tank_open':
+                self.task.release('water_tank')
+                pose=self.task.target_pose('water_tank');pose[2]+=.22
+                self.task.set_pose_for_preview('water_tank',pose)
+                q=int(self.task.model.joint('tank_lid_latch').qposadr[0])
+                self.task.data.qpos[q]=1.05
+                self.task.release('water_tank_lid')
+                pose=self.task.target_pose('water_tank_lid');pose[2]+=.11
+                self.task.set_pose_for_preview('water_tank_lid',pose)
+                self.preset('tank');self.camera.lookat[2]=.87;self.camera.distance=.78;self.camera.azimuth=135
             self.last = time.monotonic()
         elif action == "sites":
             self.option.sitegroup[4] = not self.option.sitegroup[4]
@@ -125,7 +135,7 @@ def make_app(token):
 
     async def render_image(request):
         name = request.match_info["name"]
-        if name not in ("hero", "roller", "exploded", "tank", "hero_before", "roller_before"):
+        if name not in ("hero", "roller", "exploded", "tank", "tank_open", "hero_before", "roller_before"):
             raise web.HTTPNotFound()
         extension = request.match_info["extension"]
         path = ASSET_DIR.parent / "maintenance_vacuum" / "appearance" / "renders" / (name + "." + extension)

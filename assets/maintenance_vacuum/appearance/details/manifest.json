@@ -1,7 +1,8 @@
 {
-  "revision": 2,
+  "revision": 3,
   "units": "m",
   "role": "visual_only",
+  "water_fill_depth_fraction": 0.6,
   "hidden_components": [
     "chassis__side_brush_arm_0",
     "chassis__side_brush_arm_1",
@@ -48,7 +49,8 @@
     "chassis__main_brush",
     "chassis__rim",
     "chassis__housing",
-    "water_tank__water_mark"
+    "water_tank_lid__water_mark",
+    "tank_lid_latch_coarse"
   ],
   "meshes": [
     {
@@ -199,17 +201,17 @@
       "vertices": 304
     },
     {
-      "name": "detail__water_tank__label_ink",
-      "body": "water_tank",
+      "name": "detail__water_tank_lid__label_ink",
+      "body": "water_tank_lid",
       "material": "label_ink",
-      "file": "detail__water_tank__label_ink.obj",
+      "file": "detail__water_tank_lid__label_ink.obj",
       "vertices": 64
     },
     {
-      "name": "detail__water_tank__blade_rubber",
-      "body": "water_tank",
+      "name": "detail__water_tank_lid__blade_rubber",
+      "body": "water_tank_lid",
       "material": "blade_rubber",
-      "file": "detail__water_tank__blade_rubber.obj",
+      "file": "detail__water_tank_lid__blade_rubber.obj",
       "vertices": 288
     },
     {
@@ -218,6 +220,34 @@
       "material": "tank_polymer",
       "file": "detail__water_tank__tank_polymer.obj",
       "vertices": 1128
+    },
+    {
+      "name": "detail__water_tank__label_black",
+      "body": "water_tank",
+      "material": "label_black",
+      "file": "detail__water_tank__label_black.obj",
+      "vertices": 608
+    },
+    {
+      "name": "detail__tank_lid_latch__tank_lid",
+      "body": "tank_lid_latch",
+      "material": "tank_lid",
+      "file": "detail__tank_lid_latch__tank_lid.obj",
+      "vertices": 576
+    },
+    {
+      "name": "detail__water_tank_lid__tank_lid",
+      "body": "water_tank_lid",
+      "material": "tank_lid",
+      "file": "detail__water_tank_lid__tank_lid.obj",
+      "vertices": 304
+    },
+    {
+      "name": "detail__water_tank__clear_water",
+      "body": "water_tank",
+      "material": "clear_water",
+      "file": "detail__water_tank__clear_water.obj",
+      "vertices": 144
     }
   ],
   "materials": {
@@ -228,7 +258,8 @@
         0.8199999872960941
       ],
       "roughness": 0.2800000011920929,
-      "metallic": 0.0
+      "metallic": 0.0,
+      "preview_alpha": 1.0
     },
     "blade_rubber": {
       "color": [
@@ -237,7 +268,8 @@
         0.0739999987481185
       ],
       "roughness": 0.5699999928474426,
-      "metallic": 0.0
+      "metallic": 0.0,
+      "preview_alpha": 1.0
     },
     "tire_rubber": {
       "color": [
@@ -246,7 +278,8 @@
         0.1599999991998655
       ],
       "roughness": 0.6200000047683716,
-      "metallic": 0.0
+      "metallic": 0.0,
+      "preview_alpha": 1.0
     },
     "abs_graphite": {
       "color": [
@@ -255,7 +288,8 @@
         0.12500000174330675
       ],
       "roughness": 0.36000001430511475,
-      "metallic": 0.0
+      "metallic": 0.0,
+      "preview_alpha": 1.0
     },
     "steel_axle": {
       "color": [
@@ -264,7 +298,8 @@
         0.6499999885386016
       ],
       "roughness": 0.30000001192092896,
-      "metallic": 0.8999999761581421
+      "metallic": 0.8999999761581421,
+      "preview_alpha": 1.0
     },
     "blue_polymer": {
       "color": [
@@ -273,7 +308,8 @@
         0.5800000003539741
       ],
       "roughness": 0.28999999165534973,
-      "metallic": 0.0
+      "metallic": 0.0,
+      "preview_alpha": 1.0
     },
     "nylon_bristle": {
       "color": [
@@ -282,7 +318,8 @@
         0.13000000109304727
       ],
       "roughness": 0.550000011920929,
-      "metallic": 0.0
+      "metallic": 0.0,
+      "preview_alpha": 1.0
     },
     "label_black": {
       "color": [
@@ -291,7 +328,8 @@
         0.06000000074816159
       ],
       "roughness": 0.47999998927116394,
-      "metallic": 0.0
+      "metallic": 0.0,
+      "preview_alpha": 1.0
     },
     "label_ink": {
       "color": [
@@ -300,7 +338,8 @@
         0.6300000081935074
       ],
       "roughness": 0.5199999809265137,
-      "metallic": 0.0
+      "metallic": 0.0,
+      "preview_alpha": 1.0
     },
     "sensor_glass": {
       "color": [
@@ -309,7 +348,8 @@
         0.04399999975475757
       ],
       "roughness": 0.12999999523162842,
-      "metallic": 0.07999999821186066
+      "metallic": 0.07999999821186066,
+      "preview_alpha": 1.0
     },
     "smoked_lens": {
       "color": [
@@ -318,7 +358,8 @@
         0.0949999998265528
       ],
       "roughness": 0.1899999976158142,
-      "metallic": 0.15000000596046448
+      "metallic": 0.15000000596046448,
+      "preview_alpha": 1.0
     },
     "station_graphite": {
       "color": [
@@ -327,16 +368,38 @@
         0.17499999785780201
       ],
       "roughness": 0.33000001311302185,
-      "metallic": 0.0
+      "metallic": 0.0,
+      "preview_alpha": 1.0
     },
     "tank_polymer": {
       "color": [
-        0.8899999897937743,
-        0.879999997770552,
-        0.8300000085287765
+        0.9649999954491849,
+        0.9770000007448688,
+        0.9799999955879609
       ],
-      "roughness": 0.25999999046325684,
-      "metallic": 0.0
+      "roughness": 0.07500000298023224,
+      "metallic": 0.0,
+      "preview_alpha": 0.18
+    },
+    "tank_lid": {
+      "color": [
+        0.17000000167603901,
+        0.1649999987159965,
+        0.1549999965614409
+      ],
+      "roughness": 0.30000001192092896,
+      "metallic": 0.0,
+      "preview_alpha": 1.0
+    },
+    "clear_water": {
+      "color": [
+        0.9750000120246675,
+        0.9920000096169234,
+        0.9999999999999999
+      ],
+      "roughness": 0.017999999225139618,
+      "metallic": 0.0,
+      "preview_alpha": 0.28
     }
   }
 }

@@ -1,6 +1,7 @@
 {
   "cad_intersection_threshold_mm3": 0.05,
   "cad_intersections": [],
+  "cad_intersection_scope": "Detachable/fixed part STEP solids; latch root belongs to lid and intentionally overlaps it",
   "visual_mesh_count": 71,
   "mesh_topology_failures": [],
   "cad_units": "mm",
@@ -19,5 +20,13 @@
     0,
     0,
     0
-  ]
+  ],
+  "lid_latch": {
+    "tank_lid_latch": {
+      "angle_rad": -0.0004963651811041583,
+      "closed": true,
+      "released": false
+    }
+  },
+  "tank_assembly_mass_kg": 0.75
 }

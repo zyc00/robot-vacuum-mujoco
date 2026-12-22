@@ -107,6 +107,10 @@ class VacuumTask:
             q = int(self.model.joint(button["joint"]).qposadr[0])
             if self.data.qpos[q] < button["minimum_travel_m"]:
                 raise AssemblyError(f"Press {button['joint']} at least {button['minimum_travel_m']} m first")
+        for latch in self.parts[name].get('release_latches',[]):
+            q=int(self.model.joint(latch['joint']).qposadr[0])
+            if self.data.qpos[q]<latch['minimum_angle_rad']:
+                raise AssemblyError(f"Open {latch['joint']} to at least {latch['minimum_angle_rad']} rad first")
         self.data.eq_active[self.model.equality(f"mount_{name}").id] = 0
         mujoco.mj_forward(self.model, self.data)
 
@@ -134,6 +138,10 @@ class VacuumTask:
         obstructing = [n for n in p.get("install_requires_removed", []) if not self.removed(n)]
         if obstructing:
             raise AssemblyError(f"Keep these parts clear: {', '.join(obstructing)}")
+        for latch in p.get('close_latches',[]):
+            q=int(self.model.joint(latch['joint']).qposadr[0])
+            if abs(self.data.qpos[q])>latch['maximum_angle_rad']:
+                raise AssemblyError(f"Close {latch['joint']} before securing {name}")
         a = self.alignment(name)
         limits = [("position_error_m", "latch_position_tolerance_m"),
                   ("orientation_error_rad", "latch_orientation_tolerance_rad"),
@@ -144,9 +152,12 @@ class VacuumTask:
                 raise AssemblyError(f"{name}: {key}={a[key]:.5g} exceeds {self.manifest[limit]:.5g}")
         mujoco.mj_forward(self.model, self.data)
         bid = self.model.body(name).id
+        subtree={bid}
+        for body in range(1,self.model.nbody):
+            if self.model.body_parentid[body] in subtree:subtree.add(body)
         tol = self.manifest["latch_penetration_tolerance_m"]
         for contact in self.data.contact:
-            if bid in (self.model.geom_bodyid[contact.geom1], self.model.geom_bodyid[contact.geom2]) and contact.dist < -tol:
+            if subtree.intersection((self.model.geom_bodyid[contact.geom1], self.model.geom_bodyid[contact.geom2])) and contact.dist < -tol:
                 raise AssemblyError(f"{name}: collision penetration {-contact.dist:.5g} m exceeds {tol}")
         self.data.eq_active[self.model.equality(f"mount_{name}").id] = 1
         mujoco.mj_forward(self.model, self.data)
@@ -181,10 +192,15 @@ class VacuumTask:
             state[name] = {"pose": self.pose(name).tolist(),
                            "mounted": self.mounted(name), "removed": self.removed(name),
                            **self.alignment(name)}
-        return {"time": self.data.time, "parts": state,
+        latches={}
+        for latch in self.manifest.get('latches',[]):
+            q=int(self.model.joint(latch['name']).qposadr[0]);angle=float(self.data.qpos[q])
+            latches[latch['name']]={'angle_rad':angle,'closed':abs(angle)<=latch['closed_angle_rad'],
+                                   'released':angle>=latch['release_angle_rad']}
+        return {"time": self.data.time, "parts": state, "latches":latches,
                 "assembly_complete": all(p["mounted"] and p["position_error_m"] < .003 and
                                          p["orientation_error_rad"] < math.radians(6)
-                                         for p in state.values()),
+                                         for p in state.values()) and all(l['closed'] for l in latches.values()),
                 "disassembly_complete": all(p["removed"] for p in state.values())}
 
 

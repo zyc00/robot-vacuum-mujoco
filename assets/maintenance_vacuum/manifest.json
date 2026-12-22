@@ -2049,17 +2049,17 @@
     "water_tank": {
       "label": "可提取水箱 / removable water tank",
       "fixed": false,
-      "mass_kg": 0.75,
+      "mass_kg": 0.62,
       "inertia_model": "uniform bounding box approximation",
       "com_m": [
         0.0,
         0.0,
-        0.0888
+        0.0825
       ],
       "diaginertia_kg_m2": [
-        0.0056014225,
-        0.0033589225,
-        0.0050176249999999995
+        0.004259916666666667,
+        0.0024929166666666667,
+        0.003939583333333334
       ],
       "assembled_pose": [
         0.43,
@@ -2098,28 +2098,20 @@
       "clearance_m": 0.185,
       "bounds_local_m": [
         [
-          -0.0745,
-          -0.1205,
+          -0.0725,
+          -0.11750000000000001,
           0.0
         ],
         [
-          0.0745,
-          0.1205,
-          0.1776
+          0.0725,
+          0.11750000000000001,
+          0.165
         ]
       ],
       "visuals": [
         {
           "mesh": "water_tank__reservoir",
           "color": "shell"
-        },
-        {
-          "mesh": "water_tank__lid_with_finger_recess",
-          "color": "dark"
-        },
-        {
-          "mesh": "water_tank__water_mark",
-          "color": "blue"
         }
       ],
       "collision": [
@@ -2187,58 +2179,6 @@
             0.1155,
             0.0845
           ]
-        },
-        {
-          "type": "box",
-          "size": [
-            0.0745,
-            0.10575,
-            0.006
-          ],
-          "pos": [
-            0.0,
-            0.01475,
-            0.171
-          ]
-        },
-        {
-          "type": "box",
-          "size": [
-            0.0745,
-            0.00475,
-            0.006
-          ],
-          "pos": [
-            0.0,
-            -0.11575,
-            0.171
-          ]
-        },
-        {
-          "type": "box",
-          "size": [
-            0.02475,
-            0.01,
-            0.006
-          ],
-          "pos": [
-            -0.04975,
-            -0.101,
-            0.171
-          ]
-        },
-        {
-          "type": "box",
-          "size": [
-            0.02475,
-            0.01,
-            0.006
-          ],
-          "pos": [
-            0.04975,
-            -0.101,
-            0.171
-          ]
         }
       ],
       "tray_pose_world": [
@@ -2259,6 +2199,168 @@
         0.07999999999999996,
         0.0,
         0.145,
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    "water_tank_lid": {
+      "label": "水箱盖 / removable tank lid",
+      "fixed": false,
+      "mass_kg": 0.125,
+      "inertia_model": "uniform bounding box approximation",
+      "com_m": [
+        0.0,
+        0.0,
+        0.0063
+      ],
+      "diaginertia_kg_m2": [
+        0.0006066641666666666,
+        0.00023291416666666666,
+        0.0008362708333333332
+      ],
+      "assembled_pose": [
+        0.43,
+        0.1,
+        0.31,
+        1,
+        0,
+        0,
+        0
+      ],
+      "grasp_pose_local": [
+        0.0,
+        -0.116,
+        0.006,
+        1,
+        0,
+        0,
+        0
+      ],
+      "grasp_approach_local": [
+        0,
+        0,
+        -1
+      ],
+      "gripper_closing_axis_local": [
+        1,
+        0,
+        0
+      ],
+      "tool": "parallel_jaw",
+      "extraction_axis_chassis": [
+        0,
+        0,
+        1
+      ],
+      "clearance_m": 0.075,
+      "bounds_local_m": [
+        [
+          -0.0745,
+          -0.1205,
+          -0.05
+        ],
+        [
+          0.125,
+          0.1205,
+          0.0126
+        ]
+      ],
+      "visuals": [
+        {
+          "mesh": "water_tank_lid__lid_with_finger_recess",
+          "color": "dark"
+        },
+        {
+          "mesh": "water_tank_lid__water_mark",
+          "color": "blue"
+        }
+      ],
+      "collision": [
+        {
+          "type": "box",
+          "size": [
+            0.0745,
+            0.10575,
+            0.006
+          ],
+          "pos": [
+            0.0,
+            0.01475,
+            0.006
+          ]
+        },
+        {
+          "type": "box",
+          "size": [
+            0.0745,
+            0.00475,
+            0.006
+          ],
+          "pos": [
+            0.0,
+            -0.11575,
+            0.006
+          ]
+        },
+        {
+          "type": "box",
+          "size": [
+            0.02475,
+            0.01,
+            0.006
+          ],
+          "pos": [
+            -0.04975,
+            -0.101,
+            0.006
+          ]
+        },
+        {
+          "type": "box",
+          "size": [
+            0.02475,
+            0.01,
+            0.006
+          ],
+          "pos": [
+            0.04975,
+            -0.101,
+            0.006
+          ]
+        }
+      ],
+      "tray_pose_world": [
+        0.1,
+        -0.38,
+        0.455,
+        1,
+        0,
+        0,
+        0
+      ],
+      "remove_after": [],
+      "install_after": [],
+      "install_requires_removed": [],
+      "mount_parent": "water_tank",
+      "release_latches": [
+        {
+          "joint": "tank_lid_latch",
+          "minimum_angle_rad": 0.7
+        }
+      ],
+      "close_latches": [
+        {
+          "joint": "tank_lid_latch",
+          "maximum_angle_rad": 0.1
+        }
+      ],
+      "release_mechanism": "Open the lid-to-reservoir flap before lifting the lid; rigid hinge proxy for an unmeasured compliant clip",
+      "mount_pose_parent": [
+        0.0,
+        0.0,
+        0.165,
         1,
         0,
         0,
@@ -2330,12 +2432,91 @@
       "travel_m": 0.004
     }
   ],
+  "latches": [
+    {
+      "name": "tank_lid_latch",
+      "parent": "water_tank_lid",
+      "pos_local": [
+        0.074,
+        0,
+        -0.0005
+      ],
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "range_rad": [
+        0,
+        1.4
+      ],
+      "mass_kg": 0.005,
+      "stiffness_nm_rad": 0.01,
+      "damping_nms_rad": 0.001,
+      "closed_angle_rad": 0.1,
+      "release_angle_rad": 0.7,
+      "collision": [
+        {
+          "type": "box",
+          "size": [
+            0.00165,
+            0.0215,
+            0.01575
+          ],
+          "pos": [
+            0.00115,
+            0.0,
+            -0.01325
+          ]
+        },
+        {
+          "type": "box",
+          "size": [
+            0.00165,
+            0.0215,
+            0.00475
+          ],
+          "pos": [
+            0.00115,
+            0.0,
+            -0.04175
+          ]
+        },
+        {
+          "type": "box",
+          "size": [
+            0.00165,
+            0.00425,
+            0.00325
+          ],
+          "pos": [
+            0.00115,
+            -0.01725,
+            -0.0335
+          ]
+        },
+        {
+          "type": "box",
+          "size": [
+            0.00165,
+            0.00425,
+            0.00325
+          ],
+          "pos": [
+            0.00115,
+            0.01725,
+            -0.0335
+          ]
+        }
+      ]
+    }
+  ],
   "assumptions": [
     "All dimensions and inertias are design estimates, not measurements.",
     "Robot inversion is a prepared fixture state, not a solved flip task.",
     "Latch button is a spring slider; cap clip and scraper clip are event abstractions.",
-    "Water tank is empty; no fluid, seals, tubing or electrical connections.",
-    "The tank lid is rigidly part of the tank in this task.",
+    "Tank, lid and clip masses total the previous 0.75 kg empty-tank proxy; visual water adds no fluid mass.",
+    "User photo confirms a lid-to-reservoir clip. Hinge axis, angle thresholds and spring constants are illustrative; no elastic snap-through is simulated.",
     "Mount constraints are software-controlled soft welds."
   ]
 }

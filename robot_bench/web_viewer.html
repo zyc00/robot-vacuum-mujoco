@@ -9,7 +9,7 @@
 <header><h1>扫地机器人维护场景 <span style="font-weight:400;color:#91a9bd">/ MuJoCo</span></h1><a href="gallery/" target="_blank" style="color:#79d2b6">查看光追参考图 ↗</a><span id="status">正在连接…</span></header>
 <div class="toolbar" id="cameras"><button data-preset="all" class="active">整体</button><button data-preset="robot">机器人底部</button><button data-preset="roller">滚筒近景</button><button data-preset="tank">水箱近景</button><span class="divider"></span><button id="sites">显示抓取点</button></div>
 <div id="stage"><img id="view" alt="MuJoCo 实时渲染画面"><div id="waiting">正在加载 MuJoCo 场景…</div></div>
-<div class="toolbar" id="modes"><button data-mode="assembled" class="active">装配状态 / 重置</button><button data-mode="exploded">拆分展示</button><button data-mode="disassembled">桌面散件</button><button id="pause">暂停物理</button></div>
+<div class="toolbar" id="modes"><button data-mode="assembled" class="active">装配状态 / 重置</button><button data-mode="exploded">拆分展示</button><button data-mode="tank_open">水箱开扣 / 取盖示意</button><button data-mode="disassembled">桌面散件</button><button id="pause">暂停物理</button></div>
 <footer><span>拖动旋转 · 滚轮缩放 · Shift + 拖动平移 · 触屏双指缩放</span><span id="mode-label">实时物理仿真</span></footer>
 <p class="note">已补充视频参考材质与纹理。本页为实时 MuJoCo OpenGL 渲染；光追参考图使用 Blender Cycles / OptiX。尺寸与隐藏机构为估计，拆分展示为静态示意。当前未接入机械臂或 agent，每个标签页使用独立场景。</p>
 <div id="error" role="status"></div>
@@ -26,8 +26,8 @@ ws.onmessage=event=>{
   if(event.data instanceof Blob){if(frameUrl)URL.revokeObjectURL(frameUrl);frameUrl=URL.createObjectURL(event.data);image.src=frameUrl;return;}
   const state=JSON.parse(event.data);if(state.error){error.textContent=state.error;return;}
   status.textContent=`已连接 · 仿真 ${state.time.toFixed(2)} s${state.paused?' · 暂停':''}`;
-  document.getElementById('pause').textContent=state.paused?'继续物理':'暂停物理';document.getElementById('pause').disabled=state.mode==='exploded';
-  document.getElementById('mode-label').textContent=state.mode==='exploded'?'静态拆分展示 · 物理已暂停':'实时 MuJoCo 物理仿真';
+  document.getElementById('pause').textContent=state.paused?'继续物理':'暂停物理';document.getElementById('pause').disabled=['exploded','tank_open'].includes(state.mode);
+  document.getElementById('mode-label').textContent=['exploded','tank_open'].includes(state.mode)?'静态拆分展示 · 物理已暂停':'实时 MuJoCo 物理仿真';
   document.getElementById('sites').classList.toggle('active',state.sites);
   document.querySelectorAll('[data-mode]').forEach(b=>b.classList.toggle('active',b.dataset.mode===state.mode));
 };

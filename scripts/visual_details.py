@@ -13,8 +13,9 @@ from mathutils import Vector
 
 
 class Details:
-    def __init__(self, bodies, materials, cube):
+    def __init__(self, bodies, materials, cube, water_fill=.60):
         self.bodies, self.materials, self.cube = bodies, materials, cube
+        self.water_fill = water_fill
         self.objects = []
         self.hidden = []
         self.screw_sites = []
@@ -278,13 +279,18 @@ class Details:
         if filled:self.mesh('filled_drop',points,[tuple(range(len(points)))],body,'label_ink')
 
     def station(self):
-        self.hide(['water_tank__water_mark'])
+        self.hide(['water_tank_lid__water_mark','tank_lid_latch_coarse'])
         # Wider moulding radii soften the CAD-sharp top edges without changing fit.
-        for name in ['station__housing','station__other_lid','water_tank__lid_with_finger_recess','water_tank__reservoir']:
+        for name in ['station__housing','station__other_lid','water_tank_lid__lid_with_finger_recess','water_tank__reservoir']:
             obj=bpy.data.objects.get(name)
             if obj:
                 modifier=obj.modifiers.get('Submillimetre visual edge radius')
                 modifier.width=.0012 if 'reservoir' in name else .002;modifier.segments=4
+                if 'reservoir' in name:
+                    # Flat optical panels must not interpolate corner normals across
+                    # CAD triangles: that would bend the visible waterline.
+                    for face in obj.data.polygons:
+                        face.use_smooth=max(abs(v) for v in face.normal)<.999
         self.box('station_front_seam',(0,-.1355,.231),(.314,.001,.166),'station','blade_rubber',.009)
         self.box('station_service_panel',(0,-.1361,.232),(.310,.002,.162),'station','station_graphite',.008)
         self.box('front_status_bezel',(0,-.1373,.264),(.035,.0005,.003),'station','blade_rubber',.001)
@@ -295,9 +301,9 @@ class Details:
             self.box('tray_drain_rib',(-.132+i*.011,-.074,.019),(.003,.188,.003),'station','abs_graphite',.001)
         for x in (-.12,.12):self.box('docking_guide',(x,-.035,.027),(.009,.125,.013),'station','abs_graphite',.003)
         for x in (-.03,.03):self.box('dock_contact',(x,.049,.055),(.012,.003,.020),'station','steel_axle',.001)
-        self.droplet('water_tank',0,.030,.17735)
+        self.droplet('water_tank_lid',0,.030,.01235)
         self.droplet('station',-.080,.030,.32225,True)
-        for body,cx,z in [('water_tank',0,.1646),('station',-.080,.3096)]:
+        for body,cx,z in [('water_tank_lid',0,-.0004),('station',-.080,.3096)]:
             self.tube('lid_gasket',self.rounded_path((cx,0),.144,.234,.006,z),.00055,body,'blade_rubber',8,True)
         # Blow-moulded reservoir ribs, base seam, and a faint parting line.
         for x in (-.0726,.0726):
@@ -305,11 +311,68 @@ class Details:
                 self.box('reservoir_stiffener',(x,y,.081),(.0017,.005,.147),'water_tank','tank_polymer',.0007)
         self.tube('reservoir_base_seam',self.rounded_path((0,0),.1452,.2352,.006,.014),.0004,'water_tank','tank_polymer',6,True)
         self.box('tank_mould_parting_line',(0,-.11765,.081),(.00055,.0003,.145),'water_tank','tank_polymer',.0001)
-        self.text('reservoir_level','MAX',(.07295,-.065,.133),.004,'water_tank','tank_polymer',(math.pi/2,0,math.pi/2))
+        self.text('reservoir_level','MAX',(.07355,-.065,.133),.004,'water_tank','label_black',(math.pi/2,0,math.pi/2))
+        for z in (.045,.09,.13):
+            self.box('reservoir_level_tick',(.0735,-.057,z),(.00012,.012,.0005),'water_tank','label_black',.00005)
+        self.tank_clip()
+        self.liquid()
+
+    def tank_clip(self):
+        """Photo-informed outer flap and translucent catch; mechanics separate.
+
+        The supplied close-up shows a broad dark flap with an oblong window.
+        Dimensions and hidden hinge construction are illustrative.
+        """
+        outer=self.rounded_path((0,.1425),.043,.049,.004,0)
+        opening=self.rounded_path((0,.131),.026,.0065,.0024,0)
+        rings=[(outer,.0735),(outer,.0768),(opening,.0768),(opening,.0735)]
+        vertices=[(x-.074,y,z-.1645) for path,x in rings for y,z,_ in path]
+        n=len(outer);faces=[]
+        for layer in range(4):
+            for i in range(n):
+                j=(i+1)%n;k=(layer+1)%4
+                faces.append((layer*n+i,layer*n+j,k*n+j,k*n+i))
+        flap=self.mesh('reservoir_latch_flap',vertices,faces,'tank_lid_latch','tank_lid')
+        bevel=flap.modifiers.new('Rounded latch edges','BEVEL');bevel.width=.0006;bevel.segments=3
+        for y in (-.015,.015):
+            self.box('reservoir_latch_root',(.074,y,.0005),(.004,.009,.007),'water_tank_lid','tank_lid',.001)
+        self.box('reservoir_latch_catch',(.0754,0,.131),(.006,.024,.004),'water_tank','tank_polymer',.0017)
+
+    def liquid(self):
+        """Closed static water mesh inside the existing hollow reservoir.
+
+        All dimensions are metres. A flat centre and raised edge model a small
+        meniscus; this is a visual depth setting, not a fluid simulation.
+        """
+        if self.water_fill<=0:return
+        bottom=.0042
+        level=bottom+(.161-bottom)*self.water_fill
+        # The CAD cavity is 137 x 227 mm with 3 mm rounded corners. Leave a
+        # 0.15 mm clearance so the liquid never intersects its optical walls.
+        rings=[
+            self.rounded_path((0,0),.1367,.2267,.00285,bottom),
+            self.rounded_path((0,0),.1367,.2267,.00285,level+.00065),
+            self.rounded_path((0,0),.1359,.2259,.00245,level+.00016),
+            self.rounded_path((0,0),.1337,.2237,.00135,level),
+        ]
+        n=len(rings[0]);vertices=[p for ring in rings for p in ring]
+        faces=[tuple(reversed(range(n)))]
+        for layer in range(len(rings)-1):
+            for i in range(n):
+                j=(i+1)%n
+                faces.append((layer*n+i,layer*n+j,(layer+1)*n+j,(layer+1)*n+i))
+        faces.append(tuple(range(3*n,4*n)))
+        obj=self.mesh('reservoir_water',vertices,faces,'water_tank','clear_water')
+        obj['simulation_role']='static_visual_liquid_no_mass_or_collisions'
+        obj['fill_depth_fraction']=self.water_fill
+        obj['surface_height_local_m']=level
+        # The large cap stays perfectly planar; only the small meniscus bends.
+        for face in obj.data.polygons:
+            face.use_smooth=face.index>n and face.index<len(faces)-1
 
 
-def build_details(bodies, materials, cube):
-    d=Details(bodies,materials,cube)
+def build_details(bodies, materials, cube, water_fill=.60):
+    d=Details(bodies,materials,cube,water_fill=water_fill)
     d.chassis();d.service_parts();d.station()
     return d
 
@@ -334,7 +397,7 @@ def export_mujoco_details(details, directory):
             group['uv'].extend([tuple(uv.data[i].uv) if uv else (0,0) for i in triangle.loops])
             group['faces'].append([(start+v+1,first+j+1) for j,v in enumerate(triangle.vertices)])
         evaluated.to_mesh_clear()
-    spec={'revision':2,'units':'m','role':'visual_only','hidden_components':details.hidden,'meshes':[],'materials':{}}
+    spec={'revision':3,'units':'m','role':'visual_only','water_fill_depth_fraction':details.water_fill,'hidden_components':details.hidden,'meshes':[],'materials':{}}
     for (body,material),group in groups.items():
         name='detail__'+body+'__'+material
         with (directory/(name+'.obj')).open('w') as f:
@@ -345,7 +408,7 @@ def export_mujoco_details(details, directory):
         # Display RGB for MuJoCo; Blender shader values are linear.
         linear=bsdf.inputs['Base Color'].default_value[:3]
         srgb=lambda x:12.92*x if x<=.0031308 else 1.055*x**(1/2.4)-.055
-        spec['materials'][material]={'color':[srgb(v) for v in linear], 'roughness':bsdf.inputs['Roughness'].default_value,'metallic':bsdf.inputs['Metallic'].default_value}
+        spec['materials'][material]={'color':[srgb(v) for v in linear], 'roughness':bsdf.inputs['Roughness'].default_value,'metallic':bsdf.inputs['Metallic'].default_value,'preview_alpha':mat.get('preview_alpha',1.)}
         spec['meshes'].append({'name':name,'body':body,'material':material,'file':name+'.obj','vertices':len(group['vertices'])})
     (directory/'manifest.json').write_text(json.dumps(spec,indent=2)+'\n')
     return {'manufactured_objects':len(details.objects),'mujoco_visual_meshes':len(groups),'hidden_coarse_components':len(details.hidden)}

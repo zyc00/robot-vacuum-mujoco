@@ -98,9 +98,59 @@ class MaintenanceTests(unittest.TestCase):
             pose=goal.copy();pose[2]+=lift
             s.set_pose_for_preview("water_tank",pose)
             self.assert_no_part_penetration("water_tank")
+            self.assert_no_part_penetration("water_tank_lid")
         s.latch("water_tank")
         self.assertTrue(s.mounted("roller"))
         self.assertTrue(s.observation()["assembly_complete"])
+
+    def test_tank_lid_requires_open_clip_and_closes_for_assembly(self):
+        s=self.s
+        with self.assertRaisesRegex(AssemblyError,'Open tank_lid_latch'):
+            s.release('water_tank_lid')
+        # Release/extract the whole tank with its lid still clipped on.
+        s.release('water_tank')
+        pose=s.target_pose('water_tank');pose[2]+=.24
+        s.set_pose_for_preview('water_tank',pose)
+        np.testing.assert_allclose(s.pose('water_tank_lid'),s.target_pose('water_tank_lid'),atol=1e-8)
+        q=int(s.model.joint('tank_lid_latch').qposadr[0])
+        s.data.qpos[q]=1.05;mujoco.mj_forward(s.model,s.data)
+        self.assertTrue(s.observation()['latches']['tank_lid_latch']['released'])
+        s.release('water_tank_lid')
+        goal=s.target_pose('water_tank_lid')
+        for distance in np.linspace(0,.12,25):
+            p=goal.copy();p[2]+=distance;s.set_pose_for_preview('water_tank_lid',p)
+            self.assert_no_part_penetration('water_tank_lid')
+            self.assert_no_part_penetration('tank_lid_latch')
+        self.assertTrue(s.removed('water_tank_lid'))
+        s.set_pose_for_preview('water_tank_lid',goal)
+        with self.assertRaisesRegex(AssemblyError,'Close tank_lid_latch'):
+            s.latch('water_tank_lid')
+        s.data.qpos[q]=0;mujoco.mj_forward(s.model,s.data)
+        s.latch('water_tank_lid')
+        s.set_pose_for_preview('water_tank',s.target_pose('water_tank'));s.latch('water_tank')
+        s.step(500)
+        self.assertTrue(s.observation()['assembly_complete'])
+
+    def test_tank_latch_responds_to_torque_and_springs_closed(self):
+        s=self.s;s.model.opt.gravity[:]=0
+        s.release('water_tank')
+        pose=s.target_pose('water_tank');pose[2]+=.24;s.set_pose_for_preview('water_tank',pose)
+        joint=s.model.joint('tank_lid_latch');q=int(joint.qposadr[0]);v=int(joint.dofadr[0])
+        s.data.qfrc_applied[v]=.02;s.step(300)
+        self.assertGreater(s.data.qpos[q],.70)
+        s.release('water_tank_lid')
+        pose=s.target_pose('water_tank_lid');pose[2]+=.12;s.set_pose_for_preview('water_tank_lid',pose)
+        s.data.qfrc_applied[v]=0;s.step(600)
+        self.assertLess(abs(s.data.qpos[q]),.10)
+        self.assertEqual(int(s.data.warning.number.sum()),0)
+
+    def test_tank_lid_target_follows_rotated_reservoir(self):
+        s=self.s;s.release('water_tank')
+        pose=s.target_pose('water_tank');pose[2]+=.24
+        pose[3:]=[np.cos(.2),0,np.sin(.2),0]
+        s.set_pose_for_preview('water_tank',pose)
+        np.testing.assert_allclose(s.pose('water_tank_lid'),s.target_pose('water_tank_lid'),atol=1e-8)
+        np.testing.assert_allclose(s.data.site('target_water_tank_lid').xpos,s.target_pose('water_tank_lid')[:3],atol=1e-8)
 
 
 if __name__ == "__main__":

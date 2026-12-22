@@ -25,12 +25,13 @@ def arguments():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--samples',type=int,default=768)
     p.add_argument('--width',type=int,default=2800)
-    p.add_argument('--shots',nargs='+',choices=['hero','roller','exploded','tank'],default=['hero','roller','exploded','tank'])
+    p.add_argument('--shots',nargs='+',choices=['hero','roller','exploded','tank','tank_open'],default=['hero','roller','exploded','tank','tank_open'])
     p.add_argument('--state',type=Path,help='MuJoCo body poses exported by robot_bench.render_state')
     p.add_argument('--cpu',action='store_true')
     p.add_argument('--skip-export',action='store_true')
     p.add_argument('--export-only',action='store_true')
     p.add_argument('--skip-fibres',action='store_true',help='Fast geometry/lighting preview only')
+    p.add_argument('--water-fill',type=float,default=.60,help='Static visual water depth fraction, from 0 to 1; not fluid physics')
     p.add_argument('--output',type=Path,default=OUT)
     return p.parse_args(sys.argv[sys.argv.index('--')+1:] if '--' in sys.argv else [])
 
@@ -51,9 +52,7 @@ def make_material(name,settings):
     bsdf.inputs['IOR'].default_value=settings.get('ior',1.48)
     if 'Sheen' in bsdf.inputs: bsdf.inputs['Sheen'].default_value=settings.get('sheen',0)
     if 'Transmission' in bsdf.inputs: bsdf.inputs['Transmission'].default_value=settings.get('transmission',0)
-    if 'Subsurface' in bsdf.inputs and name=='tank_polymer':
-        bsdf.inputs['Subsurface'].default_value=.012
-        bsdf.inputs['Subsurface Radius'].default_value=(.001,.0007,.0004)
+    material['preview_alpha']=settings.get('preview_alpha',1.)
     for kind,socket in [('basecolor','Base Color'),('roughness','Roughness'),('normal','Normal')]:
         node=nodes.new('ShaderNodeTexImage');node.name=kind;node.label=kind
         node.image=bpy.data.images.load(str(OUT/settings['maps'][kind]),check_existing=True)
@@ -191,8 +190,14 @@ def set_mode(bodies,manifest,mode):
     for name,part in manifest['parts'].items():
         bodies[name].location=Vector(part['assembled_pose'][:3])+Vector((0,0,.4))
         bodies[name].rotation_mode='QUATERNION';bodies[name].rotation_quaternion=Quaternion((1,0,0,0))
-    if mode in ('exploded','tank'):
+    for latch in manifest.get('latches',[]):
+        bodies[latch['name']].rotation_euler=(0,0,0)
+    if mode in ('exploded','tank','tank_open'):
         bodies['water_tank'].location.z+=.22
+        bodies['water_tank_lid'].location.z+=.22
+    if mode=='tank_open':
+        bodies['water_tank_lid'].location.z+=.11
+        bodies['tank_lid_latch'].rotation_euler.y=-1.05
     if mode=='exploded':
         bodies['roller'].location.z+=.16
         bodies['end_cap'].location.z+=.16;bodies['end_cap'].location.x-=.065
@@ -214,13 +219,14 @@ def apply_state(objects, state):
 
 def main():
     args=arguments();args.output.mkdir(parents=True,exist_ok=True)
+    if not 0<=args.water_fill<=1:raise ValueError('--water-fill must be between 0 and 1')
     (args.output/'renders').mkdir(exist_ok=True)
     bpy.ops.wm.read_factory_settings(use_empty=True)
     scene=bpy.context.scene;scene.unit_settings.system='METRIC';scene.unit_settings.scale_length=1
     scene.render.engine='CYCLES';scene.cycles.samples=args.samples
     scene.cycles.use_denoising=True;scene.cycles.adaptive_threshold=.003
-    scene.cycles.max_bounces=12;scene.cycles.diffuse_bounces=4;scene.cycles.glossy_bounces=6
-    scene.cycles.transmission_bounces=8;scene.cycles.transparent_max_bounces=8
+    scene.cycles.max_bounces=20;scene.cycles.diffuse_bounces=4;scene.cycles.glossy_bounces=6
+    scene.cycles.transmission_bounces=16;scene.cycles.transparent_max_bounces=16
     scene.cycles.seed=20261221
     devices=[]
     if not args.cpu:
@@ -243,6 +249,12 @@ def main():
         ('label_black',(.055,.057,.06),.48,0),('label_ink',(.65,.66,.63),.52,0),
         ('nylon_bristle',(.19,.17,.13),.55,0)]:
         materials[name]=simple_material(name,color,roughness,metallic)
+    water=simple_material('clear_water',(.975,.992,1.),.018)
+    water_bsdf=water.node_tree.nodes.get('Principled BSDF')
+    water_bsdf.inputs['Transmission'].default_value=1.
+    water_bsdf.inputs['IOR'].default_value=1.333
+    water['preview_alpha']=.28
+    materials['clear_water']=water
     bodies={}
     for name,part in manifest['parts'].items():
         empty=bpy.data.objects.new(name,None);bpy.context.collection.objects.link(empty);bodies[name]=empty
@@ -252,10 +264,14 @@ def main():
             if mesh in spec['hidden_components']:continue
             component=spec['components'][mesh]
             import_obj(OUT/component['mesh'],mesh,empty,materials[component['material']])
+    for latch in manifest.get('latches',[]):
+        empty=bpy.data.objects.new(latch['name'],None);bpy.context.collection.objects.link(empty)
+        empty.parent=bodies[latch['parent']];empty.location=latch['pos_local']
+        empty['mujoco_body']=latch['name'];bodies[latch['name']]=empty
     button=manifest['buttons'][0]
     release_button=cube('roller_release_button',button['pos_local'],(.006,.012,.005),materials['blue_polymer'],bodies['chassis'],.0006)
     pose_objects={**bodies, 'roller_release_button':release_button}
-    details=build_details(bodies,materials,cube)
+    details=build_details(bodies,materials,cube,water_fill=args.water_fill)
     if not args.skip_fibres:microfiber(bodies['roller'],materials['mop_microfiber'])
     set_mode(bodies,manifest,'assembled')
     asset_objects=list(bpy.context.scene.objects)
@@ -294,7 +310,8 @@ def main():
         print('EXPORT_COMPLETE',flush=True)
         return
     report={'renderer':'Blender Cycles','blender_version':bpy.app.version_string,'devices':devices or ['CPU'],
-            'revision':2,'samples_max':args.samples,'adaptive_threshold':.003,'denoising':True,'color_management':'Filmic / Medium High Contrast',
+            'revision':3,'samples_max':args.samples,'adaptive_threshold':.003,'denoising':True,'color_management':'Filmic / Medium High Contrast',
+            'water_fill_depth_fraction':args.water_fill,'water_model':'Static closed visual volume with meniscus; no fluid dynamics or added mass',
             'manufactured_detail_objects':len(details.objects),'cosmetic_yarn_strands':0 if args.skip_fibres else 48000,
             'environment':'Poly Haven Studio Small 09, CC0; additional area lights',
             'resolution':[scene.render.resolution_x,scene.render.resolution_y],'renders':[],
@@ -305,12 +322,13 @@ def main():
         'roller':((-.39,-.63,.93),(-.25,-.09,.47),63),
         'exploded':((-.61,-.80,1.06),(-.27,-.08,.53),57),
         'tank':((1.04,-1.12,1.48),(.36,.10,.68),59),
+        'tank_open':((1.08,-.54,1.28),(.43,.08,.91),55),
     }
     external=json.loads(args.state.read_text()) if args.state else None
     if external and (external.get('units')!='m' or external.get('quaternion_order')!='wxyz'):
         raise ValueError('Expected metres and wxyz quaternions')
     for shot in args.shots:
-        set_mode(bodies,manifest,shot if shot in ('tank','exploded') else 'assembled')
+        set_mode(bodies,manifest,shot if shot in ('tank','exploded','tank_open') else 'assembled')
         if external:
             apply_state(pose_objects,external)
         location,target,lens=positions[shot];camera.location=location;aim(camera,target);camera.data.lens=lens

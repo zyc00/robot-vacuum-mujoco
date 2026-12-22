@@ -137,23 +137,24 @@ def make_parts():
         station.add(f"tank_guide_{x}",box(2,210,35,(x,0,145)),"metal")
         station.collision.append(proxy("box",(1,105,17.5),(x,0,162.5)))
 
-    tank=Part("water_tank", "可提取水箱 / removable water tank",(430,100,145),.75,
+    tank=Part("water_tank", "可提取水箱 / removable water tank",(430,100,145),.62,
               (0,-116,171),185)
     tank_body=box(145,235,165,radius=6).cut(box(137,227,163,(0,0,4),3))
-    lid=box(149,241,12,(0,0,165),5).cut(box(50,20,14,(0,-101,164),2))
     tank.add("reservoir",tank_body,"shell")
-    tank.add("lid_with_finger_recess",lid,"dark")
-    tank.add("water_mark",cylinder(7,0.6,(0,30,177)),"blue")
     tank.collision=[proxy("box",(72.5,117.5,2),(0,0,2)),
                     proxy("box",(2,117.5,80.5),(-70.5,0,84.5)),
                     proxy("box",(2,117.5,80.5),(70.5,0,84.5)),
                     proxy("box",(68.5,2,80.5),(0,-115.5,84.5)),
-                    proxy("box",(68.5,2,80.5),(0,115.5,84.5)),
-                    proxy("box",(74.5,105.75,6),(0,14.75,171)),
-                    proxy("box",(74.5,4.75,6),(0,-115.75,171)),
-                    proxy("box",(24.75,10,6),(-49.75,-101,171)),
-                    proxy("box",(24.75,10,6),(49.75,-101,171))]
-    return [chassis,roller,cap,scraper,station,tank]
+                    proxy("box",(68.5,2,80.5),(0,115.5,84.5))]
+    lid=Part("water_tank_lid","水箱盖 / removable tank lid",(430,100,310),.125,
+             (0,-116,6),75)
+    lid.add("lid_with_finger_recess",box(149,241,12,radius=5).cut(box(50,20,14,(0,-101,-1),2)),"dark")
+    lid.add("water_mark",cylinder(7,.6,(0,30,12)),"blue")
+    lid.collision=[proxy("box",(74.5,105.75,6),(0,14.75,6)),
+                   proxy("box",(74.5,4.75,6),(0,-115.75,6)),
+                   proxy("box",(24.75,10,6),(-49.75,-101,6)),
+                   proxy("box",(24.75,10,6),(49.75,-101,6))]
+    return [chassis,roller,cap,scraper,station,tank,lid]
 
 
 def main():
@@ -174,6 +175,12 @@ def main():
                        "install_requires_removed":[], "tray_pose_world":[.43,-.36,.402,1,0,0,0],
                        "gripper_closing_axis_local":[0,1,0],
                        "release_mechanism":"seating weld proxy; footage shows upward extraction, no button"},
+        "water_tank_lid": {"mount_parent":"water_tank", "remove_after":[], "install_after":[],
+                           "install_requires_removed":[], "tray_pose_world":[.10,-.38,.455,1,0,0,0],
+                           "bounds_local_m":[[-.0745,-.1205,-.05],[.125,.1205,.0126]],
+                           "release_latches":[{"joint":"tank_lid_latch","minimum_angle_rad":.70}],
+                           "close_latches":[{"joint":"tank_lid_latch","maximum_angle_rad":.10}],
+                           "release_mechanism":"Open the lid-to-reservoir flap before lifting the lid; rigid hinge proxy for an unmeasured compliant clip"},
     }
     meta=create_manifest_and_cad(parts,OUT,metadata={
         "name":"Video-informed vacuum maintenance",
@@ -191,11 +198,19 @@ def main():
              "model_identity":"not established from the clip"}],
         "buttons":[{"name":"roller_release_button","parent":"chassis",
                     "pos_local":[-.146,-.065,.073], "travel_m":.004}],
+        "latches":[{"name":"tank_lid_latch","parent":"water_tank_lid",
+                    "pos_local":[.074,0,-.0005],"axis":[0,-1,0],"range_rad":[0,1.4],
+                    "mass_kg":.005,"stiffness_nm_rad":.01,"damping_nms_rad":.001,
+                    "closed_angle_rad":.10,"release_angle_rad":.70,
+                    "collision":[proxy("box",(1.65,21.5,15.75),(1.15,0,-13.25)),
+                                 proxy("box",(1.65,21.5,4.75),(1.15,0,-41.75)),
+                                 proxy("box",(1.65,4.25,3.25),(1.15,-17.25,-33.5)),
+                                 proxy("box",(1.65,4.25,3.25),(1.15,17.25,-33.5))]}],
         "assumptions":["All dimensions and inertias are design estimates, not measurements.",
                        "Robot inversion is a prepared fixture state, not a solved flip task.",
                        "Latch button is a spring slider; cap clip and scraper clip are event abstractions.",
-                       "Water tank is empty; no fluid, seals, tubing or electrical connections.",
-                       "The tank lid is rigidly part of the tank in this task.",
+                       "Tank, lid and clip masses total the previous 0.75 kg empty-tank proxy; visual water adds no fluid mass.",
+                       "User photo confirms a lid-to-reservoir clip. Hinge axis, angle thresholds and spring constants are illustrative; no elastic snap-through is simulated.",
                        "Mount constraints are software-controlled soft welds."]
     },part_overrides=overrides)
     write_mjcf(meta,OUT)

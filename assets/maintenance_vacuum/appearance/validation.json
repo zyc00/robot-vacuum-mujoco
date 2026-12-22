@@ -5,25 +5,27 @@
   "usd": [
     {
       "file": "vacuum_materials.usdc",
-      "meshes": 267,
-      "materials": 15,
+      "meshes": 275,
+      "materials": 16,
       "relative_texture_references": 30
     },
     {
       "file": "studio.usdc",
-      "meshes": 269,
-      "materials": 17,
+      "meshes": 277,
+      "materials": 18,
       "relative_texture_references": 33
     },
     {
       "file": "studio_rtx.usda",
-      "meshes": 269,
-      "materials": 17,
+      "meshes": 277,
+      "materials": 18,
       "relative_texture_references": 34
     }
   ],
   "mujoco_load": "pass",
   "normal_maps": "pass",
   "body_pose_parity": "pass",
+  "glb_transmission_and_ior": "pass",
+  "usd_transparency_fallback": "pass",
   "nvidia_rtx_runtime": "not run; these are portable visual assets, not an Isaac Lab task"
 }

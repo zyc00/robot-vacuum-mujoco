@@ -8,7 +8,7 @@
     "height": "linear"
   },
   "design": "Visual estimates from supplied videos and official product images; not measured BRDFs or manufacturer materials.",
-  "physics": "Existing collision geometry, masses, inertias, joints and mount constraints are unchanged.",
+  "physics": "Material generation preserves the current task geometry and dynamics; the tank lid and clip are separate mechanisms defined by build_maintenance.",
   "authorship": "Procedurally authored texture maps. Source photos and raw user videos are not redistributed.",
   "sources": [
     {
@@ -20,6 +20,16 @@
       "id": "video_tank",
       "reference": "User video 2, 0–6 s",
       "observations": "Graphite lid and station; pale reservoir. Model identity not established."
+    },
+    {
+      "id": "user_tank_correction",
+      "reference": "User clarification, 2026-12-21",
+      "observations": "The reservoir is transparent and the liquid level is visible. Fill level and optical constants are illustrative presets, not measurements."
+    },
+    {
+      "id": "tank_clip_photo",
+      "reference": "User close-up and clarification, 2026-12-21",
+      "observations": "Dark flap with oblong opening engages a translucent catch on the reservoir; user confirmed lid-to-reservoir attachment."
     },
     {
       "id": "t90s_official",
@@ -107,17 +117,18 @@
     },
     "tank_polymer": {
       "color": [
-        0.89,
-        0.88,
-        0.83
+        0.965,
+        0.977,
+        0.98
       ],
-      "roughness": 0.26,
+      "roughness": 0.075,
       "metallic": 0.0,
       "tile_m": 0.04,
-      "bump_m": 4e-06,
-      "kind": "grain",
-      "transmission": 0.025,
+      "bump_m": 5e-07,
+      "kind": "clear",
+      "transmission": 1.0,
       "ior": 1.47,
+      "preview_alpha": 0.18,
       "maps": {
         "basecolor": "textures/tank_polymer_basecolor.png",
         "roughness": "textures/tank_polymer_roughness.png",
@@ -510,13 +521,13 @@
       "material": "tank_polymer",
       "mesh": "meshes/water_tank__reservoir.obj"
     },
-    "water_tank__lid_with_finger_recess": {
+    "water_tank_lid__lid_with_finger_recess": {
       "material": "tank_lid",
-      "mesh": "meshes/water_tank__lid_with_finger_recess.obj"
+      "mesh": "meshes/water_tank_lid__lid_with_finger_recess.obj"
     },
-    "water_tank__water_mark": {
-      "material": "tank_polymer",
-      "mesh": "meshes/water_tank__water_mark.obj"
+    "water_tank_lid__water_mark": {
+      "material": "tank_lid",
+      "mesh": "meshes/water_tank_lid__water_mark.obj"
     }
   },
   "hidden_components": [
