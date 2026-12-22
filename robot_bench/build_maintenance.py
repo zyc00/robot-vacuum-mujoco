@@ -199,6 +199,8 @@ def main():
                        "Mount constraints are software-controlled soft welds."]
     },part_overrides=overrides)
     write_mjcf(meta,OUT)
+    from .materials import build_appearance
+    build_appearance(OUT)
     print(f"Built reference maintenance scene: {OUT}")
 
 

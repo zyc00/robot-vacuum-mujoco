@@ -11,3 +11,6 @@
 *.glb binary
 *.png binary
 *.gif binary
+*.usdc binary
+*.blend binary
+*.usda text eol=lf

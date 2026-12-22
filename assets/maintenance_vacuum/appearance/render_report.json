@@ -1,0 +1,39 @@
+{
+  "renderer": "Blender Cycles",
+  "blender_version": "3.6.15",
+  "devices": [
+    "NVIDIA GeForce RTX 4090"
+  ],
+  "samples_max": 512,
+  "adaptive_threshold": 0.006,
+  "denoising": true,
+  "color_management": "Filmic / Medium High Contrast",
+  "resolution": [
+    2200,
+    1540
+  ],
+  "renders": [
+    {
+      "shot": "hero",
+      "seconds": 5.62,
+      "pose_source": "kinematic illustration"
+    },
+    {
+      "shot": "roller",
+      "seconds": 5.73,
+      "pose_source": "kinematic illustration"
+    },
+    {
+      "shot": "exploded",
+      "seconds": 6.19,
+      "pose_source": "kinematic illustration"
+    },
+    {
+      "shot": "tank",
+      "seconds": 7.21,
+      "pose_source": "kinematic illustration"
+    }
+  ],
+  "limitation": "Approximate geometry and visual materials; no measured BRDF. Pile is cosmetic. Preview poses are not policy rollouts.",
+  "usd": "USD Preview Surface visual asset only, no physics schemas. Cycles-only effects can differ in RTX."
+}

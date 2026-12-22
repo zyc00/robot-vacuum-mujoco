@@ -1,0 +1,529 @@
+{
+  "schema_version": 1,
+  "units": "m",
+  "color_space": {
+    "basecolor": "sRGB",
+    "roughness": "linear",
+    "normal": "linear OpenGL +Y",
+    "height": "linear"
+  },
+  "design": "Visual estimates from supplied videos and official product images; not measured BRDFs or manufacturer materials.",
+  "physics": "Existing collision geometry, masses, inertias, joints and mount constraints are unchanged.",
+  "authorship": "Procedurally authored texture maps. Source photos and raw user videos are not redistributed.",
+  "sources": [
+    {
+      "id": "video_roller",
+      "reference": "User video 1, 10–36 s",
+      "observations": "Dark pebbled underside, dark rubber tread, grey-white pile with blue helix, blue service tabs."
+    },
+    {
+      "id": "video_tank",
+      "reference": "User video 2, 0–6 s",
+      "observations": "Graphite lid and station; pale reservoir. Model identity not established."
+    },
+    {
+      "id": "t90s_official",
+      "url": "https://mall.ecovacs.cn/trade-in-detail-21-6413.html?referer=trade_in_index",
+      "observations": "White exterior variant, blue details; product identity T90S PRO matches video 1 title."
+    },
+    {
+      "id": "t90_official",
+      "url": "https://www.ecovacs.com/us/shop/deebot-robotic-vacuum-cleaner/deebot-t90-pro-omni",
+      "observations": "Microfiber roller; fine point-cloud surface finish. Used for material-family context, not model equivalence."
+    }
+  ],
+  "materials": {
+    "abs_graphite": {
+      "color": [
+        0.145,
+        0.151,
+        0.156
+      ],
+      "roughness": 0.48,
+      "metallic": 0.0,
+      "tile_m": 0.025,
+      "bump_m": 2.5e-05,
+      "kind": "grain",
+      "maps": {
+        "basecolor": "textures/abs_graphite_basecolor.png",
+        "roughness": "textures/abs_graphite_roughness.png",
+        "normal": "textures/abs_graphite_normal.png",
+        "height": "textures/abs_graphite_height.png"
+      }
+    },
+    "abs_ivory": {
+      "color": [
+        0.84,
+        0.85,
+        0.82
+      ],
+      "roughness": 0.28,
+      "metallic": 0.0,
+      "tile_m": 0.025,
+      "bump_m": 1.2e-05,
+      "kind": "grain",
+      "maps": {
+        "basecolor": "textures/abs_ivory_basecolor.png",
+        "roughness": "textures/abs_ivory_roughness.png",
+        "normal": "textures/abs_ivory_normal.png",
+        "height": "textures/abs_ivory_height.png"
+      }
+    },
+    "station_graphite": {
+      "color": [
+        0.25,
+        0.255,
+        0.245
+      ],
+      "roughness": 0.47,
+      "metallic": 0.0,
+      "tile_m": 0.035,
+      "bump_m": 2.8e-05,
+      "kind": "grain",
+      "maps": {
+        "basecolor": "textures/station_graphite_basecolor.png",
+        "roughness": "textures/station_graphite_roughness.png",
+        "normal": "textures/station_graphite_normal.png",
+        "height": "textures/station_graphite_height.png"
+      }
+    },
+    "tank_lid": {
+      "color": [
+        0.2,
+        0.205,
+        0.2
+      ],
+      "roughness": 0.36,
+      "metallic": 0.0,
+      "tile_m": 0.03,
+      "bump_m": 1.8e-05,
+      "kind": "grain",
+      "maps": {
+        "basecolor": "textures/tank_lid_basecolor.png",
+        "roughness": "textures/tank_lid_roughness.png",
+        "normal": "textures/tank_lid_normal.png",
+        "height": "textures/tank_lid_height.png"
+      }
+    },
+    "tank_polymer": {
+      "color": [
+        0.85,
+        0.86,
+        0.82
+      ],
+      "roughness": 0.32,
+      "metallic": 0.0,
+      "tile_m": 0.04,
+      "bump_m": 1e-05,
+      "kind": "grain",
+      "transmission": 0.08,
+      "ior": 1.47,
+      "maps": {
+        "basecolor": "textures/tank_polymer_basecolor.png",
+        "roughness": "textures/tank_polymer_roughness.png",
+        "normal": "textures/tank_polymer_normal.png",
+        "height": "textures/tank_polymer_height.png"
+      }
+    },
+    "tire_rubber": {
+      "color": [
+        0.12,
+        0.125,
+        0.12
+      ],
+      "roughness": 0.74,
+      "metallic": 0.0,
+      "tile_m": 0.025,
+      "bump_m": 4.5e-05,
+      "kind": "rubber",
+      "maps": {
+        "basecolor": "textures/tire_rubber_basecolor.png",
+        "roughness": "textures/tire_rubber_roughness.png",
+        "normal": "textures/tire_rubber_normal.png",
+        "height": "textures/tire_rubber_height.png"
+      }
+    },
+    "blade_rubber": {
+      "color": [
+        0.065,
+        0.072,
+        0.074
+      ],
+      "roughness": 0.57,
+      "metallic": 0.0,
+      "tile_m": 0.02,
+      "bump_m": 1.2e-05,
+      "kind": "rubber",
+      "maps": {
+        "basecolor": "textures/blade_rubber_basecolor.png",
+        "roughness": "textures/blade_rubber_roughness.png",
+        "normal": "textures/blade_rubber_normal.png",
+        "height": "textures/blade_rubber_height.png"
+      }
+    },
+    "blue_polymer": {
+      "color": [
+        0.045,
+        0.3,
+        0.58
+      ],
+      "roughness": 0.29,
+      "metallic": 0.0,
+      "tile_m": 0.02,
+      "bump_m": 1.2e-05,
+      "kind": "grain",
+      "maps": {
+        "basecolor": "textures/blue_polymer_basecolor.png",
+        "roughness": "textures/blue_polymer_roughness.png",
+        "normal": "textures/blue_polymer_normal.png",
+        "height": "textures/blue_polymer_height.png"
+      }
+    },
+    "steel_axle": {
+      "color": [
+        0.61,
+        0.64,
+        0.65
+      ],
+      "roughness": 0.3,
+      "metallic": 0.9,
+      "tile_m": 0.03,
+      "bump_m": 7e-06,
+      "kind": "brushed",
+      "maps": {
+        "basecolor": "textures/steel_axle_basecolor.png",
+        "roughness": "textures/steel_axle_roughness.png",
+        "normal": "textures/steel_axle_normal.png",
+        "height": "textures/steel_axle_height.png"
+      }
+    },
+    "mop_microfiber": {
+      "color": [
+        0.74,
+        0.76,
+        0.74
+      ],
+      "roughness": 0.9,
+      "metallic": 0.0,
+      "tile_m": 0.26,
+      "bump_m": 0.00032,
+      "kind": "mop",
+      "sheen": 0.65,
+      "maps": {
+        "basecolor": "textures/mop_microfiber_basecolor.png",
+        "roughness": "textures/mop_microfiber_roughness.png",
+        "normal": "textures/mop_microfiber_normal.png",
+        "height": "textures/mop_microfiber_height.png"
+      }
+    },
+    "brush_helix": {
+      "color": [
+        0.1,
+        0.12,
+        0.15
+      ],
+      "roughness": 0.48,
+      "metallic": 0.0,
+      "tile_m": 0.18,
+      "bump_m": 6e-05,
+      "kind": "brush",
+      "maps": {
+        "basecolor": "textures/brush_helix_basecolor.png",
+        "roughness": "textures/brush_helix_roughness.png",
+        "normal": "textures/brush_helix_normal.png",
+        "height": "textures/brush_helix_height.png"
+      }
+    },
+    "work_surface": {
+      "color": [
+        0.34,
+        0.38,
+        0.38
+      ],
+      "roughness": 0.78,
+      "metallic": 0.0,
+      "tile_m": 0.15,
+      "bump_m": 2.2e-05,
+      "kind": "grain",
+      "maps": {
+        "basecolor": "textures/work_surface_basecolor.png",
+        "roughness": "textures/work_surface_roughness.png",
+        "normal": "textures/work_surface_normal.png",
+        "height": "textures/work_surface_height.png"
+      }
+    }
+  },
+  "components": {
+    "chassis__housing": {
+      "material": "abs_graphite",
+      "mesh": "meshes/chassis__housing.obj"
+    },
+    "chassis__rim": {
+      "material": "abs_ivory",
+      "mesh": "meshes/chassis__rim.obj"
+    },
+    "chassis__roller_trough": {
+      "material": "abs_ivory",
+      "mesh": "meshes/chassis__roller_trough.obj"
+    },
+    "chassis__trough_end_-142": {
+      "material": "abs_ivory",
+      "mesh": "meshes/chassis__trough_end_-142.obj"
+    },
+    "chassis__trough_end_142": {
+      "material": "abs_ivory",
+      "mesh": "meshes/chassis__trough_end_142.obj"
+    },
+    "chassis__wheel_-125": {
+      "material": "tire_rubber",
+      "mesh": "meshes/chassis__wheel_-125.obj"
+    },
+    "chassis__tread_-125_0": {
+      "material": "tire_rubber",
+      "mesh": "meshes/chassis__tread_-125_0.obj"
+    },
+    "chassis__tread_-125_1": {
+      "material": "tire_rubber",
+      "mesh": "meshes/chassis__tread_-125_1.obj"
+    },
+    "chassis__tread_-125_2": {
+      "material": "tire_rubber",
+      "mesh": "meshes/chassis__tread_-125_2.obj"
+    },
+    "chassis__tread_-125_3": {
+      "material": "tire_rubber",
+      "mesh": "meshes/chassis__tread_-125_3.obj"
+    },
+    "chassis__tread_-125_4": {
+      "material": "tire_rubber",
+      "mesh": "meshes/chassis__tread_-125_4.obj"
+    },
+    "chassis__tread_-125_5": {
+      "material": "tire_rubber",
+      "mesh": "meshes/chassis__tread_-125_5.obj"
+    },
+    "chassis__tread_-125_6": {
+      "material": "tire_rubber",
+      "mesh": "meshes/chassis__tread_-125_6.obj"
+    },
+    "chassis__tread_-125_7": {
+      "material": "tire_rubber",
+      "mesh": "meshes/chassis__tread_-125_7.obj"
+    },
+    "chassis__tread_-125_8": {
+      "material": "tire_rubber",
+      "mesh": "meshes/chassis__tread_-125_8.obj"
+    },
+    "chassis__tread_-125_9": {
+      "material": "tire_rubber",
+      "mesh": "meshes/chassis__tread_-125_9.obj"
+    },
+    "chassis__tread_-125_10": {
+      "material": "tire_rubber",
+      "mesh": "meshes/chassis__tread_-125_10.obj"
+    },
+    "chassis__tread_-125_11": {
+      "material": "tire_rubber",
+      "mesh": "meshes/chassis__tread_-125_11.obj"
+    },
+    "chassis__tread_-125_12": {
+      "material": "tire_rubber",
+      "mesh": "meshes/chassis__tread_-125_12.obj"
+    },
+    "chassis__tread_-125_13": {
+      "material": "tire_rubber",
+      "mesh": "meshes/chassis__tread_-125_13.obj"
+    },
+    "chassis__tread_-125_14": {
+      "material": "tire_rubber",
+      "mesh": "meshes/chassis__tread_-125_14.obj"
+    },
+    "chassis__tread_-125_15": {
+      "material": "tire_rubber",
+      "mesh": "meshes/chassis__tread_-125_15.obj"
+    },
+    "chassis__tread_-125_16": {
+      "material": "tire_rubber",
+      "mesh": "meshes/chassis__tread_-125_16.obj"
+    },
+    "chassis__tread_-125_17": {
+      "material": "tire_rubber",
+      "mesh": "meshes/chassis__tread_-125_17.obj"
+    },
+    "chassis__wheel_125": {
+      "material": "tire_rubber",
+      "mesh": "meshes/chassis__wheel_125.obj"
+    },
+    "chassis__tread_125_0": {
+      "material": "tire_rubber",
+      "mesh": "meshes/chassis__tread_125_0.obj"
+    },
+    "chassis__tread_125_1": {
+      "material": "tire_rubber",
+      "mesh": "meshes/chassis__tread_125_1.obj"
+    },
+    "chassis__tread_125_2": {
+      "material": "tire_rubber",
+      "mesh": "meshes/chassis__tread_125_2.obj"
+    },
+    "chassis__tread_125_3": {
+      "material": "tire_rubber",
+      "mesh": "meshes/chassis__tread_125_3.obj"
+    },
+    "chassis__tread_125_4": {
+      "material": "tire_rubber",
+      "mesh": "meshes/chassis__tread_125_4.obj"
+    },
+    "chassis__tread_125_5": {
+      "material": "tire_rubber",
+      "mesh": "meshes/chassis__tread_125_5.obj"
+    },
+    "chassis__tread_125_6": {
+      "material": "tire_rubber",
+      "mesh": "meshes/chassis__tread_125_6.obj"
+    },
+    "chassis__tread_125_7": {
+      "material": "tire_rubber",
+      "mesh": "meshes/chassis__tread_125_7.obj"
+    },
+    "chassis__tread_125_8": {
+      "material": "tire_rubber",
+      "mesh": "meshes/chassis__tread_125_8.obj"
+    },
+    "chassis__tread_125_9": {
+      "material": "tire_rubber",
+      "mesh": "meshes/chassis__tread_125_9.obj"
+    },
+    "chassis__tread_125_10": {
+      "material": "tire_rubber",
+      "mesh": "meshes/chassis__tread_125_10.obj"
+    },
+    "chassis__tread_125_11": {
+      "material": "tire_rubber",
+      "mesh": "meshes/chassis__tread_125_11.obj"
+    },
+    "chassis__tread_125_12": {
+      "material": "tire_rubber",
+      "mesh": "meshes/chassis__tread_125_12.obj"
+    },
+    "chassis__tread_125_13": {
+      "material": "tire_rubber",
+      "mesh": "meshes/chassis__tread_125_13.obj"
+    },
+    "chassis__tread_125_14": {
+      "material": "tire_rubber",
+      "mesh": "meshes/chassis__tread_125_14.obj"
+    },
+    "chassis__tread_125_15": {
+      "material": "tire_rubber",
+      "mesh": "meshes/chassis__tread_125_15.obj"
+    },
+    "chassis__tread_125_16": {
+      "material": "tire_rubber",
+      "mesh": "meshes/chassis__tread_125_16.obj"
+    },
+    "chassis__tread_125_17": {
+      "material": "tire_rubber",
+      "mesh": "meshes/chassis__tread_125_17.obj"
+    },
+    "chassis__main_brush": {
+      "material": "brush_helix",
+      "mesh": "meshes/chassis__main_brush.obj"
+    },
+    "chassis__caster": {
+      "material": "tire_rubber",
+      "mesh": "meshes/chassis__caster.obj"
+    },
+    "chassis__side_brush_hub": {
+      "material": "blue_polymer",
+      "mesh": "meshes/chassis__side_brush_hub.obj"
+    },
+    "chassis__side_brush_arm_0": {
+      "material": "blade_rubber",
+      "mesh": "meshes/chassis__side_brush_arm_0.obj"
+    },
+    "chassis__side_brush_arm_1": {
+      "material": "blade_rubber",
+      "mesh": "meshes/chassis__side_brush_arm_1.obj"
+    },
+    "chassis__scraper_mount_-90": {
+      "material": "abs_graphite",
+      "mesh": "meshes/chassis__scraper_mount_-90.obj"
+    },
+    "chassis__scraper_mount_90": {
+      "material": "abs_graphite",
+      "mesh": "meshes/chassis__scraper_mount_90.obj"
+    },
+    "roller__sleeve": {
+      "material": "mop_microfiber",
+      "mesh": "meshes/roller__sleeve.obj"
+    },
+    "end_cap__cap": {
+      "material": "abs_ivory",
+      "mesh": "meshes/end_cap__cap.obj"
+    },
+    "end_cap__axle": {
+      "material": "steel_axle",
+      "mesh": "meshes/end_cap__axle.obj"
+    },
+    "end_cap__blue_tab": {
+      "material": "blue_polymer",
+      "mesh": "meshes/end_cap__blue_tab.obj"
+    },
+    "scraper__rail": {
+      "material": "abs_ivory",
+      "mesh": "meshes/scraper__rail.obj"
+    },
+    "scraper__blade": {
+      "material": "blade_rubber",
+      "mesh": "meshes/scraper__blade.obj"
+    },
+    "scraper__release_tab": {
+      "material": "blue_polymer",
+      "mesh": "meshes/scraper__release_tab.obj"
+    },
+    "station__housing": {
+      "material": "station_graphite",
+      "mesh": "meshes/station__housing.obj"
+    },
+    "station__divider": {
+      "material": "station_graphite",
+      "mesh": "meshes/station__divider.obj"
+    },
+    "station__other_tank": {
+      "material": "tank_polymer",
+      "mesh": "meshes/station__other_tank.obj"
+    },
+    "station__other_lid": {
+      "material": "tank_lid",
+      "mesh": "meshes/station__other_lid.obj"
+    },
+    "station__tank_guide_5": {
+      "material": "station_graphite",
+      "mesh": "meshes/station__tank_guide_5.obj"
+    },
+    "station__tank_guide_155": {
+      "material": "station_graphite",
+      "mesh": "meshes/station__tank_guide_155.obj"
+    },
+    "water_tank__reservoir": {
+      "material": "tank_polymer",
+      "mesh": "meshes/water_tank__reservoir.obj"
+    },
+    "water_tank__lid_with_finger_recess": {
+      "material": "tank_lid",
+      "mesh": "meshes/water_tank__lid_with_finger_recess.obj"
+    },
+    "water_tank__water_mark": {
+      "material": "tank_polymer",
+      "mesh": "meshes/water_tank__water_mark.obj"
+    }
+  },
+  "hidden_components": [
+    "roller__band_0",
+    "roller__band_1",
+    "roller__band_2",
+    "roller__band_3",
+    "roller__band_4"
+  ]
+}

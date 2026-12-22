@@ -1,0 +1,45 @@
+#usda 1.0
+(
+    customLayerData = {
+        string physics = "Visual reference only. Dynamics and task constraints live in the MuJoCo scene."
+        string usage = "Open in Isaac Sim / Omniverse, select Studio_camera and RTX Interactive Path Tracing."
+        string validation = "USD structure and dependencies validated; NVIDIA RTX runtime not tested."
+    }
+    defaultPrim = "Studio"
+    metersPerUnit = 1
+    renderSettingsPrimPath = "/Render/Settings"
+    subLayers = [
+        @studio.usdc@
+    ]
+    upAxis = "Z"
+)
+
+over "Studio"
+{
+    def DomeLight "Environment"
+    {
+        color3f inputs:color = (0.72, 0.78, 0.86)
+        float inputs:intensity = 0.18
+    }
+}
+
+def "Render"
+{
+    def RenderSettings "Settings"
+    {
+        rel camera = </Studio/Studio_camera/Camera>
+        rel products = </Render/Products/Preview>
+        uniform int2 resolution = (2200, 1540)
+    }
+
+    def "Products"
+    {
+        def RenderProduct "Preview"
+        {
+            rel camera = </Studio/Studio_camera/Camera>
+            token productName = "renders/rtx_preview.exr"
+            uniform token productType = "raster"
+        }
+    }
+}
+

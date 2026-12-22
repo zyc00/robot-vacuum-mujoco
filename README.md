@@ -6,6 +6,16 @@
 
 ![参考视频驱动的维护场景](assets/maintenance_vacuum/preview/overview.png)
 
+## 新增材质与光追预览
+
+已按参考视频和官方产品图补充 12 组 PBR 材质、48 张贴图，以及可导入 NVIDIA 工具的 USD 场景。深色塑料、橡胶轮胎和灰白蓝纹绒面采用不同的粗糙度与法线细节；原有拆装物理参数保持一致。
+
+![滚筒与塑料材质的 Cycles 光追参考](assets/maintenance_vacuum/appearance/renders/roller.png)
+
+[完整材质与渲染说明](docs/materials_and_rendering.md) · [NVIDIA USD 入口](assets/maintenance_vacuum/appearance/studio_rtx.usda) · [带材质 GLB](assets/maintenance_vacuum/appearance/vacuum_materials.glb) · [Blender 场景](assets/maintenance_vacuum/appearance/studio.blend)
+
+参考图由 Blender Cycles / RTX 4090 OptiX 生成，USD 已验证结构和资源路径，尚未在 NVIDIA RTX runtime 中运行。浏览器中的实时 MuJoCo 页面使用基础色贴图，可点“光追参考图”查看高质量静帧。
+
 ## 先看主要场景
 
 入口：[`assets/maintenance_vacuum/mjcf/scene.xml`](assets/maintenance_vacuum/mjcf/scene.xml)。

@@ -1,4 +1,4 @@
-<mujoco model="modular_vacuum_assembly">
+<mujoco model="video_informed_vacuum_maintenance">
   <compiler angle="radian" meshdir="../meshes" autolimits="true" />
   <option timestep="0.002" integrator="implicitfast" solver="Newton" iterations="60" gravity="0 0 -9.81" cone="elliptic" />
   <size memory="128M" />
@@ -27,135 +27,159 @@
     <material name="green" rgba="0.23 0.61 0.46 1" specular="0.3" shininess="0.35" />
     <material name="metal" rgba="0.57 0.63 0.68 1" specular="0.3" shininess="0.35" />
     <material name="mop" rgba="0.64 0.81 0.82 1" specular="0.3" shininess="0.35" />
-    <mesh name="chassis__housing" file="chassis__housing.obj" />
-    <mesh name="chassis__rim" file="chassis__rim.obj" />
-    <mesh name="chassis__roller_trough" file="chassis__roller_trough.obj" />
-    <mesh name="chassis__trough_end_-142" file="chassis__trough_end_-142.obj" />
-    <mesh name="chassis__trough_end_142" file="chassis__trough_end_142.obj" />
-    <mesh name="chassis__wheel_-125" file="chassis__wheel_-125.obj" />
-    <mesh name="chassis__tread_-125_0" file="chassis__tread_-125_0.obj" />
-    <mesh name="chassis__tread_-125_1" file="chassis__tread_-125_1.obj" />
-    <mesh name="chassis__tread_-125_2" file="chassis__tread_-125_2.obj" />
-    <mesh name="chassis__tread_-125_3" file="chassis__tread_-125_3.obj" />
-    <mesh name="chassis__tread_-125_4" file="chassis__tread_-125_4.obj" />
-    <mesh name="chassis__tread_-125_5" file="chassis__tread_-125_5.obj" />
-    <mesh name="chassis__tread_-125_6" file="chassis__tread_-125_6.obj" />
-    <mesh name="chassis__tread_-125_7" file="chassis__tread_-125_7.obj" />
-    <mesh name="chassis__tread_-125_8" file="chassis__tread_-125_8.obj" />
-    <mesh name="chassis__tread_-125_9" file="chassis__tread_-125_9.obj" />
-    <mesh name="chassis__tread_-125_10" file="chassis__tread_-125_10.obj" />
-    <mesh name="chassis__tread_-125_11" file="chassis__tread_-125_11.obj" />
-    <mesh name="chassis__tread_-125_12" file="chassis__tread_-125_12.obj" />
-    <mesh name="chassis__tread_-125_13" file="chassis__tread_-125_13.obj" />
-    <mesh name="chassis__tread_-125_14" file="chassis__tread_-125_14.obj" />
-    <mesh name="chassis__tread_-125_15" file="chassis__tread_-125_15.obj" />
-    <mesh name="chassis__tread_-125_16" file="chassis__tread_-125_16.obj" />
-    <mesh name="chassis__tread_-125_17" file="chassis__tread_-125_17.obj" />
-    <mesh name="chassis__wheel_125" file="chassis__wheel_125.obj" />
-    <mesh name="chassis__tread_125_0" file="chassis__tread_125_0.obj" />
-    <mesh name="chassis__tread_125_1" file="chassis__tread_125_1.obj" />
-    <mesh name="chassis__tread_125_2" file="chassis__tread_125_2.obj" />
-    <mesh name="chassis__tread_125_3" file="chassis__tread_125_3.obj" />
-    <mesh name="chassis__tread_125_4" file="chassis__tread_125_4.obj" />
-    <mesh name="chassis__tread_125_5" file="chassis__tread_125_5.obj" />
-    <mesh name="chassis__tread_125_6" file="chassis__tread_125_6.obj" />
-    <mesh name="chassis__tread_125_7" file="chassis__tread_125_7.obj" />
-    <mesh name="chassis__tread_125_8" file="chassis__tread_125_8.obj" />
-    <mesh name="chassis__tread_125_9" file="chassis__tread_125_9.obj" />
-    <mesh name="chassis__tread_125_10" file="chassis__tread_125_10.obj" />
-    <mesh name="chassis__tread_125_11" file="chassis__tread_125_11.obj" />
-    <mesh name="chassis__tread_125_12" file="chassis__tread_125_12.obj" />
-    <mesh name="chassis__tread_125_13" file="chassis__tread_125_13.obj" />
-    <mesh name="chassis__tread_125_14" file="chassis__tread_125_14.obj" />
-    <mesh name="chassis__tread_125_15" file="chassis__tread_125_15.obj" />
-    <mesh name="chassis__tread_125_16" file="chassis__tread_125_16.obj" />
-    <mesh name="chassis__tread_125_17" file="chassis__tread_125_17.obj" />
-    <mesh name="chassis__main_brush" file="chassis__main_brush.obj" />
-    <mesh name="chassis__caster" file="chassis__caster.obj" />
-    <mesh name="chassis__side_brush_hub" file="chassis__side_brush_hub.obj" />
-    <mesh name="chassis__side_brush_arm_0" file="chassis__side_brush_arm_0.obj" />
-    <mesh name="chassis__side_brush_arm_1" file="chassis__side_brush_arm_1.obj" />
-    <mesh name="chassis__scraper_mount_-90" file="chassis__scraper_mount_-90.obj" />
-    <mesh name="chassis__scraper_mount_90" file="chassis__scraper_mount_90.obj" />
-    <mesh name="roller__sleeve" file="roller__sleeve.obj" />
+    <mesh name="chassis__housing" file="../appearance/meshes/chassis__housing.obj" />
+    <mesh name="chassis__rim" file="../appearance/meshes/chassis__rim.obj" />
+    <mesh name="chassis__roller_trough" file="../appearance/meshes/chassis__roller_trough.obj" />
+    <mesh name="chassis__trough_end_-142" file="../appearance/meshes/chassis__trough_end_-142.obj" />
+    <mesh name="chassis__trough_end_142" file="../appearance/meshes/chassis__trough_end_142.obj" />
+    <mesh name="chassis__wheel_-125" file="../appearance/meshes/chassis__wheel_-125.obj" />
+    <mesh name="chassis__tread_-125_0" file="../appearance/meshes/chassis__tread_-125_0.obj" />
+    <mesh name="chassis__tread_-125_1" file="../appearance/meshes/chassis__tread_-125_1.obj" />
+    <mesh name="chassis__tread_-125_2" file="../appearance/meshes/chassis__tread_-125_2.obj" />
+    <mesh name="chassis__tread_-125_3" file="../appearance/meshes/chassis__tread_-125_3.obj" />
+    <mesh name="chassis__tread_-125_4" file="../appearance/meshes/chassis__tread_-125_4.obj" />
+    <mesh name="chassis__tread_-125_5" file="../appearance/meshes/chassis__tread_-125_5.obj" />
+    <mesh name="chassis__tread_-125_6" file="../appearance/meshes/chassis__tread_-125_6.obj" />
+    <mesh name="chassis__tread_-125_7" file="../appearance/meshes/chassis__tread_-125_7.obj" />
+    <mesh name="chassis__tread_-125_8" file="../appearance/meshes/chassis__tread_-125_8.obj" />
+    <mesh name="chassis__tread_-125_9" file="../appearance/meshes/chassis__tread_-125_9.obj" />
+    <mesh name="chassis__tread_-125_10" file="../appearance/meshes/chassis__tread_-125_10.obj" />
+    <mesh name="chassis__tread_-125_11" file="../appearance/meshes/chassis__tread_-125_11.obj" />
+    <mesh name="chassis__tread_-125_12" file="../appearance/meshes/chassis__tread_-125_12.obj" />
+    <mesh name="chassis__tread_-125_13" file="../appearance/meshes/chassis__tread_-125_13.obj" />
+    <mesh name="chassis__tread_-125_14" file="../appearance/meshes/chassis__tread_-125_14.obj" />
+    <mesh name="chassis__tread_-125_15" file="../appearance/meshes/chassis__tread_-125_15.obj" />
+    <mesh name="chassis__tread_-125_16" file="../appearance/meshes/chassis__tread_-125_16.obj" />
+    <mesh name="chassis__tread_-125_17" file="../appearance/meshes/chassis__tread_-125_17.obj" />
+    <mesh name="chassis__wheel_125" file="../appearance/meshes/chassis__wheel_125.obj" />
+    <mesh name="chassis__tread_125_0" file="../appearance/meshes/chassis__tread_125_0.obj" />
+    <mesh name="chassis__tread_125_1" file="../appearance/meshes/chassis__tread_125_1.obj" />
+    <mesh name="chassis__tread_125_2" file="../appearance/meshes/chassis__tread_125_2.obj" />
+    <mesh name="chassis__tread_125_3" file="../appearance/meshes/chassis__tread_125_3.obj" />
+    <mesh name="chassis__tread_125_4" file="../appearance/meshes/chassis__tread_125_4.obj" />
+    <mesh name="chassis__tread_125_5" file="../appearance/meshes/chassis__tread_125_5.obj" />
+    <mesh name="chassis__tread_125_6" file="../appearance/meshes/chassis__tread_125_6.obj" />
+    <mesh name="chassis__tread_125_7" file="../appearance/meshes/chassis__tread_125_7.obj" />
+    <mesh name="chassis__tread_125_8" file="../appearance/meshes/chassis__tread_125_8.obj" />
+    <mesh name="chassis__tread_125_9" file="../appearance/meshes/chassis__tread_125_9.obj" />
+    <mesh name="chassis__tread_125_10" file="../appearance/meshes/chassis__tread_125_10.obj" />
+    <mesh name="chassis__tread_125_11" file="../appearance/meshes/chassis__tread_125_11.obj" />
+    <mesh name="chassis__tread_125_12" file="../appearance/meshes/chassis__tread_125_12.obj" />
+    <mesh name="chassis__tread_125_13" file="../appearance/meshes/chassis__tread_125_13.obj" />
+    <mesh name="chassis__tread_125_14" file="../appearance/meshes/chassis__tread_125_14.obj" />
+    <mesh name="chassis__tread_125_15" file="../appearance/meshes/chassis__tread_125_15.obj" />
+    <mesh name="chassis__tread_125_16" file="../appearance/meshes/chassis__tread_125_16.obj" />
+    <mesh name="chassis__tread_125_17" file="../appearance/meshes/chassis__tread_125_17.obj" />
+    <mesh name="chassis__main_brush" file="../appearance/meshes/chassis__main_brush.obj" />
+    <mesh name="chassis__caster" file="../appearance/meshes/chassis__caster.obj" />
+    <mesh name="chassis__side_brush_hub" file="../appearance/meshes/chassis__side_brush_hub.obj" />
+    <mesh name="chassis__side_brush_arm_0" file="../appearance/meshes/chassis__side_brush_arm_0.obj" />
+    <mesh name="chassis__side_brush_arm_1" file="../appearance/meshes/chassis__side_brush_arm_1.obj" />
+    <mesh name="chassis__scraper_mount_-90" file="../appearance/meshes/chassis__scraper_mount_-90.obj" />
+    <mesh name="chassis__scraper_mount_90" file="../appearance/meshes/chassis__scraper_mount_90.obj" />
+    <mesh name="roller__sleeve" file="../appearance/meshes/roller__sleeve.obj" />
     <mesh name="roller__band_0" file="roller__band_0.obj" />
     <mesh name="roller__band_1" file="roller__band_1.obj" />
     <mesh name="roller__band_2" file="roller__band_2.obj" />
     <mesh name="roller__band_3" file="roller__band_3.obj" />
     <mesh name="roller__band_4" file="roller__band_4.obj" />
-    <mesh name="end_cap__cap" file="end_cap__cap.obj" />
-    <mesh name="end_cap__axle" file="end_cap__axle.obj" />
-    <mesh name="end_cap__blue_tab" file="end_cap__blue_tab.obj" />
-    <mesh name="scraper__rail" file="scraper__rail.obj" />
-    <mesh name="scraper__blade" file="scraper__blade.obj" />
-    <mesh name="scraper__release_tab" file="scraper__release_tab.obj" />
-    <mesh name="station__housing" file="station__housing.obj" />
-    <mesh name="station__divider" file="station__divider.obj" />
-    <mesh name="station__other_tank" file="station__other_tank.obj" />
-    <mesh name="station__other_lid" file="station__other_lid.obj" />
-    <mesh name="station__tank_guide_5" file="station__tank_guide_5.obj" />
-    <mesh name="station__tank_guide_155" file="station__tank_guide_155.obj" />
-    <mesh name="water_tank__reservoir" file="water_tank__reservoir.obj" />
-    <mesh name="water_tank__lid_with_finger_recess" file="water_tank__lid_with_finger_recess.obj" />
-    <mesh name="water_tank__water_mark" file="water_tank__water_mark.obj" />
+    <mesh name="end_cap__cap" file="../appearance/meshes/end_cap__cap.obj" />
+    <mesh name="end_cap__axle" file="../appearance/meshes/end_cap__axle.obj" />
+    <mesh name="end_cap__blue_tab" file="../appearance/meshes/end_cap__blue_tab.obj" />
+    <mesh name="scraper__rail" file="../appearance/meshes/scraper__rail.obj" />
+    <mesh name="scraper__blade" file="../appearance/meshes/scraper__blade.obj" />
+    <mesh name="scraper__release_tab" file="../appearance/meshes/scraper__release_tab.obj" />
+    <mesh name="station__housing" file="../appearance/meshes/station__housing.obj" />
+    <mesh name="station__divider" file="../appearance/meshes/station__divider.obj" />
+    <mesh name="station__other_tank" file="../appearance/meshes/station__other_tank.obj" />
+    <mesh name="station__other_lid" file="../appearance/meshes/station__other_lid.obj" />
+    <mesh name="station__tank_guide_5" file="../appearance/meshes/station__tank_guide_5.obj" />
+    <mesh name="station__tank_guide_155" file="../appearance/meshes/station__tank_guide_155.obj" />
+    <mesh name="water_tank__reservoir" file="../appearance/meshes/water_tank__reservoir.obj" />
+    <mesh name="water_tank__lid_with_finger_recess" file="../appearance/meshes/water_tank__lid_with_finger_recess.obj" />
+    <mesh name="water_tank__water_mark" file="../appearance/meshes/water_tank__water_mark.obj" />
+    <texture name="pbr_tex_abs_graphite" type="2d" file="../appearance/textures/abs_graphite_basecolor.png" />
+    <material name="pbr_abs_graphite" texture="pbr_tex_abs_graphite" rgba="1 1 1 1" specular="0.25" shininess="0.27040000000000003" texuniform="false" />
+    <texture name="pbr_tex_abs_ivory" type="2d" file="../appearance/textures/abs_ivory_basecolor.png" />
+    <material name="pbr_abs_ivory" texture="pbr_tex_abs_ivory" rgba="1 1 1 1" specular="0.25" shininess="0.5184" texuniform="false" />
+    <texture name="pbr_tex_station_graphite" type="2d" file="../appearance/textures/station_graphite_basecolor.png" />
+    <material name="pbr_station_graphite" texture="pbr_tex_station_graphite" rgba="1 1 1 1" specular="0.25" shininess="0.28090000000000004" texuniform="false" />
+    <texture name="pbr_tex_tank_lid" type="2d" file="../appearance/textures/tank_lid_basecolor.png" />
+    <material name="pbr_tank_lid" texture="pbr_tex_tank_lid" rgba="1 1 1 1" specular="0.25" shininess="0.4096" texuniform="false" />
+    <texture name="pbr_tex_tank_polymer" type="2d" file="../appearance/textures/tank_polymer_basecolor.png" />
+    <material name="pbr_tank_polymer" texture="pbr_tex_tank_polymer" rgba="1 1 1 1" specular="0.25" shininess="0.4623999999999999" texuniform="false" />
+    <texture name="pbr_tex_tire_rubber" type="2d" file="../appearance/textures/tire_rubber_basecolor.png" />
+    <material name="pbr_tire_rubber" texture="pbr_tex_tire_rubber" rgba="1 1 1 1" specular="0.25" shininess="0.06760000000000001" texuniform="false" />
+    <texture name="pbr_tex_blade_rubber" type="2d" file="../appearance/textures/blade_rubber_basecolor.png" />
+    <material name="pbr_blade_rubber" texture="pbr_tex_blade_rubber" rgba="1 1 1 1" specular="0.25" shininess="0.18490000000000004" texuniform="false" />
+    <texture name="pbr_tex_blue_polymer" type="2d" file="../appearance/textures/blue_polymer_basecolor.png" />
+    <material name="pbr_blue_polymer" texture="pbr_tex_blue_polymer" rgba="1 1 1 1" specular="0.25" shininess="0.5041" texuniform="false" />
+    <texture name="pbr_tex_steel_axle" type="2d" file="../appearance/textures/steel_axle_basecolor.png" />
+    <material name="pbr_steel_axle" texture="pbr_tex_steel_axle" rgba="1 1 1 1" specular="0.65" shininess="0.48999999999999994" texuniform="false" />
+    <texture name="pbr_tex_mop_microfiber" type="2d" file="../appearance/textures/mop_microfiber_basecolor.png" />
+    <material name="pbr_mop_microfiber" texture="pbr_tex_mop_microfiber" rgba="1 1 1 1" specular="0.25" shininess="0.009999999999999995" texuniform="false" />
+    <texture name="pbr_tex_brush_helix" type="2d" file="../appearance/textures/brush_helix_basecolor.png" />
+    <material name="pbr_brush_helix" texture="pbr_tex_brush_helix" rgba="1 1 1 1" specular="0.25" shininess="0.27040000000000003" texuniform="false" />
+    <texture name="pbr_tex_work_surface" type="2d" file="../appearance/textures/work_surface_basecolor.png" />
+    <material name="pbr_work_surface" texture="pbr_tex_work_surface" rgba="1 1 1 1" specular="0.25" shininess="0.04839999999999999" texuniform="false" />
   </asset>
   <worldbody>
     <light pos="0 -1 2" dir="0 0 -1" diffuse="0.8 0.8 0.8" directional="true" />
     <light pos="1 1 1.6" dir="-1 -1 -1" diffuse="0.5 0.5 0.5" />
     <geom name="floor" type="plane" size="3 3 0.05" rgba="0.10 0.13 0.17 1" />
-    <geom name="workbench" type="box" size="0.72 0.53 0.03" pos="0 0 0.37" rgba="0.30 0.37 0.42 1" />
+    <geom name="workbench" type="box" size="0.72 0.53 0.03" pos="0 0 0.37" rgba=".36 .40 .40 1" />
     <body name="chassis" pos="-0.25 -0.05 0.4">
       <inertial pos="0 0 0.04675" mass="3.8" diaginertia="0.0417820292 0.0417820292 0.0780273" />
-      <geom name="chassis__housing" mesh="chassis__housing" material="dark" class="visual" />
-      <geom name="chassis__rim" mesh="chassis__rim" material="shell" class="visual" />
-      <geom name="chassis__roller_trough" mesh="chassis__roller_trough" material="shell" class="visual" />
-      <geom name="chassis__trough_end_-142" mesh="chassis__trough_end_-142" material="shell" class="visual" />
-      <geom name="chassis__trough_end_142" mesh="chassis__trough_end_142" material="shell" class="visual" />
-      <geom name="chassis__wheel_-125" mesh="chassis__wheel_-125" material="rubber" class="visual" />
-      <geom name="chassis__tread_-125_0" mesh="chassis__tread_-125_0" material="metal" class="visual" />
-      <geom name="chassis__tread_-125_1" mesh="chassis__tread_-125_1" material="metal" class="visual" />
-      <geom name="chassis__tread_-125_2" mesh="chassis__tread_-125_2" material="metal" class="visual" />
-      <geom name="chassis__tread_-125_3" mesh="chassis__tread_-125_3" material="metal" class="visual" />
-      <geom name="chassis__tread_-125_4" mesh="chassis__tread_-125_4" material="metal" class="visual" />
-      <geom name="chassis__tread_-125_5" mesh="chassis__tread_-125_5" material="metal" class="visual" />
-      <geom name="chassis__tread_-125_6" mesh="chassis__tread_-125_6" material="metal" class="visual" />
-      <geom name="chassis__tread_-125_7" mesh="chassis__tread_-125_7" material="metal" class="visual" />
-      <geom name="chassis__tread_-125_8" mesh="chassis__tread_-125_8" material="metal" class="visual" />
-      <geom name="chassis__tread_-125_9" mesh="chassis__tread_-125_9" material="metal" class="visual" />
-      <geom name="chassis__tread_-125_10" mesh="chassis__tread_-125_10" material="metal" class="visual" />
-      <geom name="chassis__tread_-125_11" mesh="chassis__tread_-125_11" material="metal" class="visual" />
-      <geom name="chassis__tread_-125_12" mesh="chassis__tread_-125_12" material="metal" class="visual" />
-      <geom name="chassis__tread_-125_13" mesh="chassis__tread_-125_13" material="metal" class="visual" />
-      <geom name="chassis__tread_-125_14" mesh="chassis__tread_-125_14" material="metal" class="visual" />
-      <geom name="chassis__tread_-125_15" mesh="chassis__tread_-125_15" material="metal" class="visual" />
-      <geom name="chassis__tread_-125_16" mesh="chassis__tread_-125_16" material="metal" class="visual" />
-      <geom name="chassis__tread_-125_17" mesh="chassis__tread_-125_17" material="metal" class="visual" />
-      <geom name="chassis__wheel_125" mesh="chassis__wheel_125" material="rubber" class="visual" />
-      <geom name="chassis__tread_125_0" mesh="chassis__tread_125_0" material="metal" class="visual" />
-      <geom name="chassis__tread_125_1" mesh="chassis__tread_125_1" material="metal" class="visual" />
-      <geom name="chassis__tread_125_2" mesh="chassis__tread_125_2" material="metal" class="visual" />
-      <geom name="chassis__tread_125_3" mesh="chassis__tread_125_3" material="metal" class="visual" />
-      <geom name="chassis__tread_125_4" mesh="chassis__tread_125_4" material="metal" class="visual" />
-      <geom name="chassis__tread_125_5" mesh="chassis__tread_125_5" material="metal" class="visual" />
-      <geom name="chassis__tread_125_6" mesh="chassis__tread_125_6" material="metal" class="visual" />
-      <geom name="chassis__tread_125_7" mesh="chassis__tread_125_7" material="metal" class="visual" />
-      <geom name="chassis__tread_125_8" mesh="chassis__tread_125_8" material="metal" class="visual" />
-      <geom name="chassis__tread_125_9" mesh="chassis__tread_125_9" material="metal" class="visual" />
-      <geom name="chassis__tread_125_10" mesh="chassis__tread_125_10" material="metal" class="visual" />
-      <geom name="chassis__tread_125_11" mesh="chassis__tread_125_11" material="metal" class="visual" />
-      <geom name="chassis__tread_125_12" mesh="chassis__tread_125_12" material="metal" class="visual" />
-      <geom name="chassis__tread_125_13" mesh="chassis__tread_125_13" material="metal" class="visual" />
-      <geom name="chassis__tread_125_14" mesh="chassis__tread_125_14" material="metal" class="visual" />
-      <geom name="chassis__tread_125_15" mesh="chassis__tread_125_15" material="metal" class="visual" />
-      <geom name="chassis__tread_125_16" mesh="chassis__tread_125_16" material="metal" class="visual" />
-      <geom name="chassis__tread_125_17" mesh="chassis__tread_125_17" material="metal" class="visual" />
-      <geom name="chassis__main_brush" mesh="chassis__main_brush" material="blue" class="visual" />
-      <geom name="chassis__caster" mesh="chassis__caster" material="rubber" class="visual" />
-      <geom name="chassis__side_brush_hub" mesh="chassis__side_brush_hub" material="blue" class="visual" />
-      <geom name="chassis__side_brush_arm_0" mesh="chassis__side_brush_arm_0" material="rubber" class="visual" />
-      <geom name="chassis__side_brush_arm_1" mesh="chassis__side_brush_arm_1" material="rubber" class="visual" />
-      <geom name="chassis__scraper_mount_-90" mesh="chassis__scraper_mount_-90" material="metal" class="visual" />
-      <geom name="chassis__scraper_mount_90" mesh="chassis__scraper_mount_90" material="metal" class="visual" />
+      <geom name="chassis__housing" mesh="chassis__housing" material="pbr_abs_graphite" class="visual" />
+      <geom name="chassis__rim" mesh="chassis__rim" material="pbr_abs_ivory" class="visual" />
+      <geom name="chassis__roller_trough" mesh="chassis__roller_trough" material="pbr_abs_ivory" class="visual" />
+      <geom name="chassis__trough_end_-142" mesh="chassis__trough_end_-142" material="pbr_abs_ivory" class="visual" />
+      <geom name="chassis__trough_end_142" mesh="chassis__trough_end_142" material="pbr_abs_ivory" class="visual" />
+      <geom name="chassis__wheel_-125" mesh="chassis__wheel_-125" material="pbr_tire_rubber" class="visual" />
+      <geom name="chassis__tread_-125_0" mesh="chassis__tread_-125_0" material="pbr_tire_rubber" class="visual" />
+      <geom name="chassis__tread_-125_1" mesh="chassis__tread_-125_1" material="pbr_tire_rubber" class="visual" />
+      <geom name="chassis__tread_-125_2" mesh="chassis__tread_-125_2" material="pbr_tire_rubber" class="visual" />
+      <geom name="chassis__tread_-125_3" mesh="chassis__tread_-125_3" material="pbr_tire_rubber" class="visual" />
+      <geom name="chassis__tread_-125_4" mesh="chassis__tread_-125_4" material="pbr_tire_rubber" class="visual" />
+      <geom name="chassis__tread_-125_5" mesh="chassis__tread_-125_5" material="pbr_tire_rubber" class="visual" />
+      <geom name="chassis__tread_-125_6" mesh="chassis__tread_-125_6" material="pbr_tire_rubber" class="visual" />
+      <geom name="chassis__tread_-125_7" mesh="chassis__tread_-125_7" material="pbr_tire_rubber" class="visual" />
+      <geom name="chassis__tread_-125_8" mesh="chassis__tread_-125_8" material="pbr_tire_rubber" class="visual" />
+      <geom name="chassis__tread_-125_9" mesh="chassis__tread_-125_9" material="pbr_tire_rubber" class="visual" />
+      <geom name="chassis__tread_-125_10" mesh="chassis__tread_-125_10" material="pbr_tire_rubber" class="visual" />
+      <geom name="chassis__tread_-125_11" mesh="chassis__tread_-125_11" material="pbr_tire_rubber" class="visual" />
+      <geom name="chassis__tread_-125_12" mesh="chassis__tread_-125_12" material="pbr_tire_rubber" class="visual" />
+      <geom name="chassis__tread_-125_13" mesh="chassis__tread_-125_13" material="pbr_tire_rubber" class="visual" />
+      <geom name="chassis__tread_-125_14" mesh="chassis__tread_-125_14" material="pbr_tire_rubber" class="visual" />
+      <geom name="chassis__tread_-125_15" mesh="chassis__tread_-125_15" material="pbr_tire_rubber" class="visual" />
+      <geom name="chassis__tread_-125_16" mesh="chassis__tread_-125_16" material="pbr_tire_rubber" class="visual" />
+      <geom name="chassis__tread_-125_17" mesh="chassis__tread_-125_17" material="pbr_tire_rubber" class="visual" />
+      <geom name="chassis__wheel_125" mesh="chassis__wheel_125" material="pbr_tire_rubber" class="visual" />
+      <geom name="chassis__tread_125_0" mesh="chassis__tread_125_0" material="pbr_tire_rubber" class="visual" />
+      <geom name="chassis__tread_125_1" mesh="chassis__tread_125_1" material="pbr_tire_rubber" class="visual" />
+      <geom name="chassis__tread_125_2" mesh="chassis__tread_125_2" material="pbr_tire_rubber" class="visual" />
+      <geom name="chassis__tread_125_3" mesh="chassis__tread_125_3" material="pbr_tire_rubber" class="visual" />
+      <geom name="chassis__tread_125_4" mesh="chassis__tread_125_4" material="pbr_tire_rubber" class="visual" />
+      <geom name="chassis__tread_125_5" mesh="chassis__tread_125_5" material="pbr_tire_rubber" class="visual" />
+      <geom name="chassis__tread_125_6" mesh="chassis__tread_125_6" material="pbr_tire_rubber" class="visual" />
+      <geom name="chassis__tread_125_7" mesh="chassis__tread_125_7" material="pbr_tire_rubber" class="visual" />
+      <geom name="chassis__tread_125_8" mesh="chassis__tread_125_8" material="pbr_tire_rubber" class="visual" />
+      <geom name="chassis__tread_125_9" mesh="chassis__tread_125_9" material="pbr_tire_rubber" class="visual" />
+      <geom name="chassis__tread_125_10" mesh="chassis__tread_125_10" material="pbr_tire_rubber" class="visual" />
+      <geom name="chassis__tread_125_11" mesh="chassis__tread_125_11" material="pbr_tire_rubber" class="visual" />
+      <geom name="chassis__tread_125_12" mesh="chassis__tread_125_12" material="pbr_tire_rubber" class="visual" />
+      <geom name="chassis__tread_125_13" mesh="chassis__tread_125_13" material="pbr_tire_rubber" class="visual" />
+      <geom name="chassis__tread_125_14" mesh="chassis__tread_125_14" material="pbr_tire_rubber" class="visual" />
+      <geom name="chassis__tread_125_15" mesh="chassis__tread_125_15" material="pbr_tire_rubber" class="visual" />
+      <geom name="chassis__tread_125_16" mesh="chassis__tread_125_16" material="pbr_tire_rubber" class="visual" />
+      <geom name="chassis__tread_125_17" mesh="chassis__tread_125_17" material="pbr_tire_rubber" class="visual" />
+      <geom name="chassis__main_brush" mesh="chassis__main_brush" material="pbr_brush_helix" class="visual" />
+      <geom name="chassis__caster" mesh="chassis__caster" material="pbr_tire_rubber" class="visual" />
+      <geom name="chassis__side_brush_hub" mesh="chassis__side_brush_hub" material="pbr_blue_polymer" class="visual" />
+      <geom name="chassis__side_brush_arm_0" mesh="chassis__side_brush_arm_0" material="pbr_blade_rubber" class="visual" />
+      <geom name="chassis__side_brush_arm_1" mesh="chassis__side_brush_arm_1" material="pbr_blade_rubber" class="visual" />
+      <geom name="chassis__scraper_mount_-90" mesh="chassis__scraper_mount_-90" material="pbr_abs_graphite" class="visual" />
+      <geom name="chassis__scraper_mount_90" mesh="chassis__scraper_mount_90" material="pbr_abs_graphite" class="visual" />
       <geom name="col_chassis_0" class="collision" type="cylinder" size="0.175 0.02" pos="0 0 0.02" />
       <geom name="col_chassis_1" class="collision" type="box" size="0.03 0.005 0.015" pos="0 -0.165 0.055" />
       <geom name="col_chassis_2" class="collision" type="box" size="0.03 0.005 0.015" pos="0 0.165 0.055" />
@@ -199,19 +223,14 @@
       <site name="target_scraper" pos="0 -0.033 0.073" type="sphere" size="0.002" rgba="0.2 0.9 0.5 0.7" group="4" />
       <body name="roller_release_button" pos="-0.146 -0.065 0.073">
         <joint name="roller_release_button" type="slide" axis="0 0 -1" range="0 0.004" stiffness="100" damping="1" springref="0" />
-        <geom name="roller_release_button" type="box" size="0.003 0.006 0.0025" rgba="0.1 0.55 0.9 1" mass="0.003" />
+        <geom name="roller_release_button" type="box" size="0.003 0.006 0.0025" mass="0.003" material="pbr_blue_polymer" />
         <site name="press_roller_release_button" pos="0 0 0.0025" size="0.002" group="4" rgba="1 0.5 0.1 1" />
       </body>
     </body>
     <body name="roller" pos="-0.25 -0.115 0.466">
       <freejoint name="joint_roller" />
       <inertial pos="0 0 0" mass="0.24" diaginertia="6.52864e-05 0.0013846432 0.0013846432" />
-      <geom name="roller__sleeve" mesh="roller__sleeve" material="mop" class="visual" />
-      <geom name="roller__band_0" mesh="roller__band_0" material="blue" class="visual" />
-      <geom name="roller__band_1" mesh="roller__band_1" material="blue" class="visual" />
-      <geom name="roller__band_2" mesh="roller__band_2" material="blue" class="visual" />
-      <geom name="roller__band_3" mesh="roller__band_3" material="blue" class="visual" />
-      <geom name="roller__band_4" mesh="roller__band_4" material="blue" class="visual" />
+      <geom name="roller__sleeve" mesh="roller__sleeve" material="pbr_mop_microfiber" class="visual" />
       <geom name="col_roller_0" class="collision" type="box" size="0.13 0.00130993566 0.0065" pos="0 0.0133 0" euler="-1.57079633 0 0" />
       <geom name="col_roller_1" class="collision" type="box" size="0.13 0.00130993566 0.0065" pos="0 0.0130444442 0.00259470128" euler="-1.37444679 0 0" />
       <geom name="col_roller_2" class="collision" type="box" size="0.13 0.00130993566 0.0065" pos="0 0.0122875978 0.00508968965" euler="-1.17809725 0 0" />
@@ -250,9 +269,9 @@
     <body name="end_cap" pos="-0.389 -0.115 0.466">
       <freejoint name="joint_end_cap" />
       <inertial pos="0.013 0 0" mass="0.035" diaginertia="8.8725e-06 6.72291667e-06 6.72291667e-06" />
-      <geom name="end_cap__cap" mesh="end_cap__cap" material="shell" class="visual" />
-      <geom name="end_cap__axle" mesh="end_cap__axle" material="metal" class="visual" />
-      <geom name="end_cap__blue_tab" mesh="end_cap__blue_tab" material="blue" class="visual" />
+      <geom name="end_cap__cap" mesh="end_cap__cap" material="pbr_abs_ivory" class="visual" />
+      <geom name="end_cap__axle" mesh="end_cap__axle" material="pbr_steel_axle" class="visual" />
+      <geom name="end_cap__blue_tab" mesh="end_cap__blue_tab" material="pbr_blue_polymer" class="visual" />
       <geom name="col_end_cap_0" class="collision" type="cylinder" size="0.0195 0.0035" pos="0.0035 0 0" euler="0 1.57079633 0" />
       <geom name="col_end_cap_1" class="collision" type="cylinder" size="0.0053 0.01" pos="0.017 0 0" euler="0 1.57079633 0" />
       <geom name="col_end_cap_2" class="collision" type="box" size="0.004 0.005 0.002" pos="0.003 0 0.017" />
@@ -261,9 +280,9 @@
     <body name="scraper" pos="-0.25 -0.083 0.473">
       <freejoint name="joint_scraper" />
       <inertial pos="0 0 0.006" mass="0.06" diaginertia="1.44e-06 0.00036522 0.00036522" />
-      <geom name="scraper__rail" mesh="scraper__rail" material="shell" class="visual" />
-      <geom name="scraper__blade" mesh="scraper__blade" material="rubber" class="visual" />
-      <geom name="scraper__release_tab" mesh="scraper__release_tab" material="blue" class="visual" />
+      <geom name="scraper__rail" mesh="scraper__rail" material="pbr_abs_ivory" class="visual" />
+      <geom name="scraper__blade" mesh="scraper__blade" material="pbr_blade_rubber" class="visual" />
+      <geom name="scraper__release_tab" mesh="scraper__release_tab" material="pbr_blue_polymer" class="visual" />
       <geom name="col_scraper_0" class="collision" type="box" size="0.135 0.004 0.0045" pos="0 0 0.0045" />
       <geom name="col_scraper_1" class="collision" type="box" size="0.13 0.001 0.0025" pos="0 -0.004 0.0025" />
       <geom name="col_scraper_2" class="collision" type="box" size="0.008 0.006 0.0015" pos="-0.117 0 0.0105" />
@@ -271,12 +290,12 @@
     </body>
     <body name="station" pos="0.35 0.1 0.4">
       <inertial pos="0 0 0.161" mass="7.9" diaginertia="0.116251133 0.143469267 0.123203133" />
-      <geom name="station__housing" mesh="station__housing" material="frame" class="visual" />
-      <geom name="station__divider" mesh="station__divider" material="frame" class="visual" />
-      <geom name="station__other_tank" mesh="station__other_tank" material="shell" class="visual" />
-      <geom name="station__other_lid" mesh="station__other_lid" material="dark" class="visual" />
-      <geom name="station__tank_guide_5" mesh="station__tank_guide_5" material="metal" class="visual" />
-      <geom name="station__tank_guide_155" mesh="station__tank_guide_155" material="metal" class="visual" />
+      <geom name="station__housing" mesh="station__housing" material="pbr_station_graphite" class="visual" />
+      <geom name="station__divider" mesh="station__divider" material="pbr_station_graphite" class="visual" />
+      <geom name="station__other_tank" mesh="station__other_tank" material="pbr_tank_polymer" class="visual" />
+      <geom name="station__other_lid" mesh="station__other_lid" material="pbr_tank_lid" class="visual" />
+      <geom name="station__tank_guide_5" mesh="station__tank_guide_5" material="pbr_station_graphite" class="visual" />
+      <geom name="station__tank_guide_155" mesh="station__tank_guide_155" material="pbr_station_graphite" class="visual" />
       <geom name="col_station_0" class="collision" type="box" size="0.169 0.135 0.006" pos="0 0 0.006" />
       <geom name="col_station_1" class="collision" type="box" size="0.006 0.123 0.154" pos="-0.163 0 0.166" />
       <geom name="col_station_2" class="collision" type="box" size="0.006 0.123 0.154" pos="0.163 0 0.166" />
@@ -292,9 +311,9 @@
     <body name="water_tank" pos="0.43 0.1 0.545">
       <freejoint name="joint_water_tank" />
       <inertial pos="0 0 0.0888" mass="0.75" diaginertia="0.0056014225 0.0033589225 0.005017625" />
-      <geom name="water_tank__reservoir" mesh="water_tank__reservoir" material="shell" class="visual" />
-      <geom name="water_tank__lid_with_finger_recess" mesh="water_tank__lid_with_finger_recess" material="dark" class="visual" />
-      <geom name="water_tank__water_mark" mesh="water_tank__water_mark" material="blue" class="visual" />
+      <geom name="water_tank__reservoir" mesh="water_tank__reservoir" material="pbr_tank_polymer" class="visual" />
+      <geom name="water_tank__lid_with_finger_recess" mesh="water_tank__lid_with_finger_recess" material="pbr_tank_lid" class="visual" />
+      <geom name="water_tank__water_mark" mesh="water_tank__water_mark" material="pbr_tank_polymer" class="visual" />
       <geom name="col_water_tank_0" class="collision" type="box" size="0.0725 0.1175 0.002" pos="0 0 0.002" />
       <geom name="col_water_tank_1" class="collision" type="box" size="0.002 0.1175 0.0805" pos="-0.0705 0 0.0845" />
       <geom name="col_water_tank_2" class="collision" type="box" size="0.002 0.1175 0.0805" pos="0.0705 0 0.0845" />

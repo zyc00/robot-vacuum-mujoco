@@ -6,12 +6,12 @@
 *{box-sizing:border-box}body{margin:0;background:#101922;color:#e9f0f6;font:15px/1.5 system-ui,sans-serif}main{max-width:1440px;margin:auto;padding:24px}header{display:flex;align-items:center;justify-content:space-between;gap:12px}h1{font-size:24px;margin:0}p{color:#a2b5c5}#status{color:#79d2b6;font-variant-numeric:tabular-nums}.toolbar{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}button{background:#21313e;border:1px solid #415365;color:inherit;border-radius:7px;padding:9px 15px;font:inherit;cursor:pointer}button:hover,button.active{background:#28566c;border-color:#6cc5dc}button:disabled{opacity:.5;cursor:default}.divider{width:12px}#stage{position:relative;background:#17232d;border:1px solid #2b3a47;border-radius:12px;overflow:hidden;aspect-ratio:5/3}#view{width:100%;height:100%;display:block;object-fit:contain;touch-action:none;cursor:grab}#view:active{cursor:grabbing}#waiting{position:absolute;inset:0;display:grid;place-content:center;color:#a2b5c5;pointer-events:none}footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-top:12px;color:#a2b5c5}.note{font-size:13px;max-width:950px}#error{color:#ffbe93;min-height:1.5em}#mode-label{color:#f1c17d}@media(max-width:600px){main{padding:12px}header{display:block}h1{font-size:20px}button{padding:7px 10px}.divider{display:none}}
 </style>
 <main>
-<header><h1>扫地机器人维护场景 <span style="font-weight:400;color:#91a9bd">/ MuJoCo</span></h1><span id="status">正在连接…</span></header>
+<header><h1>扫地机器人维护场景 <span style="font-weight:400;color:#91a9bd">/ MuJoCo</span></h1><a href="gallery/" target="_blank" style="color:#79d2b6">查看光追参考图 ↗</a><span id="status">正在连接…</span></header>
 <div class="toolbar" id="cameras"><button data-preset="all" class="active">整体</button><button data-preset="robot">机器人底部</button><button data-preset="roller">滚筒近景</button><button data-preset="tank">水箱近景</button><span class="divider"></span><button id="sites">显示抓取点</button></div>
 <div id="stage"><img id="view" alt="MuJoCo 实时渲染画面"><div id="waiting">正在加载 MuJoCo 场景…</div></div>
 <div class="toolbar" id="modes"><button data-mode="assembled" class="active">装配状态 / 重置</button><button data-mode="exploded">拆分展示</button><button data-mode="disassembled">桌面散件</button><button id="pause">暂停物理</button></div>
 <footer><span>拖动旋转 · 滚轮缩放 · Shift + 拖动平移 · 触屏双指缩放</span><span id="mode-label">实时物理仿真</span></footer>
-<p class="note">根据参考视频制作的近似模型，尺寸与隐藏机构为估计。拆分展示为静态位置示意；装配状态和桌面散件运行 MuJoCo 物理。当前未接入机械臂或 agent。每个浏览器标签页使用独立场景。</p>
+<p class="note">已补充视频参考材质与纹理。本页为实时 MuJoCo OpenGL 渲染；光追参考图使用 Blender Cycles / OptiX。尺寸与隐藏机构为估计，拆分展示为静态示意。当前未接入机械臂或 agent，每个标签页使用独立场景。</p>
 <div id="error" role="status"></div>
 </main>
 <script>

@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>材质与光追参考 · 扫地机器人</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101922;color:#e9f0f6;font:16px/1.6 system-ui,sans-serif}main{max-width:1320px;margin:auto;padding:28px}h1{font-size:26px;margin:12px 0}p,figcaption{color:#abc0cf}a{color:#7dd3d7}figure{margin:25px 0}img{display:block;width:100%;border-radius:12px;border:1px solid #344957}figcaption{padding:10px 0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}.grid figure{margin:0}.tag{display:inline-block;border:1px solid #425a69;border-radius:20px;padding:4px 13px;color:#f0c985;font-size:13px}@media(max-width:750px){main{padding:15px}.grid{grid-template-columns:1fr}}
+</style>
+<main><a href="../">← 返回实时 MuJoCo</a><h1>扫地机器人 / 材质与光追参考</h1>
+<span class="tag">Blender Cycles · RTX 4090 / OptiX · 512 samples max</span>
+<p>依据参考视频和官方产品图补充：灰白蓝纹绒面、颗粒塑料、橡胶轮胎、浅色聚合物水箱与深色盖板。以下为静态路径追踪图，不是实时 RTX 画面或 agent 操作录像。</p>
+<figure><a href="../renders/hero.png" target="_blank"><img src="../renders/hero.png" alt="带参考材质的扫地机器人和基站"></a><figcaption>01 / 场景总览 · 倒置机器人与独立水箱维护任务</figcaption></figure>
+<div class="grid"><figure><a href="../renders/roller.png" target="_blank"><img src="../renders/roller.png" alt="滚筒绒面、橡胶轮和塑料细节" loading="lazy"></a><figcaption>02 / 滚筒绒面、蓝色斜纹与橡胶轮</figcaption></figure>
+<figure><a href="../renders/exploded.png" target="_blank"><img src="../renders/exploded.png" alt="滚筒、端盖和刮条的拆分示意" loading="lazy"></a><figcaption>03 / 滚筒、端盖、刮条的静态拆分示意</figcaption></figure></div>
+<figure><a href="../renders/tank.png" target="_blank"><img src="../renders/tank.png" alt="浅色水箱与深色塑料盖的提取示意" loading="lazy"></a><figcaption>04 / 水箱提取 · 聚合物表面与盖板</figcaption></figure>
+<p>几何仍为近似任务资产；材质参数是视觉估计，未做实物 BRDF 测量。细绒毛仅参与渲染。可下载 USD、GLB 和 Blender 场景：<a href="https://github.com/zyc00/robot-vacuum-mujoco/tree/main/assets/maintenance_vacuum/appearance">GitHub 资产目录</a>。</p>
+</main></html>

@@ -119,6 +119,19 @@ def make_app(token):
         return web.FileResponse(Path(__file__).with_name("web_viewer.html"), headers={
             "Cache-Control": "no-store", "Referrer-Policy": "no-referrer"})
 
+    async def gallery(request):
+        return web.FileResponse(Path(__file__).with_name("render_gallery.html"), headers={
+            "Cache-Control": "no-store", "Referrer-Policy": "no-referrer"})
+
+    async def render_image(request):
+        name = request.match_info["name"]
+        if name not in ("hero", "roller", "exploded", "tank"):
+            raise web.HTTPNotFound()
+        path = ASSET_DIR.parent / "maintenance_vacuum" / "appearance" / "renders" / (name + ".png")
+        if not path.is_file():
+            raise web.HTTPNotFound(text="Render has not been generated yet.")
+        return web.FileResponse(path, headers={"Cache-Control": "no-cache"})
+
     async def socket(request):
         if len(active) >= 4:
             raise web.HTTPServiceUnavailable(text="Close another viewer tab first.")
@@ -155,6 +168,8 @@ def make_app(token):
 
     app.router.add_get(root + "/", index)
     app.router.add_get(root + "/ws", socket)
+    app.router.add_get(root + "/gallery/", gallery)
+    app.router.add_get(root + "/renders/{name}.png", render_image)
     app.on_shutdown.append(close_sockets)
     return app
 
