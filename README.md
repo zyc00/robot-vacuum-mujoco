@@ -1,16 +1,16 @@
 # 扫地机器人拆装资产 / MuJoCo
 
-已提供可运行的 MuJoCo 场景、分件 STEP、OBJ/STL、GLB 和建模源码。主要场景依据你提供的两个视频设计，适合接入机械臂进行维护操作任务。
+已提供可运行的 MuJoCo 场景、分件 STEP、OBJ/STL、GLB 和建模源码。主要场景依据你提供的两个视频及补充照片设计，适合接入机械臂进行维护操作任务。
 
 这是原创的近似仿真资产，不是科沃斯厂家 CAD，也不是实物尺寸复刻。视频用于确定可见布局、动作方向和拆装关系；尺寸、质量、惯量和隐藏连接结构均为设计估计。
 
-![参考视频驱动的维护场景](assets/maintenance_vacuum/preview/overview.png)
+![机器人与基站的光追总览](assets/maintenance_vacuum/appearance/renders/hero.png)
 
-## 第二版：几何细化与光追预览
+## 几何细化、透明水箱与光追预览
 
 **[打开 HTTPS 图库与新旧对比](https://zyc00.github.io/robot-vacuum-mujoco/?v=4) · [GitHub 备用图库](docs/gallery.md)**。图库无需连接仿真服务器或开放 8765 端口。
 
-已按参考视频和官方产品图补充 12 组 PBR 材质、48 张贴图，以及可导入 NVIDIA 工具的 USD 场景。第二版进一步加入轮胎齿纹、主刷螺旋叶片、螺钉沉孔、壳体分缝、48,000 条弯曲纱线，以及 HDRI 摄影棚照明。原有拆装物理参数保持一致；新增视觉网格不增加碰撞或质量。
+已按参考视频和官方产品图补充 12 组 PBR 材质、48 张贴图，以及可导入 NVIDIA 工具的 USD 场景。外观加入轮胎齿纹、主刷螺旋叶片、螺钉沉孔、壳体分缝、48,000 条弯曲纱线，以及 HDRI 摄影棚照明。本次补充透明水箱、可见液面、独立箱盖与可转动翻扣；视觉细化网格不增加碰撞或质量，箱盖和卡扣的拆装模型另有碰撞代理与关节。
 
 ![滚筒与塑料材质的 Cycles 光追参考](assets/maintenance_vacuum/appearance/renders/roller.png)
 
