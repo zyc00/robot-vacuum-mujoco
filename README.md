@@ -6,7 +6,7 @@
 
 ## 任务专用接触与动力学 v2
 
-新增独立的 `ContactDualYamTask`：持续按压式滚筒释放、端盖轴向卡紧与轴孔阻力、刮条按扣与导向、箱盖翻扣与密封阻力，以及带水载荷的水箱取放。策略只能通过电机控制和接触操作，不能调用 `release/latch` 切换装配状态。[机制对照图与旧动作审计](https://zyc00.github.io/robot-vacuum-mujoco/docs/contact_v2/) · [参数、测试与启动说明](docs/contact_dynamics_v2.md)。
+新增独立的 `ContactDualYamTask`：持续按压式滚筒释放、端盖轴向卡紧与轴孔阻力、刮条按扣与导向、箱盖翻扣与密封阻力，以及带水载荷的水箱取放。策略只能通过电机控制和接触操作，不能调用 `release/latch` 切换装配状态。[三段 RTX 机制对照视频](https://zyc00.github.io/robot-vacuum-mujoco/docs/contact_v2/#videos)（外部载荷测试，非 agent 操作） · [机制对照图与旧动作审计](https://zyc00.github.io/robot-vacuum-mujoco/docs/contact_v2/) · [参数、测试与启动说明](docs/contact_dynamics_v2.md)。
 
 这是一版**基于机制假设的降阶模型，尚未用实物测力标定**。原有 8/10 和十条视频属于下述 v1 简化模型，不能作为新版或真实拆装的成功率。
 

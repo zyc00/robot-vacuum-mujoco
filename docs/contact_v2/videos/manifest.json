@@ -1,0 +1,89 @@
+[
+  {
+    "id": "roller_button",
+    "title": "滚筒：按钮需要一直按住吗？",
+    "description": "同样施加 8 N 提拉力，对比不按按钮、按后松开和持续按住。",
+    "eye": [
+      -0.88,
+      0.4,
+      1.04
+    ],
+    "target": [
+      -0.25,
+      -0.12,
+      0.47
+    ],
+    "kind": "external-load mechanism probe; NOT a robot-policy rollout",
+    "dynamics_version": "contact-v2.0",
+    "calibrated": false,
+    "physics_timestep_s": 0.001,
+    "camera_motion": "fixed within each clip",
+    "resolution": [
+      1920,
+      1080
+    ],
+    "fps": 30,
+    "frames": 378,
+    "duration_seconds": 12.6,
+    "video": "roller_button.mp4",
+    "poster": "roller_button.webp"
+  },
+  {
+    "id": "cap_table_drag",
+    "title": "端盖：只拖动滚筒，能拔下来吗？",
+    "description": "在桌面上对滚筒施加 5 N 水平拉力，观察端盖是否相对滚筒分离。",
+    "eye": [
+      -0.78,
+      0.16,
+      0.88
+    ],
+    "target": [
+      -0.14,
+      -0.29,
+      0.4
+    ],
+    "kind": "external-load mechanism probe; NOT a robot-policy rollout",
+    "dynamics_version": "contact-v2.0",
+    "calibrated": false,
+    "physics_timestep_s": 0.001,
+    "camera_motion": "fixed within each clip",
+    "resolution": [
+      1920,
+      1080
+    ],
+    "fps": 30,
+    "frames": 162,
+    "duration_seconds": 5.4,
+    "video": "cap_table_drag.mp4",
+    "poster": "cap_table_drag.webp"
+  },
+  {
+    "id": "cap_pull_direction",
+    "title": "端盖：沿轴拉，与侧向拉有什么区别？",
+    "description": "隔离夹具测试：固定滚筒、关闭重力，分别侧向施力 8 N 和轴向施力 12 N。",
+    "eye": [
+      -0.72,
+      0.08,
+      0.83
+    ],
+    "target": [
+      -0.22,
+      -0.2,
+      0.7
+    ],
+    "kind": "external-load mechanism probe; NOT a robot-policy rollout",
+    "dynamics_version": "contact-v2.0",
+    "calibrated": false,
+    "physics_timestep_s": 0.001,
+    "camera_motion": "fixed within each clip",
+    "resolution": [
+      1920,
+      1080
+    ],
+    "fps": 30,
+    "frames": 240,
+    "duration_seconds": 8.0,
+    "video": "cap_pull_direction.mp4",
+    "poster": "cap_pull_direction.webp"
+  }
+]

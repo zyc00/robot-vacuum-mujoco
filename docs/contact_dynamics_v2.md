@@ -125,6 +125,23 @@ Matplotlib). Some probes use a **declared test fixture and applied test loads**
 to isolate a mechanism. They are not robot-policy successes and are unavailable
 through the action API. The existing twenty v1 tests remain unchanged.
 
+The [three RTX mechanism videos](contact_v2/index.html#videos) visualize these
+loads with fixed cameras, force arrows and displacement readouts at 1080p/30 FPS.
+They are explicitly **external-load probes, not agent rollouts**. Presentation
+uses 20×, 40× or 80× slow motion; the integrator stays at 1 ms. The cap-fixture
+clips show only the first 20 ms of the original 45 ms probe so the freed cap stays
+in view. The fixture fixes the roller numerically and disables gravity; it is
+not a simulated robot grasp. Per-video JSON contains each physical-step trace,
+camera, timing, fixture conditions and source hashes.
+
+```bash
+PYTHONPATH=. NVIDIA_OMNIVERSE_PRODUCT_TELEMETRY_DISABLED=1 \
+  .venv-rtx/bin/python scripts/render_contact_probes.py
+python scripts/build_contact_report.py
+```
+
+Rendering requires the existing RTX environment, FFmpeg and Noto Sans CJK fonts.
+
 Reapply the old controller’s saved motor commands to v2:
 
 ```bash

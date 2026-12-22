@@ -1,0 +1,356 @@
+{
+  "id": "cap_pull_direction",
+  "title": "端盖：沿轴拉，与侧向拉有什么区别？",
+  "description": "隔离夹具测试：固定滚筒、关闭重力，分别侧向施力 8 N 和轴向施力 12 N。",
+  "eye": [
+    -0.72,
+    0.08,
+    0.83
+  ],
+  "target": [
+    -0.22,
+    -0.2,
+    0.7
+  ],
+  "kind": "external-load mechanism probe; NOT a robot-policy rollout",
+  "dynamics_version": "contact-v2.0",
+  "calibrated": false,
+  "physics_timestep_s": 0.001,
+  "camera_motion": "fixed within each clip",
+  "resolution": [
+    1920,
+    1080
+  ],
+  "fps": 30,
+  "frames": 240,
+  "duration_seconds": 8.0,
+  "video": "cap_pull_direction.mp4",
+  "poster": "cap_pull_direction.webp",
+  "source_hashes": {
+    "configs/contact_dynamics_v2.json": "e385ecc348d3dd460cf1f98ebd9fd8f406427a2bcd64d460a5bdae0ee7560fd6",
+    "robot_bench/contact_dynamics.py": "624c2eb7a45c365f0fa44a7a6127b7c1a31fc23065fa3491f0a52bd552abbb41",
+    "robot_bench/dual_yam_contact.py": "89bba34d6019e53d66f09b19bdd16bde8ba210a540d1bbc154e0c1bc7daba0f6",
+    "robot_bench/contact_renderer.py": "d5f3107205b3dea04627f78a1543b22b6f3b36a79750312b232c2dd87adb437d",
+    "scripts/render_contact_probes.py": "d57f00bdf3e64ec49901cb3cb340637564357dbbc94fcaf512ff184caedc59c6"
+  },
+  "segments": [
+    {
+      "mode": "transverse",
+      "title": "1 / 2  侧向拉 8 N · 固定滚筒 / 关闭重力",
+      "start_video_s": 0.0,
+      "end_video_s": 4.0,
+      "loading_seconds": 0.02,
+      "slow_motion_factor": 80,
+      "initial_hold_seconds": 0.8,
+      "final_hold_seconds": 1.6,
+      "trace": [
+        {
+          "time_s": 0.001,
+          "roller_x_m": -0.2,
+          "roller_lift_m": 0.23399999999999993,
+          "cap_axial_m": -0.0,
+          "cap_radial_m": 0.0
+        },
+        {
+          "time_s": 0.002,
+          "roller_x_m": -0.20000016532671255,
+          "roller_lift_m": 0.23399999999999993,
+          "cap_axial_m": 5.916018478339136e-23,
+          "cap_radial_m": 0.0004296746202907542
+        },
+        {
+          "time_s": 0.003,
+          "roller_x_m": -0.19999630610689897,
+          "roller_lift_m": 0.23400062951084993,
+          "cap_axial_m": -6.063952784089889e-06,
+          "cap_radial_m": 0.0012403617151867455
+        },
+        {
+          "time_s": 0.004,
+          "roller_x_m": -0.20000571303355816,
+          "roller_lift_m": 0.2340072210536696,
+          "cap_axial_m": 7.913937821001123e-05,
+          "cap_radial_m": 0.0020779562002789446
+        },
+        {
+          "time_s": 0.005,
+          "roller_x_m": -0.20000656270831815,
+          "roller_lift_m": 0.2340196919911151,
+          "cap_axial_m": -2.777964734941624e-05,
+          "cap_radial_m": 0.0025935877329481332
+        },
+        {
+          "time_s": 0.006,
+          "roller_x_m": -0.2000190858754112,
+          "roller_lift_m": 0.2340416643610212,
+          "cap_axial_m": 5.0916438685995006e-05,
+          "cap_radial_m": 0.0025913244290776878
+        },
+        {
+          "time_s": 0.007,
+          "roller_x_m": -0.20002250154216583,
+          "roller_lift_m": 0.23406378206984907,
+          "cap_axial_m": -3.852815997360085e-05,
+          "cap_radial_m": 0.002177442982385717
+        },
+        {
+          "time_s": 0.008,
+          "roller_x_m": -0.2000309598147005,
+          "roller_lift_m": 0.23408487069762235,
+          "cap_axial_m": 1.8346375858983795e-05,
+          "cap_radial_m": 0.001559170173124577
+        },
+        {
+          "time_s": 0.009000000000000001,
+          "roller_x_m": -0.20003158983059546,
+          "roller_lift_m": 0.23409873396681385,
+          "cap_axial_m": -3.989191852478265e-05,
+          "cap_radial_m": 0.0010102766402475965
+        },
+        {
+          "time_s": 0.01,
+          "roller_x_m": -0.20003532558354215,
+          "roller_lift_m": 0.234106147801649,
+          "cap_axial_m": -1.5018118772348384e-05,
+          "cap_radial_m": 0.000742604339310832
+        },
+        {
+          "time_s": 0.011,
+          "roller_x_m": -0.2000317467342609,
+          "roller_lift_m": 0.234105075198017,
+          "cap_axial_m": -8.990800781868662e-05,
+          "cap_radial_m": 0.000874500213975258
+        },
+        {
+          "time_s": 0.012,
+          "roller_x_m": -0.20003100251478462,
+          "roller_lift_m": 0.2341014916474649,
+          "cap_axial_m": -7.148943894293828e-05,
+          "cap_radial_m": 0.0013057894852022528
+        },
+        {
+          "time_s": 0.013000000000000001,
+          "roller_x_m": -0.20002508930422885,
+          "roller_lift_m": 0.23409944419427448,
+          "cap_axial_m": -7.765120415668801e-05,
+          "cap_radial_m": 0.0016683456395874489
+        },
+        {
+          "time_s": 0.014,
+          "roller_x_m": -0.200027474716969,
+          "roller_lift_m": 0.23410157876083798,
+          "cap_axial_m": 3.696940202783714e-05,
+          "cap_radial_m": 0.0019394118588028763
+        },
+        {
+          "time_s": 0.015,
+          "roller_x_m": -0.20003579136920033,
+          "roller_lift_m": 0.23410447394815698,
+          "cap_axial_m": 5.029542303475182e-05,
+          "cap_radial_m": 0.002048309658834955
+        },
+        {
+          "time_s": 0.016,
+          "roller_x_m": -0.20003581982746704,
+          "roller_lift_m": 0.23410786346034235,
+          "cap_axial_m": -3.663324697711978e-05,
+          "cap_radial_m": 0.0019677667813757438
+        },
+        {
+          "time_s": 0.017,
+          "roller_x_m": -0.2000420689308154,
+          "roller_lift_m": 0.23411421970768292,
+          "cap_axial_m": 1.069994745422367e-05,
+          "cap_radial_m": 0.0017211833179678266
+        },
+        {
+          "time_s": 0.018000000000000002,
+          "roller_x_m": -0.20004092099976734,
+          "roller_lift_m": 0.23411833460680026,
+          "cap_axial_m": -6.354578766539935e-05,
+          "cap_radial_m": 0.0014359584926917175
+        },
+        {
+          "time_s": 0.019,
+          "roller_x_m": -0.2000442431475993,
+          "roller_lift_m": 0.2341217571218756,
+          "cap_axial_m": -4.0719941158301766e-05,
+          "cap_radial_m": 0.0012129974324353449
+        },
+        {
+          "time_s": 0.02,
+          "roller_x_m": -0.20004104891005717,
+          "roller_lift_m": 0.23412157529182703,
+          "cap_axial_m": -0.00011779898737174406,
+          "cap_radial_m": 0.0011392695414824295
+        }
+      ],
+      "fixture": true,
+      "gravity": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "numerical_warnings": 0
+    },
+    {
+      "mode": "axial",
+      "title": "2 / 2  轴向拉 12 N · 固定滚筒 / 关闭重力",
+      "start_video_s": 4.0,
+      "end_video_s": 8.0,
+      "loading_seconds": 0.02,
+      "slow_motion_factor": 80,
+      "initial_hold_seconds": 0.8,
+      "final_hold_seconds": 1.6,
+      "trace": [
+        {
+          "time_s": 0.001,
+          "roller_x_m": -0.2,
+          "roller_lift_m": 0.23399999999999993,
+          "cap_axial_m": -0.0,
+          "cap_radial_m": 0.0
+        },
+        {
+          "time_s": 0.002,
+          "roller_x_m": -0.20000932843390426,
+          "roller_lift_m": 0.23399999999999993,
+          "cap_axial_m": 0.00034285714285714475,
+          "cap_radial_m": 1.9885630528408653e-22
+        },
+        {
+          "time_s": 0.003,
+          "roller_x_m": -0.2000303952089729,
+          "roller_lift_m": 0.2339980121308926,
+          "cap_axial_m": 0.0008448660015789044,
+          "cap_radial_m": 2.495837722161865e-06
+        },
+        {
+          "time_s": 0.004,
+          "roller_x_m": -0.20005687611637052,
+          "roller_lift_m": 0.2339935230818821,
+          "cap_axial_m": 0.0013990049149424373,
+          "cap_radial_m": 7.973647111332513e-06
+        },
+        {
+          "time_s": 0.005,
+          "roller_x_m": -0.20007529365983712,
+          "roller_lift_m": 0.2339878803436421,
+          "cap_axial_m": 0.002048255527684224,
+          "cap_radial_m": 1.4551654190878828e-05
+        },
+        {
+          "time_s": 0.006,
+          "roller_x_m": -0.20007609507105176,
+          "roller_lift_m": 0.23398395672254374,
+          "cap_axial_m": 0.0030085198573633087,
+          "cap_radial_m": 1.851944520030538e-05
+        },
+        {
+          "time_s": 0.007,
+          "roller_x_m": -0.20007682546923963,
+          "roller_lift_m": 0.2339837892358289,
+          "cap_axial_m": 0.0045006207876965385,
+          "cap_radial_m": 1.7419165423118295e-05
+        },
+        {
+          "time_s": 0.008,
+          "roller_x_m": -0.20007747839938755,
+          "roller_lift_m": 0.23398363499598357,
+          "cap_axial_m": 0.006278496197101859,
+          "cap_radial_m": 1.652028914899018e-05
+        },
+        {
+          "time_s": 0.009000000000000001,
+          "roller_x_m": -0.20007805233824985,
+          "roller_lift_m": 0.23398349623466458,
+          "cap_axial_m": 0.00834215442394487,
+          "cap_radial_m": 1.581525057370551e-05
+        },
+        {
+          "time_s": 0.01,
+          "roller_x_m": -0.2000785492395379,
+          "roller_lift_m": 0.23398337376867945,
+          "cap_axial_m": 0.010691598811167912,
+          "cap_radial_m": 1.5296692161126924e-05
+        },
+        {
+          "time_s": 0.011,
+          "roller_x_m": -0.2000789733945321,
+          "roller_lift_m": 0.23398326746127968,
+          "cap_axial_m": 0.013326829185388238,
+          "cap_radial_m": 1.4956720859091557e-05
+        },
+        {
+          "time_s": 0.012,
+          "roller_x_m": -0.2000793305521282,
+          "roller_lift_m": 0.2339831765538613,
+          "cap_axial_m": 0.016247843010869237,
+          "cap_radial_m": 1.4786354068287085e-05
+        },
+        {
+          "time_s": 0.013000000000000001,
+          "roller_x_m": -0.20007657009800173,
+          "roller_lift_m": 0.23398309990564853,
+          "cap_axial_m": 0.01945463628509256,
+          "cap_radial_m": 1.477497351399925e-05
+        },
+        {
+          "time_s": 0.014,
+          "roller_x_m": -0.20007174282314655,
+          "roller_lift_m": 0.2339836882621537,
+          "cap_axial_m": 0.023007404331371523,
+          "cap_radial_m": 1.3890970683779194e-05
+        },
+        {
+          "time_s": 0.015,
+          "roller_x_m": -0.2000656590383326,
+          "roller_lift_m": 0.23398471728133835,
+          "cap_axial_m": 0.02690509634423782,
+          "cap_radial_m": 1.2390671502297809e-05
+        },
+        {
+          "time_s": 0.016,
+          "roller_x_m": -0.20005893081752904,
+          "roller_lift_m": 0.23398601405192127,
+          "cap_axial_m": 0.03114690200055235,
+          "cap_radial_m": 1.04762770015856e-05
+        },
+        {
+          "time_s": 0.017,
+          "roller_x_m": -0.20005200893900912,
+          "roller_lift_m": 0.23398744801988863,
+          "cap_axial_m": 0.035732209217784056,
+          "cap_radial_m": 8.306034731234056e-06
+        },
+        {
+          "time_s": 0.018000000000000002,
+          "roller_x_m": -0.20004521473356796,
+          "roller_lift_m": 0.23398892307520086,
+          "cap_axial_m": 0.04066056721274354,
+          "cap_radial_m": 6.002357443340302e-06
+        },
+        {
+          "time_s": 0.019,
+          "roller_x_m": -0.20003876717797342,
+          "roller_lift_m": 0.23399037073849155,
+          "cap_axial_m": 0.04593165465249104,
+          "cap_radial_m": 3.658339871093027e-06
+        },
+        {
+          "time_s": 0.02,
+          "roller_x_m": -0.20003280564908088,
+          "roller_lift_m": 0.2339917443690333,
+          "cap_axial_m": 0.051545252559915926,
+          "cap_radial_m": 1.3430314541754627e-06
+        }
+      ],
+      "fixture": true,
+      "gravity": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "numerical_warnings": 0
+    }
+  ]
+}
