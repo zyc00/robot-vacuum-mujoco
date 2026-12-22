@@ -21,6 +21,8 @@
 
 ## 查看与重建
 
+[在线 HTTPS 图库](https://zyc00.github.io/robot-vacuum-mujoco/) · [GitHub 备用图库](gallery.md)。静态图库由 GitHub Pages 托管，不依赖本地 MuJoCo 服务的运行状态或端口。
+
 - [`renders/hero.png`](../assets/maintenance_vacuum/appearance/renders/hero.png)：总览。
 - [`renders/roller.png`](../assets/maintenance_vacuum/appearance/renders/roller.png)：滚筒、轮胎和塑料近景。
 - [`renders/exploded.png`](../assets/maintenance_vacuum/appearance/renders/exploded.png)：静态拆分示意。
