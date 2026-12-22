@@ -1,0 +1,17 @@
+{
+  "mujoco_version": "3.6.0",
+  "physics_steps": 2000,
+  "simulated_seconds": 3.999999999999781,
+  "assembly_complete_after_settle": true,
+  "maximum_position_error_m": 0.0007840928578123476,
+  "simulation_warnings": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ]
+}

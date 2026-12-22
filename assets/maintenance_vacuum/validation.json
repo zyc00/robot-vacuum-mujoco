@@ -1,0 +1,23 @@
+{
+  "cad_intersection_threshold_mm3": 0.05,
+  "cad_intersections": [],
+  "visual_mesh_count": 71,
+  "mesh_topology_failures": [],
+  "cad_units": "mm",
+  "mesh_units": "m",
+  "mujoco_version": "3.6.0",
+  "physics_steps": 2000,
+  "simulated_seconds": 3.999999999999781,
+  "assembly_complete_after_settle": true,
+  "maximum_position_error_m": 5.4952977624548066e-05,
+  "simulation_warnings": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ]
+}

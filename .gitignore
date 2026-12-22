@@ -1,0 +1,14 @@
+.venv/
+.cache/
+__pycache__/
+*.pyc
+
+# Local credentials, editor state, and reference videos.
+.env
+.env.*
+.aws/
+.codex/
+.agents/
+*.mp4
+dist/
+*.log

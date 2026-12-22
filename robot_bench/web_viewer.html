@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>扫地机器人 · MuJoCo</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101922;color:#e9f0f6;font:15px/1.5 system-ui,sans-serif}main{max-width:1440px;margin:auto;padding:24px}header{display:flex;align-items:center;justify-content:space-between;gap:12px}h1{font-size:24px;margin:0}p{color:#a2b5c5}#status{color:#79d2b6;font-variant-numeric:tabular-nums}.toolbar{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}button{background:#21313e;border:1px solid #415365;color:inherit;border-radius:7px;padding:9px 15px;font:inherit;cursor:pointer}button:hover,button.active{background:#28566c;border-color:#6cc5dc}button:disabled{opacity:.5;cursor:default}.divider{width:12px}#stage{position:relative;background:#17232d;border:1px solid #2b3a47;border-radius:12px;overflow:hidden;aspect-ratio:5/3}#view{width:100%;height:100%;display:block;object-fit:contain;touch-action:none;cursor:grab}#view:active{cursor:grabbing}#waiting{position:absolute;inset:0;display:grid;place-content:center;color:#a2b5c5;pointer-events:none}footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-top:12px;color:#a2b5c5}.note{font-size:13px;max-width:950px}#error{color:#ffbe93;min-height:1.5em}#mode-label{color:#f1c17d}@media(max-width:600px){main{padding:12px}header{display:block}h1{font-size:20px}button{padding:7px 10px}.divider{display:none}}
+</style>
+<main>
+<header><h1>扫地机器人维护场景 <span style="font-weight:400;color:#91a9bd">/ MuJoCo</span></h1><span id="status">正在连接…</span></header>
+<div class="toolbar" id="cameras"><button data-preset="all" class="active">整体</button><button data-preset="robot">机器人底部</button><button data-preset="roller">滚筒近景</button><button data-preset="tank">水箱近景</button><span class="divider"></span><button id="sites">显示抓取点</button></div>
+<div id="stage"><img id="view" alt="MuJoCo 实时渲染画面"><div id="waiting">正在加载 MuJoCo 场景…</div></div>
+<div class="toolbar" id="modes"><button data-mode="assembled" class="active">装配状态 / 重置</button><button data-mode="exploded">拆分展示</button><button data-mode="disassembled">桌面散件</button><button id="pause">暂停物理</button></div>
+<footer><span>拖动旋转 · 滚轮缩放 · Shift + 拖动平移 · 触屏双指缩放</span><span id="mode-label">实时物理仿真</span></footer>
+<p class="note">根据参考视频制作的近似模型，尺寸与隐藏机构为估计。拆分展示为静态位置示意；装配状态和桌面散件运行 MuJoCo 物理。当前未接入机械臂或 agent。每个浏览器标签页使用独立场景。</p>
+<div id="error" role="status"></div>
+</main>
+<script>
+const image=document.getElementById('view'),status=document.getElementById('status'),error=document.getElementById('error');
+const endpoint=new URL('ws',location.href);endpoint.protocol=location.protocol==='https:'?'wss:':'ws:';
+const ws=new WebSocket(endpoint);ws.binaryType='blob';let frameUrl=null;
+function send(data){if(ws.readyState===WebSocket.OPEN)ws.send(JSON.stringify(data));}
+ws.onopen=()=>{status.textContent='已连接 · 加载模型';send({action:'frame'});};
+ws.onclose=()=>{status.textContent='连接已断开';error.textContent='刷新页面重新连接。';document.querySelectorAll('button').forEach(b=>b.disabled=true);};
+ws.onerror=()=>{error.textContent='连接失败，请检查访问地址或 SSH 端口转发。';};
+ws.onmessage=event=>{
+  if(event.data instanceof Blob){if(frameUrl)URL.revokeObjectURL(frameUrl);frameUrl=URL.createObjectURL(event.data);image.src=frameUrl;return;}
+  const state=JSON.parse(event.data);if(state.error){error.textContent=state.error;return;}
+  status.textContent=`已连接 · 仿真 ${state.time.toFixed(2)} s${state.paused?' · 暂停':''}`;
+  document.getElementById('pause').textContent=state.paused?'继续物理':'暂停物理';document.getElementById('pause').disabled=state.mode==='exploded';
+  document.getElementById('mode-label').textContent=state.mode==='exploded'?'静态拆分展示 · 物理已暂停':'实时 MuJoCo 物理仿真';
+  document.getElementById('sites').classList.toggle('active',state.sites);
+  document.querySelectorAll('[data-mode]').forEach(b=>b.classList.toggle('active',b.dataset.mode===state.mode));
+};
+image.onload=()=>{document.getElementById('waiting').style.display='none';setTimeout(()=>send({action:'frame'}),40);};
+document.querySelectorAll('[data-preset]').forEach(button=>button.onclick=()=>{send({action:'preset',name:button.dataset.preset});document.querySelectorAll('[data-preset]').forEach(b=>b.classList.toggle('active',b===button));});
+document.querySelectorAll('[data-mode]').forEach(button=>button.onclick=()=>send({action:'mode',name:button.dataset.mode}));
+document.getElementById('pause').onclick=()=>send({action:'pause'});document.getElementById('sites').onclick=()=>send({action:'sites'});
+const pointers=new Map();let pinch=0,move={dx:0,dy:0,zoom:0,pan:0},queued=false;
+function camera(delta){move.dx+=delta.dx||0;move.dy+=delta.dy||0;move.zoom+=delta.zoom||0;move.pan=delta.pan||0;if(!queued){queued=true;requestAnimationFrame(()=>{send({action:'camera',...move});move={dx:0,dy:0,zoom:0,pan:0};queued=false;});}}
+image.onpointerdown=e=>{pointers.set(e.pointerId,[e.clientX,e.clientY]);image.setPointerCapture(e.pointerId);if(pointers.size===2){const [a,b]=[...pointers.values()];pinch=Math.hypot(a[0]-b[0],a[1]-b[1]);}};
+image.onpointermove=e=>{const prev=pointers.get(e.pointerId);if(!prev)return;pointers.set(e.pointerId,[e.clientX,e.clientY]);if(pointers.size===2){const [a,b]=[...pointers.values()],dist=Math.hypot(a[0]-b[0],a[1]-b[1]);camera({zoom:(pinch-dist)*4});pinch=dist;}else camera({dx:e.clientX-prev[0],dy:e.clientY-prev[1],pan:e.shiftKey?1:0});};
+image.onpointerup=image.onpointercancel=e=>{pointers.delete(e.pointerId);};image.oncontextmenu=e=>e.preventDefault();
+image.addEventListener('wheel',e=>{e.preventDefault();camera({zoom:e.deltaY});},{passive:false});
+</script>
+</html>

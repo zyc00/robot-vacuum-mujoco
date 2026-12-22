@@ -1,0 +1,316 @@
+<mujoco model="modular_vacuum_assembly">
+  <compiler angle="radian" meshdir="../meshes" autolimits="true" />
+  <option timestep="0.002" integrator="implicitfast" solver="Newton" iterations="60" gravity="0 0 -9.81" cone="elliptic" />
+  <size memory="128M" />
+  <visual>
+    <global offwidth="1600" offheight="1200" />
+    <quality shadowsize="4096" offsamples="4" />
+    <headlight ambient="0.4 0.4 0.4" diffuse="0.6 0.6 0.6" />
+    <map znear="0.01" zfar="15" />
+  </visual>
+  <default>
+    <geom friction="0.8 0.02 0.002" solref="0.008 1" solimp="0.95 0.99 0.001" />
+    <default class="visual">
+      <geom type="mesh" contype="0" conaffinity="0" group="2" density="0" />
+    </default>
+    <default class="collision">
+      <geom group="3" rgba="0.9 0.15 0.1 0.2" density="0" />
+    </default>
+  </default>
+  <asset>
+    <material name="shell" rgba="0.78 0.82 0.84 1" specular="0.3" shininess="0.35" />
+    <material name="frame" rgba="0.21 0.27 0.31 1" specular="0.3" shininess="0.35" />
+    <material name="dark" rgba="0.06 0.08 0.1 1" specular="0.3" shininess="0.35" />
+    <material name="rubber" rgba="0.13 0.16 0.18 1" specular="0.3" shininess="0.35" />
+    <material name="blue" rgba="0.12 0.52 0.72 1" specular="0.3" shininess="0.35" />
+    <material name="gold" rgba="0.95 0.62 0.18 1" specular="0.3" shininess="0.35" />
+    <material name="green" rgba="0.23 0.61 0.46 1" specular="0.3" shininess="0.35" />
+    <material name="metal" rgba="0.57 0.63 0.68 1" specular="0.3" shininess="0.35" />
+    <material name="mop" rgba="0.64 0.81 0.82 1" specular="0.3" shininess="0.35" />
+    <mesh name="chassis__housing" file="chassis__housing.obj" />
+    <mesh name="chassis__rim" file="chassis__rim.obj" />
+    <mesh name="chassis__roller_trough" file="chassis__roller_trough.obj" />
+    <mesh name="chassis__trough_end_-142" file="chassis__trough_end_-142.obj" />
+    <mesh name="chassis__trough_end_142" file="chassis__trough_end_142.obj" />
+    <mesh name="chassis__wheel_-125" file="chassis__wheel_-125.obj" />
+    <mesh name="chassis__tread_-125_0" file="chassis__tread_-125_0.obj" />
+    <mesh name="chassis__tread_-125_1" file="chassis__tread_-125_1.obj" />
+    <mesh name="chassis__tread_-125_2" file="chassis__tread_-125_2.obj" />
+    <mesh name="chassis__tread_-125_3" file="chassis__tread_-125_3.obj" />
+    <mesh name="chassis__tread_-125_4" file="chassis__tread_-125_4.obj" />
+    <mesh name="chassis__tread_-125_5" file="chassis__tread_-125_5.obj" />
+    <mesh name="chassis__tread_-125_6" file="chassis__tread_-125_6.obj" />
+    <mesh name="chassis__tread_-125_7" file="chassis__tread_-125_7.obj" />
+    <mesh name="chassis__tread_-125_8" file="chassis__tread_-125_8.obj" />
+    <mesh name="chassis__tread_-125_9" file="chassis__tread_-125_9.obj" />
+    <mesh name="chassis__tread_-125_10" file="chassis__tread_-125_10.obj" />
+    <mesh name="chassis__tread_-125_11" file="chassis__tread_-125_11.obj" />
+    <mesh name="chassis__tread_-125_12" file="chassis__tread_-125_12.obj" />
+    <mesh name="chassis__tread_-125_13" file="chassis__tread_-125_13.obj" />
+    <mesh name="chassis__tread_-125_14" file="chassis__tread_-125_14.obj" />
+    <mesh name="chassis__tread_-125_15" file="chassis__tread_-125_15.obj" />
+    <mesh name="chassis__tread_-125_16" file="chassis__tread_-125_16.obj" />
+    <mesh name="chassis__tread_-125_17" file="chassis__tread_-125_17.obj" />
+    <mesh name="chassis__wheel_125" file="chassis__wheel_125.obj" />
+    <mesh name="chassis__tread_125_0" file="chassis__tread_125_0.obj" />
+    <mesh name="chassis__tread_125_1" file="chassis__tread_125_1.obj" />
+    <mesh name="chassis__tread_125_2" file="chassis__tread_125_2.obj" />
+    <mesh name="chassis__tread_125_3" file="chassis__tread_125_3.obj" />
+    <mesh name="chassis__tread_125_4" file="chassis__tread_125_4.obj" />
+    <mesh name="chassis__tread_125_5" file="chassis__tread_125_5.obj" />
+    <mesh name="chassis__tread_125_6" file="chassis__tread_125_6.obj" />
+    <mesh name="chassis__tread_125_7" file="chassis__tread_125_7.obj" />
+    <mesh name="chassis__tread_125_8" file="chassis__tread_125_8.obj" />
+    <mesh name="chassis__tread_125_9" file="chassis__tread_125_9.obj" />
+    <mesh name="chassis__tread_125_10" file="chassis__tread_125_10.obj" />
+    <mesh name="chassis__tread_125_11" file="chassis__tread_125_11.obj" />
+    <mesh name="chassis__tread_125_12" file="chassis__tread_125_12.obj" />
+    <mesh name="chassis__tread_125_13" file="chassis__tread_125_13.obj" />
+    <mesh name="chassis__tread_125_14" file="chassis__tread_125_14.obj" />
+    <mesh name="chassis__tread_125_15" file="chassis__tread_125_15.obj" />
+    <mesh name="chassis__tread_125_16" file="chassis__tread_125_16.obj" />
+    <mesh name="chassis__tread_125_17" file="chassis__tread_125_17.obj" />
+    <mesh name="chassis__main_brush" file="chassis__main_brush.obj" />
+    <mesh name="chassis__caster" file="chassis__caster.obj" />
+    <mesh name="chassis__side_brush_hub" file="chassis__side_brush_hub.obj" />
+    <mesh name="chassis__side_brush_arm_0" file="chassis__side_brush_arm_0.obj" />
+    <mesh name="chassis__side_brush_arm_1" file="chassis__side_brush_arm_1.obj" />
+    <mesh name="chassis__scraper_mount_-90" file="chassis__scraper_mount_-90.obj" />
+    <mesh name="chassis__scraper_mount_90" file="chassis__scraper_mount_90.obj" />
+    <mesh name="roller__sleeve" file="roller__sleeve.obj" />
+    <mesh name="roller__band_0" file="roller__band_0.obj" />
+    <mesh name="roller__band_1" file="roller__band_1.obj" />
+    <mesh name="roller__band_2" file="roller__band_2.obj" />
+    <mesh name="roller__band_3" file="roller__band_3.obj" />
+    <mesh name="roller__band_4" file="roller__band_4.obj" />
+    <mesh name="end_cap__cap" file="end_cap__cap.obj" />
+    <mesh name="end_cap__axle" file="end_cap__axle.obj" />
+    <mesh name="end_cap__blue_tab" file="end_cap__blue_tab.obj" />
+    <mesh name="scraper__rail" file="scraper__rail.obj" />
+    <mesh name="scraper__blade" file="scraper__blade.obj" />
+    <mesh name="scraper__release_tab" file="scraper__release_tab.obj" />
+    <mesh name="station__housing" file="station__housing.obj" />
+    <mesh name="station__divider" file="station__divider.obj" />
+    <mesh name="station__other_tank" file="station__other_tank.obj" />
+    <mesh name="station__other_lid" file="station__other_lid.obj" />
+    <mesh name="station__tank_guide_5" file="station__tank_guide_5.obj" />
+    <mesh name="station__tank_guide_155" file="station__tank_guide_155.obj" />
+    <mesh name="water_tank__reservoir" file="water_tank__reservoir.obj" />
+    <mesh name="water_tank__lid_with_finger_recess" file="water_tank__lid_with_finger_recess.obj" />
+    <mesh name="water_tank__water_mark" file="water_tank__water_mark.obj" />
+  </asset>
+  <worldbody>
+    <light pos="0 -1 2" dir="0 0 -1" diffuse="0.8 0.8 0.8" directional="true" />
+    <light pos="1 1 1.6" dir="-1 -1 -1" diffuse="0.5 0.5 0.5" />
+    <geom name="floor" type="plane" size="3 3 0.05" rgba="0.10 0.13 0.17 1" />
+    <geom name="workbench" type="box" size="0.72 0.53 0.03" pos="0 0 0.37" rgba="0.30 0.37 0.42 1" />
+    <body name="chassis" pos="-0.25 -0.05 0.4">
+      <inertial pos="0 0 0.04675" mass="3.8" diaginertia="0.0417820292 0.0417820292 0.0780273" />
+      <geom name="chassis__housing" mesh="chassis__housing" material="dark" class="visual" />
+      <geom name="chassis__rim" mesh="chassis__rim" material="shell" class="visual" />
+      <geom name="chassis__roller_trough" mesh="chassis__roller_trough" material="shell" class="visual" />
+      <geom name="chassis__trough_end_-142" mesh="chassis__trough_end_-142" material="shell" class="visual" />
+      <geom name="chassis__trough_end_142" mesh="chassis__trough_end_142" material="shell" class="visual" />
+      <geom name="chassis__wheel_-125" mesh="chassis__wheel_-125" material="rubber" class="visual" />
+      <geom name="chassis__tread_-125_0" mesh="chassis__tread_-125_0" material="metal" class="visual" />
+      <geom name="chassis__tread_-125_1" mesh="chassis__tread_-125_1" material="metal" class="visual" />
+      <geom name="chassis__tread_-125_2" mesh="chassis__tread_-125_2" material="metal" class="visual" />
+      <geom name="chassis__tread_-125_3" mesh="chassis__tread_-125_3" material="metal" class="visual" />
+      <geom name="chassis__tread_-125_4" mesh="chassis__tread_-125_4" material="metal" class="visual" />
+      <geom name="chassis__tread_-125_5" mesh="chassis__tread_-125_5" material="metal" class="visual" />
+      <geom name="chassis__tread_-125_6" mesh="chassis__tread_-125_6" material="metal" class="visual" />
+      <geom name="chassis__tread_-125_7" mesh="chassis__tread_-125_7" material="metal" class="visual" />
+      <geom name="chassis__tread_-125_8" mesh="chassis__tread_-125_8" material="metal" class="visual" />
+      <geom name="chassis__tread_-125_9" mesh="chassis__tread_-125_9" material="metal" class="visual" />
+      <geom name="chassis__tread_-125_10" mesh="chassis__tread_-125_10" material="metal" class="visual" />
+      <geom name="chassis__tread_-125_11" mesh="chassis__tread_-125_11" material="metal" class="visual" />
+      <geom name="chassis__tread_-125_12" mesh="chassis__tread_-125_12" material="metal" class="visual" />
+      <geom name="chassis__tread_-125_13" mesh="chassis__tread_-125_13" material="metal" class="visual" />
+      <geom name="chassis__tread_-125_14" mesh="chassis__tread_-125_14" material="metal" class="visual" />
+      <geom name="chassis__tread_-125_15" mesh="chassis__tread_-125_15" material="metal" class="visual" />
+      <geom name="chassis__tread_-125_16" mesh="chassis__tread_-125_16" material="metal" class="visual" />
+      <geom name="chassis__tread_-125_17" mesh="chassis__tread_-125_17" material="metal" class="visual" />
+      <geom name="chassis__wheel_125" mesh="chassis__wheel_125" material="rubber" class="visual" />
+      <geom name="chassis__tread_125_0" mesh="chassis__tread_125_0" material="metal" class="visual" />
+      <geom name="chassis__tread_125_1" mesh="chassis__tread_125_1" material="metal" class="visual" />
+      <geom name="chassis__tread_125_2" mesh="chassis__tread_125_2" material="metal" class="visual" />
+      <geom name="chassis__tread_125_3" mesh="chassis__tread_125_3" material="metal" class="visual" />
+      <geom name="chassis__tread_125_4" mesh="chassis__tread_125_4" material="metal" class="visual" />
+      <geom name="chassis__tread_125_5" mesh="chassis__tread_125_5" material="metal" class="visual" />
+      <geom name="chassis__tread_125_6" mesh="chassis__tread_125_6" material="metal" class="visual" />
+      <geom name="chassis__tread_125_7" mesh="chassis__tread_125_7" material="metal" class="visual" />
+      <geom name="chassis__tread_125_8" mesh="chassis__tread_125_8" material="metal" class="visual" />
+      <geom name="chassis__tread_125_9" mesh="chassis__tread_125_9" material="metal" class="visual" />
+      <geom name="chassis__tread_125_10" mesh="chassis__tread_125_10" material="metal" class="visual" />
+      <geom name="chassis__tread_125_11" mesh="chassis__tread_125_11" material="metal" class="visual" />
+      <geom name="chassis__tread_125_12" mesh="chassis__tread_125_12" material="metal" class="visual" />
+      <geom name="chassis__tread_125_13" mesh="chassis__tread_125_13" material="metal" class="visual" />
+      <geom name="chassis__tread_125_14" mesh="chassis__tread_125_14" material="metal" class="visual" />
+      <geom name="chassis__tread_125_15" mesh="chassis__tread_125_15" material="metal" class="visual" />
+      <geom name="chassis__tread_125_16" mesh="chassis__tread_125_16" material="metal" class="visual" />
+      <geom name="chassis__tread_125_17" mesh="chassis__tread_125_17" material="metal" class="visual" />
+      <geom name="chassis__main_brush" mesh="chassis__main_brush" material="blue" class="visual" />
+      <geom name="chassis__caster" mesh="chassis__caster" material="rubber" class="visual" />
+      <geom name="chassis__side_brush_hub" mesh="chassis__side_brush_hub" material="blue" class="visual" />
+      <geom name="chassis__side_brush_arm_0" mesh="chassis__side_brush_arm_0" material="rubber" class="visual" />
+      <geom name="chassis__side_brush_arm_1" mesh="chassis__side_brush_arm_1" material="rubber" class="visual" />
+      <geom name="chassis__scraper_mount_-90" mesh="chassis__scraper_mount_-90" material="metal" class="visual" />
+      <geom name="chassis__scraper_mount_90" mesh="chassis__scraper_mount_90" material="metal" class="visual" />
+      <geom name="col_chassis_0" class="collision" type="cylinder" size="0.175 0.02" pos="0 0 0.02" />
+      <geom name="col_chassis_1" class="collision" type="box" size="0.03 0.005 0.015" pos="0 -0.165 0.055" />
+      <geom name="col_chassis_2" class="collision" type="box" size="0.03 0.005 0.015" pos="0 0.165 0.055" />
+      <geom name="col_chassis_3" class="collision" type="box" size="0.06 0.005 0.015" pos="0 -0.155 0.055" />
+      <geom name="col_chassis_4" class="collision" type="box" size="0.06 0.005 0.015" pos="0 0.155 0.055" />
+      <geom name="col_chassis_5" class="collision" type="box" size="0.08 0.005 0.015" pos="0 -0.145 0.055" />
+      <geom name="col_chassis_6" class="collision" type="box" size="0.08 0.005 0.015" pos="0 0.145 0.055" />
+      <geom name="col_chassis_7" class="collision" type="box" size="0.1 0.005 0.015" pos="0 -0.135 0.055" />
+      <geom name="col_chassis_8" class="collision" type="box" size="0.1 0.02 0.015" pos="0 0 0.055" />
+      <geom name="col_chassis_9" class="collision" type="box" size="0.1 0.005 0.015" pos="0 0.135 0.055" />
+      <geom name="col_chassis_10" class="collision" type="box" size="0.11 0.005 0.015" pos="0 -0.125 0.055" />
+      <geom name="col_chassis_11" class="collision" type="box" size="0.11 0.005 0.015" pos="0 0.125 0.055" />
+      <geom name="col_chassis_12" class="collision" type="box" size="0.12 0.005 0.015" pos="0 -0.115 0.055" />
+      <geom name="col_chassis_13" class="collision" type="box" size="0.12 0.005 0.015" pos="0 0.115 0.055" />
+      <geom name="col_chassis_14" class="collision" type="box" size="0.13 0.005 0.015" pos="0 -0.105 0.055" />
+      <geom name="col_chassis_15" class="collision" type="box" size="0.13 0.005 0.015" pos="0 0.105 0.055" />
+      <geom name="col_chassis_16" class="collision" type="box" size="0.14 0.005 0.015" pos="0 -0.095 0.055" />
+      <geom name="col_chassis_17" class="collision" type="box" size="0.14 0.01 0.015" pos="0 0.09 0.055" />
+      <geom name="col_chassis_18" class="collision" type="box" size="0.005 0.01 0.015" pos="0.155 -0.05 0.055" />
+      <geom name="col_chassis_19" class="collision" type="box" size="0.005 0.01 0.015" pos="0.155 0.04 0.055" />
+      <geom name="col_chassis_20" class="collision" type="box" size="0.005 0.005 0.015" pos="-0.155 -0.045 0.055" />
+      <geom name="col_chassis_21" class="collision" type="box" size="0.005 0.01 0.015" pos="-0.155 0.04 0.055" />
+      <geom name="col_chassis_22" class="collision" type="box" size="0.16 0.005 0.015" pos="0 -0.035 0.055" />
+      <geom name="col_chassis_23" class="collision" type="box" size="0.17 0.005 0.015" pos="0 -0.025 0.055" />
+      <geom name="col_chassis_24" class="collision" type="box" size="0.01 0.025 0.015" pos="-0.16 0.005 0.055" />
+      <geom name="col_chassis_25" class="collision" type="box" size="0.01 0.025 0.015" pos="0.16 0.005 0.055" />
+      <geom name="col_chassis_26" class="collision" type="box" size="0.03 0.005 0.015" pos="-0.13 0.055 0.055" />
+      <geom name="col_chassis_27" class="collision" type="box" size="0.03 0.005 0.015" pos="0.13 0.055 0.055" />
+      <geom name="col_chassis_28" class="collision" type="box" size="0.025 0.005 0.015" pos="-0.125 0.065 0.055" />
+      <geom name="col_chassis_29" class="collision" type="box" size="0.025 0.005 0.015" pos="0.125 0.065 0.055" />
+      <geom name="col_chassis_30" class="collision" type="box" size="0.15 0.005 0.015" pos="0 0.075 0.055" />
+      <geom name="col_chassis_31" class="collision" type="box" size="0.142 0.024 0.0025" pos="0 -0.065 0.0425" />
+      <geom name="col_chassis_32" class="collision" type="box" size="0.0015 0.024 0.0105" pos="-0.142 -0.065 0.0565" />
+      <geom name="col_chassis_33" class="collision" type="box" size="0.0015 0.024 0.0105" pos="0.142 -0.065 0.0565" />
+      <geom name="col_chassis_34" class="collision" type="cylinder" size="0.032 0.0125" pos="-0.125 0.015 0.06" euler="0 1.57079633 0" />
+      <geom name="col_chassis_35" class="collision" type="cylinder" size="0.032 0.0125" pos="0.125 0.015 0.06" euler="0 1.57079633 0" />
+      <geom name="col_chassis_36" class="collision" type="cylinder" size="0.012 0.09" pos="0 0.045 0.066" euler="0 1.57079633 0" />
+      <geom name="col_chassis_37" class="collision" type="box" size="0.006 0.007 0.0015" pos="-0.09 -0.033 0.0715" />
+      <geom name="col_chassis_38" class="collision" type="box" size="0.006 0.007 0.0015" pos="0.09 -0.033 0.0715" />
+      <site name="target_roller" pos="0 -0.065 0.066" type="sphere" size="0.002" rgba="0.2 0.9 0.5 0.7" group="4" />
+      <site name="target_scraper" pos="0 -0.033 0.073" type="sphere" size="0.002" rgba="0.2 0.9 0.5 0.7" group="4" />
+      <body name="roller_release_button" pos="-0.146 -0.065 0.073">
+        <joint name="roller_release_button" type="slide" axis="0 0 -1" range="0 0.004" stiffness="100" damping="1" springref="0" />
+        <geom name="roller_release_button" type="box" size="0.003 0.006 0.0025" rgba="0.1 0.55 0.9 1" mass="0.003" />
+        <site name="press_roller_release_button" pos="0 0 0.0025" size="0.002" group="4" rgba="1 0.5 0.1 1" />
+      </body>
+    </body>
+    <body name="roller" pos="-0.25 -0.115 0.466">
+      <freejoint name="joint_roller" />
+      <inertial pos="0 0 0" mass="0.24" diaginertia="6.52864e-05 0.0013846432 0.0013846432" />
+      <geom name="roller__sleeve" mesh="roller__sleeve" material="mop" class="visual" />
+      <geom name="roller__band_0" mesh="roller__band_0" material="blue" class="visual" />
+      <geom name="roller__band_1" mesh="roller__band_1" material="blue" class="visual" />
+      <geom name="roller__band_2" mesh="roller__band_2" material="blue" class="visual" />
+      <geom name="roller__band_3" mesh="roller__band_3" material="blue" class="visual" />
+      <geom name="roller__band_4" mesh="roller__band_4" material="blue" class="visual" />
+      <geom name="col_roller_0" class="collision" type="box" size="0.13 0.00130993566 0.0065" pos="0 0.0133 0" euler="-1.57079633 0 0" />
+      <geom name="col_roller_1" class="collision" type="box" size="0.13 0.00130993566 0.0065" pos="0 0.0130444442 0.00259470128" euler="-1.37444679 0 0" />
+      <geom name="col_roller_2" class="collision" type="box" size="0.13 0.00130993566 0.0065" pos="0 0.0122875978 0.00508968965" euler="-1.17809725 0 0" />
+      <geom name="col_roller_3" class="collision" type="box" size="0.13 0.00130993566 0.0065" pos="0 0.0110585458 0.0073890841" euler="-0.981747704 0 0" />
+      <geom name="col_roller_4" class="collision" type="box" size="0.13 0.00130993566 0.0065" pos="0 0.00940452019 0.00940452019" euler="-0.785398163 0 0" />
+      <geom name="col_roller_5" class="collision" type="box" size="0.13 0.00130993566 0.0065" pos="0 0.0073890841 0.0110585458" euler="-0.589048623 0 0" />
+      <geom name="col_roller_6" class="collision" type="box" size="0.13 0.00130993566 0.0065" pos="0 0.00508968965 0.0122875978" euler="-0.392699082 0 0" />
+      <geom name="col_roller_7" class="collision" type="box" size="0.13 0.00130993566 0.0065" pos="0 0.00259470128 0.0130444442" euler="-0.196349541 0 0" />
+      <geom name="col_roller_8" class="collision" type="box" size="0.13 0.00130993566 0.0065" pos="0 8.14390121e-19 0.0133" euler="0 0 0" />
+      <geom name="col_roller_9" class="collision" type="box" size="0.13 0.00130993566 0.0065" pos="0 -0.00259470128 0.0130444442" euler="0.196349541 0 0" />
+      <geom name="col_roller_10" class="collision" type="box" size="0.13 0.00130993566 0.0065" pos="0 -0.00508968965 0.0122875978" euler="0.392699082 0 0" />
+      <geom name="col_roller_11" class="collision" type="box" size="0.13 0.00130993566 0.0065" pos="0 -0.0073890841 0.0110585458" euler="0.589048623 0 0" />
+      <geom name="col_roller_12" class="collision" type="box" size="0.13 0.00130993566 0.0065" pos="0 -0.00940452019 0.00940452019" euler="0.785398163 0 0" />
+      <geom name="col_roller_13" class="collision" type="box" size="0.13 0.00130993566 0.0065" pos="0 -0.0110585458 0.0073890841" euler="0.981747704 0 0" />
+      <geom name="col_roller_14" class="collision" type="box" size="0.13 0.00130993566 0.0065" pos="0 -0.0122875978 0.00508968965" euler="1.17809725 0 0" />
+      <geom name="col_roller_15" class="collision" type="box" size="0.13 0.00130993566 0.0065" pos="0 -0.0130444442 0.00259470128" euler="1.37444679 0 0" />
+      <geom name="col_roller_16" class="collision" type="box" size="0.13 0.00130993566 0.0065" pos="0 -0.0133 1.62878024e-18" euler="1.57079633 0 0" />
+      <geom name="col_roller_17" class="collision" type="box" size="0.13 0.00130993566 0.0065" pos="0 -0.0130444442 -0.00259470128" euler="1.76714587 0 0" />
+      <geom name="col_roller_18" class="collision" type="box" size="0.13 0.00130993566 0.0065" pos="0 -0.0122875978 -0.00508968965" euler="1.96349541 0 0" />
+      <geom name="col_roller_19" class="collision" type="box" size="0.13 0.00130993566 0.0065" pos="0 -0.0110585458 -0.0073890841" euler="2.15984495 0 0" />
+      <geom name="col_roller_20" class="collision" type="box" size="0.13 0.00130993566 0.0065" pos="0 -0.00940452019 -0.00940452019" euler="2.35619449 0 0" />
+      <geom name="col_roller_21" class="collision" type="box" size="0.13 0.00130993566 0.0065" pos="0 -0.0073890841 -0.0110585458" euler="2.55254403 0 0" />
+      <geom name="col_roller_22" class="collision" type="box" size="0.13 0.00130993566 0.0065" pos="0 -0.00508968965 -0.0122875978" euler="2.74889357 0 0" />
+      <geom name="col_roller_23" class="collision" type="box" size="0.13 0.00130993566 0.0065" pos="0 -0.00259470128 -0.0130444442" euler="2.94524311 0 0" />
+      <geom name="col_roller_24" class="collision" type="box" size="0.13 0.00130993566 0.0065" pos="0 -2.44317036e-18 -0.0133" euler="3.14159265 0 0" />
+      <geom name="col_roller_25" class="collision" type="box" size="0.13 0.00130993566 0.0065" pos="0 0.00259470128 -0.0130444442" euler="3.33794219 0 0" />
+      <geom name="col_roller_26" class="collision" type="box" size="0.13 0.00130993566 0.0065" pos="0 0.00508968965 -0.0122875978" euler="3.53429174 0 0" />
+      <geom name="col_roller_27" class="collision" type="box" size="0.13 0.00130993566 0.0065" pos="0 0.0073890841 -0.0110585458" euler="3.73064128 0 0" />
+      <geom name="col_roller_28" class="collision" type="box" size="0.13 0.00130993566 0.0065" pos="0 0.00940452019 -0.00940452019" euler="3.92699082 0 0" />
+      <geom name="col_roller_29" class="collision" type="box" size="0.13 0.00130993566 0.0065" pos="0 0.0110585458 -0.0073890841" euler="4.12334036 0 0" />
+      <geom name="col_roller_30" class="collision" type="box" size="0.13 0.00130993566 0.0065" pos="0 0.0122875978 -0.00508968965" euler="4.3196899 0 0" />
+      <geom name="col_roller_31" class="collision" type="box" size="0.13 0.00130993566 0.0065" pos="0 0.0130444442 -0.00259470128" euler="4.51603944 0 0" />
+      <site name="grasp_roller" pos="0 0 0.018" size="0.003" rgba="1 0.55 0.1 1" group="4" />
+      <site name="target_end_cap" pos="-0.139 0 0" type="sphere" size="0.002" rgba="0.2 0.9 0.5 0.7" group="4" />
+    </body>
+    <body name="end_cap" pos="-0.389 -0.115 0.466">
+      <freejoint name="joint_end_cap" />
+      <inertial pos="0.013 0 0" mass="0.035" diaginertia="8.8725e-06 6.72291667e-06 6.72291667e-06" />
+      <geom name="end_cap__cap" mesh="end_cap__cap" material="shell" class="visual" />
+      <geom name="end_cap__axle" mesh="end_cap__axle" material="metal" class="visual" />
+      <geom name="end_cap__blue_tab" mesh="end_cap__blue_tab" material="blue" class="visual" />
+      <geom name="col_end_cap_0" class="collision" type="cylinder" size="0.0195 0.0035" pos="0.0035 0 0" euler="0 1.57079633 0" />
+      <geom name="col_end_cap_1" class="collision" type="cylinder" size="0.0053 0.01" pos="0.017 0 0" euler="0 1.57079633 0" />
+      <geom name="col_end_cap_2" class="collision" type="box" size="0.004 0.005 0.002" pos="0.003 0 0.017" />
+      <site name="grasp_end_cap" pos="0.003 0 0.013" size="0.003" rgba="1 0.55 0.1 1" group="4" />
+    </body>
+    <body name="scraper" pos="-0.25 -0.083 0.473">
+      <freejoint name="joint_scraper" />
+      <inertial pos="0 0 0.006" mass="0.06" diaginertia="1.44e-06 0.00036522 0.00036522" />
+      <geom name="scraper__rail" mesh="scraper__rail" material="shell" class="visual" />
+      <geom name="scraper__blade" mesh="scraper__blade" material="rubber" class="visual" />
+      <geom name="scraper__release_tab" mesh="scraper__release_tab" material="blue" class="visual" />
+      <geom name="col_scraper_0" class="collision" type="box" size="0.135 0.004 0.0045" pos="0 0 0.0045" />
+      <geom name="col_scraper_1" class="collision" type="box" size="0.13 0.001 0.0025" pos="0 -0.004 0.0025" />
+      <geom name="col_scraper_2" class="collision" type="box" size="0.008 0.006 0.0015" pos="-0.117 0 0.0105" />
+      <site name="grasp_scraper" pos="-0.117 0 0.007" size="0.003" rgba="1 0.55 0.1 1" group="4" />
+    </body>
+    <body name="station" pos="0.35 0.1 0.4">
+      <inertial pos="0 0 0.161" mass="7.9" diaginertia="0.116251133 0.143469267 0.123203133" />
+      <geom name="station__housing" mesh="station__housing" material="frame" class="visual" />
+      <geom name="station__divider" mesh="station__divider" material="frame" class="visual" />
+      <geom name="station__other_tank" mesh="station__other_tank" material="shell" class="visual" />
+      <geom name="station__other_lid" mesh="station__other_lid" material="dark" class="visual" />
+      <geom name="station__tank_guide_5" mesh="station__tank_guide_5" material="metal" class="visual" />
+      <geom name="station__tank_guide_155" mesh="station__tank_guide_155" material="metal" class="visual" />
+      <geom name="col_station_0" class="collision" type="box" size="0.169 0.135 0.006" pos="0 0 0.006" />
+      <geom name="col_station_1" class="collision" type="box" size="0.006 0.123 0.154" pos="-0.163 0 0.166" />
+      <geom name="col_station_2" class="collision" type="box" size="0.006 0.123 0.154" pos="0.163 0 0.166" />
+      <geom name="col_station_3" class="collision" type="box" size="0.157 0.006 0.154" pos="0 0.129 0.166" />
+      <geom name="col_station_4" class="collision" type="box" size="0.157 0.006 0.0875" pos="0 -0.129 0.2325" />
+      <geom name="col_station_5" class="collision" type="box" size="0.157 0.123 0.0085" pos="0 0 0.1365" />
+      <geom name="col_station_6" class="collision" type="box" size="0.003 0.123 0.0875" pos="0 0 0.2325" />
+      <geom name="col_station_7" class="collision" type="box" size="0.0725 0.1175 0.0825" pos="-0.08 0 0.2275" />
+      <geom name="col_station_8" class="collision" type="box" size="0.001 0.105 0.0175" pos="0.005 0 0.1625" />
+      <geom name="col_station_9" class="collision" type="box" size="0.001 0.105 0.0175" pos="0.155 0 0.1625" />
+      <site name="target_water_tank" pos="0.08 0 0.145" type="sphere" size="0.002" rgba="0.2 0.9 0.5 0.7" group="4" />
+    </body>
+    <body name="water_tank" pos="0.43 0.1 0.545">
+      <freejoint name="joint_water_tank" />
+      <inertial pos="0 0 0.0888" mass="0.75" diaginertia="0.0056014225 0.0033589225 0.005017625" />
+      <geom name="water_tank__reservoir" mesh="water_tank__reservoir" material="shell" class="visual" />
+      <geom name="water_tank__lid_with_finger_recess" mesh="water_tank__lid_with_finger_recess" material="dark" class="visual" />
+      <geom name="water_tank__water_mark" mesh="water_tank__water_mark" material="blue" class="visual" />
+      <geom name="col_water_tank_0" class="collision" type="box" size="0.0725 0.1175 0.002" pos="0 0 0.002" />
+      <geom name="col_water_tank_1" class="collision" type="box" size="0.002 0.1175 0.0805" pos="-0.0705 0 0.0845" />
+      <geom name="col_water_tank_2" class="collision" type="box" size="0.002 0.1175 0.0805" pos="0.0705 0 0.0845" />
+      <geom name="col_water_tank_3" class="collision" type="box" size="0.0685 0.002 0.0805" pos="0 -0.1155 0.0845" />
+      <geom name="col_water_tank_4" class="collision" type="box" size="0.0685 0.002 0.0805" pos="0 0.1155 0.0845" />
+      <geom name="col_water_tank_5" class="collision" type="box" size="0.0745 0.10575 0.006" pos="0 0.01475 0.171" />
+      <geom name="col_water_tank_6" class="collision" type="box" size="0.0745 0.00475 0.006" pos="0 -0.11575 0.171" />
+      <geom name="col_water_tank_7" class="collision" type="box" size="0.02475 0.01 0.006" pos="-0.04975 -0.101 0.171" />
+      <geom name="col_water_tank_8" class="collision" type="box" size="0.02475 0.01 0.006" pos="0.04975 -0.101 0.171" />
+      <site name="grasp_water_tank" pos="0 -0.116 0.171" size="0.003" rgba="1 0.55 0.1 1" group="4" />
+    </body>
+  </worldbody>
+  <equality>
+    <weld name="mount_roller" body1="roller" body2="chassis" active="true" solref="0.004 1" solimp="0.999 0.999 0.001" torquescale="1" />
+    <weld name="mount_end_cap" body1="end_cap" body2="roller" active="true" solref="0.004 1" solimp="0.999 0.999 0.001" torquescale="1" />
+    <weld name="mount_scraper" body1="scraper" body2="chassis" active="true" solref="0.004 1" solimp="0.999 0.999 0.001" torquescale="1" />
+    <weld name="mount_water_tank" body1="water_tank" body2="station" active="true" solref="0.004 1" solimp="0.999 0.999 0.001" torquescale="1" />
+  </equality>
+</mujoco>

@@ -1,0 +1,124 @@
+# 扫地机器人拆装资产 / MuJoCo
+
+已提供可运行的 MuJoCo 场景、分件 STEP、OBJ/STL、GLB 和建模源码。主要场景依据你提供的两个视频设计，适合接入机械臂进行维护操作任务。
+
+这是原创的近似仿真资产，不是科沃斯厂家 CAD，也不是实物尺寸复刻。视频用于确定可见布局、动作方向和拆装关系；尺寸、质量、惯量和隐藏连接结构均为设计估计。
+
+![参考视频驱动的维护场景](assets/maintenance_vacuum/preview/overview.png)
+
+## 先看主要场景
+
+入口：[`assets/maintenance_vacuum/mjcf/scene.xml`](assets/maintenance_vacuum/mjcf/scene.xml)。
+
+| 任务 | 物体与操作 | 当前仿真实现 |
+|---|---|---|
+| 滚筒拆装 | 按蓝色按钮 → 提出滚筒与端盖 | 弹簧滑块有 4 mm 行程；超过 2 mm 才允许释放滚筒安装约束 |
+| 端盖拆装 | 滚筒取出后，沿轴向拔出端盖 | 端盖是独立 free body；轴插入滚筒中空孔，目标位姿跟随滚筒 |
+| 刮条拆装 | 取出滚筒后，提取长条刮片 | 独立刚体、抓取位点和顺序检查；夹扣弹性用事件抽象 |
+| 基站水箱取放 | 抓住水箱前部凹槽，向上提取或插回 | 独立空水箱、空心槽壁和导向条；与滚筒任务相互独立 |
+
+机器人已在夹具中倒置；翻转整机不是当前任务。主刷、轮组、边刷和另一只水箱提供固定的外观上下文。水箱盖与水箱视为同一刚体。按钮也导出了单独 STEP。
+
+- [装配总 STEP](assets/maintenance_vacuum/cad/assembly.step)
+- [GLB 模型](assets/maintenance_vacuum/assembly.glb)
+- [拆装示意动画](assets/maintenance_vacuum/preview/maintenance.gif)
+- [尺寸、抓取点、连接关系和视频时间戳](assets/maintenance_vacuum/manifest.json)
+- [参考视频观察记录](docs/reference_notes.md)
+
+## 运行
+
+在仓库根目录运行。环境已安装在 `.venv`，依赖由 `uv.lock` 固定；新环境使用 Python 3.10–3.12，`.python-version` 选择 3.10。
+
+```bash
+uv sync --cache-dir .cache/uv
+
+# 桌面交互查看，关闭窗口退出。
+.venv/bin/python -m robot_bench.task --asset maintenance_vacuum --viewer
+
+# 浏览器远程查看（启动时输出带访问令牌的链接）。
+.venv/bin/python -m robot_bench.web_viewer --host 0.0.0.0 --port 8765
+
+# 零件散放在桌上的初始状态。
+.venv/bin/python -m robot_bench.task --asset maintenance_vacuum --mode disassembled --viewer
+
+# 无窗口：推进 1000 步并输出对象状态。
+.venv/bin/python -m robot_bench.task --asset maintenance_vacuum --steps 1000
+
+# 功能与物理检查。
+.venv/bin/python -m unittest discover -s tests -v
+```
+
+浏览器查看器实时显示 MuJoCo / EGL 渲染，支持旋转、缩放、平移、相机预设、物理暂停、抓取点和散件状态。拆分展示是暂停物理的静态示意。每个浏览器标签页有独立的场景状态，最多同时打开 4 个。默认只监听 `127.0.0.1`；以上命令监听服务器网卡。访问令牌保存在 `.cache/viewer-token`，无令牌的路径不能访问场景。
+
+如果服务器的 8765 端口无法直接访问，可以在本机执行 `ssh -N -L 8765:127.0.0.1:8765 用户名@服务器地址`，然后把启动链接的主机名换成 `127.0.0.1`，保留端口和令牌路径。
+
+## 接入机械臂 / agent
+
+```python
+from robot_bench.task import ASSET_DIR, VacuumTask
+
+task = VacuumTask(ASSET_DIR.parent / "maintenance_vacuum")
+model, data = task.model, task.data
+
+grasp = data.site("grasp_water_tank").xpos.copy()
+goal = task.target_pose("water_tank")  # xyz + quaternion(wxyz)
+
+# 这些是安装/释放事件，不是机械臂运动命令。
+task.release("water_tank")
+# 用你自己的机器人控制器抓取、移动并放回水箱。
+# 只有位姿、速度、顺序和接触检查通过，下面才会成功：
+task.latch("water_tank")
+
+obs = task.observation()
+```
+
+场景中可动零件均为顶层 free body，通过可切换的 MuJoCo equality weld 保持装配。`release()` 只关闭约束，`latch()` 只开启约束，均不修改零件位置。端盖焊接到滚筒，水箱焊接到基站，其余装配约束连接底盘。
+
+每个可拆件有 `grasp_<name>` 和跟随实际装配父体的 `target_<name>` site。按钮有 `press_roller_release_button` site。夹爪闭合轴、抽取方向和相对姿态写在 manifest 中；site 朝向是对象局部框架，接入机械臂时需转换为工具坐标约定。
+
+`latch()` 默认要求位置误差 ≤3 mm、转角误差 ≤6°、线速度 ≤0.02 m/s、角速度 ≤0.2 rad/s，且零件碰撞穿透不超过 0.2 mm。软件容差可以大于机械间隙，碰撞检查仍会拒绝插槽干涉。成功标志区分“约束已释放”与“零件已离开装配区域”。
+
+`set_pose_for_preview()` 是重置/调试工具，会直接设置位置并携带已安装的子件。测试中的状态循环和 GIF 使用了此工具，不是机械臂策略成功的证据。
+
+当前尚未包含机械臂、夹爪、运动规划、Gym action/reward 接口或训练策略。下一阶段应先添加机械臂，再验证夹爪宽度、抓取可达性和接触力；现有抽取路径检查仅验证物体路径，不验证机械臂路径。
+
+## 文件、单位与重建
+
+| 文件 | 内容 / 单位 |
+|---|---|
+| `cad/*.step` | 每个刚体的实体几何及彩色总装，毫米 |
+| `meshes/*.obj` | 每个视觉组件，米，零件局部原点 |
+| `meshes/*.stl` | 每个完整刚体，坐标按米；STL 本身不记录单位 |
+| `assembly.glb` | 已装配姿态的彩色网格，米；无物理连接信息 |
+| `mjcf/scene.xml` | 物理场景，SI 单位；Z 轴向上，桌面高 0.4 m |
+| `manifest.json` | 目标姿态、局部抓取点、父子连接、质量、代理碰撞体和任务顺序 |
+
+空心滚筒、基站槽和尘盒使用多个碰撞形状保留孔洞。MuJoCo 的视觉网格不参与碰撞，避免单个凸包封住可插入空间。质量是手工估计；惯量采用均匀包围盒近似。
+
+```bash
+# 修改建模源码后重新生成所有资产。
+.venv/bin/python -m robot_bench.build_maintenance
+.venv/bin/python -m robot_bench.build
+
+# 在可用 EGL 的环境中渲染预览；也可自行设置 MUJOCO_GL=osmesa。
+.venv/bin/python -m robot_bench.preview_maintenance
+.venv/bin/python -m robot_bench.preview --animate
+```
+
+[`robot_bench/build_maintenance.py`](robot_bench/build_maintenance.py) 定义视频参考场景；[`robot_bench/build.py`](robot_bench/build.py) 提供 CAD/MJCF 导出和通用模块化机体。STEP 保留实体几何；参数化修改应使用 Python 源码重新生成。
+
+## 额外的通用整机拆装模型
+
+保留了最初的 [`modular_vacuum`](assets/modular_vacuum/mjcf/scene.xml)：1 个固定底盘和 12 个可拆件，包括 4 颗紧固件、上盖、左右轮组、电池、风机、尘盒、主刷盒和拖布盒。它采用从上方维护的教学布局，与视频中的实际维护顺序不同。
+
+```bash
+.venv/bin/python -m robot_bench.task --asset modular_vacuum --viewer
+```
+
+该场景适合较长序列的抽象装配任务。紧固件没有真实螺纹，`release()` 表示外部工具操作已完成；没有拧螺丝的扭矩/旋转进度模拟。
+
+## 验证范围
+
+测试覆盖装配静置、散件落地、卡扣按压与回弹、前置操作检查、父子装配位姿跟随、端盖轴向抽取、滚筒/内部模块及水箱的抽取与反向插入路径，以及复位和装回条件。另检查导向槽确实会阻挡错误位置的插入。
+
+这些检查验证资产和任务接口的功能。真实卡扣刚度、织物形变、软管/线束、液体、传感器及 sim-to-real 精度不在当前模型范围内。
