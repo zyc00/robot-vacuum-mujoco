@@ -1,5 +1,6 @@
 .venv/
 .venv-rtx/
+.venv-harness/
 .cache/
 __pycache__/
 *.pyc

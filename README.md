@@ -14,6 +14,12 @@
 
 [观看新版 agent 的全部十条视频，包含四条失败](https://zyc00.github.io/robot-vacuum-mujoco/docs/contact_v2/agent/index.html) · [新会话控制器、完整记录与测试限制](experiments/contact_v2_20261222_01/README.md)。视频为 1080p / 30 FPS RTX 离线导出，按仿真时钟原速播放；页内可跳到掉落发生的时刻。当前测试提供位姿、接触和 IK，初始状态固定，不代表纯视觉或随机场景成功率。
 
+## 用本地 Codex 比较模型
+
+新增 [Codex 多模型评测入口](docs/codex_model_harness.md)，直接支持本机已有的 `codex --model inkling-2-mini` 配置。每个模型启动独立会话，从头开发控制器；固定开发预算后冻结代码，使用 contact-v2 物理逐项复测并独立回放。支持 EGL / 实时 RTX、重复实验、超时处理和逐任务对比报告。
+
+Clone 后安装 `requirements-harness.txt`，先运行 `python -m robot_bench.agent_harness doctor --renderer egl`；随后用 `run --model inkling-2-mini --smoke --renderer egl` 检查模型连接和完整流程。完整安装命令、RTX 配置及评分边界见上述文档。本仓库没有预先宣称 inkling 的测试成绩。
+
 ## 双臂 YAM + 实时 RTX benchmark（v1 归档）
 
 新增两台 YAM / linear_4310 夹爪、10 个维护拆装子任务，以及独立 coding-agent 评测接口。MuJoCo 以 500 Hz 做物理模拟，NVIDIA Omniverse `ovrtx` 同步实际刚体位姿并实时路径追踪；浏览器和 agent 都能获取同一场景的 RTX 画面。RTX 4090 上初测 720p HTTPS 浏览器约 29 FPS，未启用插帧。

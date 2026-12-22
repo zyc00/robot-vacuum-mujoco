@@ -1,0 +1,7 @@
+# Minimal contact-v2 evaluator + solver environment; CAD generation is not needed.
+mujoco==3.6.0
+numpy==2.2.6
+scipy==1.15.3
+aiohttp>=3.13,<4
+Pillow>=11,<13
+tomli>=2,<3; python_version < "3.11"
