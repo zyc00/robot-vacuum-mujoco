@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dual YAM · Live RTX</title>
+<style>
+:root{color-scheme:dark;font-family:system-ui,sans-serif;background:#111619;color:#e9eef0}body{max-width:1440px;margin:0 auto;padding:24px}header{display:flex;align-items:center;justify-content:space-between;gap:20px}h1{font-size:24px;margin:8px 0}p{color:#aab8bf;font-size:14px}canvas{width:100%;height:auto;aspect-ratio:16/9;background:#242b30;border-radius:12px;margin:12px 0}nav{display:flex;gap:8px;flex-wrap:wrap}button{background:#253238;color:#e9eef0;border:1px solid #40525b;border-radius:7px;padding:8px 16px;cursor:pointer}button.active{background:#226b62}#connection{font-size:14px;color:#89d6b6}.stats{display:flex;gap:24px;flex-wrap:wrap;font-variant-numeric:tabular-nums}.stats b{display:block;font-size:21px}.stats span{font-size:12px;color:#9bacb4}#task{margin:14px 0;color:#c6d1d7}@media(max-width:650px){body{padding:12px}header{display:block}.stats{gap:14px}h1{font-size:20px}}
+</style>
+<header><div><h1>Dual YAM · Live RTX</h1><p>MuJoCo 物理模拟 · Omniverse 实时路径追踪</p></div><div id="connection">正在连接…</div></header>
+<canvas id="screen" width="1280" height="720"></canvas>
+<nav><button class="active" data-view="overview">全景</button><button data-view="front">正面</button><button data-view="top">俯视</button><button data-view="roller">滚刷</button><button data-view="tank">水箱</button></nav>
+<p id="task">等待场景状态…</p>
+<div class="stats"><div><b id="fps">—</b><span>浏览器收到的帧 / 秒</span></div><div><b id="render">—</b><span>渲染 + 编码 / 毫秒</span></div><div><b id="rtt">—</b><span>网络往返 / 毫秒</span></div><div><b>500 Hz</b><span>物理步频</span></div><div><b id="time">0.0 s</b><span>仿真时间</span></div></div>
+<p>只读观察窗口。动作执行时按实时速度推进；等待 agent 下一条动作时暂停物理，画面持续渲染。未启用插帧。</p>
+<script>
+const canvas=document.querySelector('#screen'),ctx=canvas.getContext('2d');let frames=0,last=performance.now(),socket;
+function connect(){socket=new WebSocket(location.href.replace(/^http/,'ws')+'ws');socket.binaryType='blob';socket.onopen=()=>document.querySelector('#connection').textContent='已连接 · 实时画面';socket.onclose=()=>{document.querySelector('#connection').textContent='连接中断，正在重连…';setTimeout(connect,1500)};socket.onmessage=async e=>{if(typeof e.data==='string'){const s=JSON.parse(e.data);if(s.pong!==undefined){document.querySelector('#rtt').textContent=(performance.now()-s.pong).toFixed(0);return}document.querySelector('#render').textContent=s.render_encode_ms.toFixed(1);document.querySelector('#time').textContent=s.simulation_time.toFixed(2)+' s';document.querySelector('#task').textContent=(s.case||'场景预览')+' · '+(s.busy?'动作执行中':'等待下一条动作')+(s.success?' · 达到成功条件':'');return}const bitmap=await createImageBitmap(e.data);if(canvas.width!==bitmap.width||canvas.height!==bitmap.height){canvas.width=bitmap.width;canvas.height=bitmap.height;canvas.style.aspectRatio=bitmap.width+'/'+bitmap.height}ctx.drawImage(bitmap,0,0);bitmap.close();frames++;const now=performance.now();if(now-last>1000){document.querySelector('#fps').textContent=(frames*1000/(now-last)).toFixed(1);frames=0;last=now}}}
+document.querySelectorAll('button').forEach(b=>b.onclick=()=>{if(socket.readyState===1)socket.send(JSON.stringify({view:b.dataset.view}));document.querySelectorAll('button').forEach(x=>x.classList.toggle('active',x===b))});setInterval(()=>{if(socket?.readyState===1)socket.send(JSON.stringify({ping:performance.now()}))},2000);connect();
+</script></html>

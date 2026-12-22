@@ -4,6 +4,14 @@
 
 这是原创的近似仿真资产，不是科沃斯厂家 CAD，也不是实物尺寸复刻。视频用于确定可见布局、动作方向和拆装关系；尺寸、质量、惯量和隐藏连接结构均为设计估计。
 
+## 双臂 YAM + 实时 RTX benchmark
+
+新增两台 YAM / linear_4310 夹爪、10 个维护拆装子任务，以及独立 coding-agent 评测接口。MuJoCo 以 500 Hz 做物理模拟，NVIDIA Omniverse `ovrtx` 同步实际刚体位姿并实时路径追踪；浏览器和 agent 都能获取同一场景的 RTX 画面。RTX 4090 上初测 720p HTTPS 浏览器约 29 FPS，未启用插帧。
+
+[部署、任务定义、隔离与评测说明](docs/dual_yam_benchmark.md)。动作执行期间实时推进，等待 agent 下一条动作时暂停物理。当前基线允许读取位姿和接触信息，属于带状态辅助的 coding-agent 测试。
+
+![双臂 YAM 与透明水箱的实时 RTX 截帧](docs/dual_yam/live_rtx.webp)
+
 ![机器人与基站的光追总览](assets/maintenance_vacuum/appearance/renders/hero.png)
 
 ## 几何细化、透明水箱与光追预览
@@ -16,7 +24,7 @@
 
 [完整材质与渲染说明](docs/materials_and_rendering.md) · [NVIDIA USD 入口](assets/maintenance_vacuum/appearance/studio_rtx.usda) · [带材质 GLB](assets/maintenance_vacuum/appearance/vacuum_materials.glb) · [Blender 场景](assets/maintenance_vacuum/appearance/studio.blend)
 
-参考图由 Blender Cycles / RTX 4090 OptiX 生成，USD 已验证结构和资源路径，尚未在 NVIDIA RTX runtime 中运行。浏览器中的实时 MuJoCo 页面使用基础色贴图，可点“光追参考图”查看高质量静帧。
+以上静帧由 Blender Cycles / RTX 4090 OptiX 生成。原 MuJoCo 查看器使用基础色贴图；新的双臂 RTX 服务已实际运行 NVIDIA runtime，并将透明水箱和水材质转换为 MDL 折射材质。两种查看器的运行方式不同，见上面的 benchmark 说明。
 
 ## 先看主要场景
 
@@ -95,7 +103,7 @@ obs = task.observation()
 
 `set_pose_for_preview()` 是重置/调试工具，会直接设置位置并携带已安装的子件。测试中的状态循环和 GIF 使用了此工具，不是机械臂策略成功的证据。
 
-当前尚未包含机械臂、夹爪、运动规划、Gym action/reward 接口或训练策略。下一阶段应先添加机械臂，再验证夹爪宽度、抓取可达性和接触力；现有抽取路径检查仅验证物体路径，不验证机械臂路径。
+`VacuumTask` 本身仍是物体级环境；新增的 `DualYamTask` 提供双臂、夹爪、受限电机控制和只用于规划的 IK。独立评测服务限制 agent 只能通过动作 API 操作，成功结果由外部评测器记录并回放验证。尚未提供 Gym 训练接口或经过训练的策略；IK 也不等于无碰撞运动规划。
 
 ## 文件、单位与重建
 

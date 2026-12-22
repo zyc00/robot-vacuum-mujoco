@@ -1,0 +1,8 @@
+# Dedicated environment; leave the CAD/MuJoCo environment unchanged.
+ovrtx==0.7.0.1794596436
+ovstage==0.4.0.1794520352
+mujoco==3.6.0
+numpy==2.2.6
+usd-core==26.8
+Pillow==12.3.0
+aiohttp==3.14.5

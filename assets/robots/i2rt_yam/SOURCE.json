@@ -1,0 +1,8 @@
+{
+  "repository": "https://github.com/google-deepmind/mujoco_menagerie",
+  "commit": "c78175e250ba36b0c131b8886bdce64eb77bb22a",
+  "directory": "i2rt_yam",
+  "model": "yam_linear_4310.xml",
+  "license": "MIT",
+  "local_modifications": "None. Namespacing and base placement happen in robot_bench/dual_yam.py."
+}
