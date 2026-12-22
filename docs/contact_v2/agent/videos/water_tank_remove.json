@@ -1,0 +1,107 @@
+{
+  "case": "water_tank_remove",
+  "title": "水箱拆卸",
+  "source_episode": 7,
+  "recorded_success": false,
+  "kind": "new agent controller; independent motor-action replay on contact-v2.0",
+  "dynamics_version": "contact-v2.0",
+  "video": "water_tank_remove.mp4",
+  "poster": "water_tank_remove.webp",
+  "resolution": [
+    1920,
+    1080
+  ],
+  "fps": 30,
+  "frames": 298,
+  "duration_seconds": 9.933333333333334,
+  "simulation_seconds": 7.330000000000783,
+  "playback_speed": 1.0,
+  "initial_hold_seconds": 0.6,
+  "final_hold_seconds": 2.0,
+  "camera": {
+    "eye": [
+      -0.6,
+      -1.15,
+      1.55
+    ],
+    "target": [
+      0.3,
+      -0.03,
+      0.72
+    ],
+    "description": "Front-left view of the station handle and full lifting attempt"
+  },
+  "camera_motion": "fixed",
+  "verification": {
+    "episode": 7,
+    "case": "water_tank_remove",
+    "recorded_success": false,
+    "replay_success": false,
+    "outcome_matches": true,
+    "max_part_pose_error": 0.0,
+    "max_qpos_error": 0.0,
+    "max_ctrl_error": 0.0,
+    "eq_active_matches": true,
+    "quality_matches": true,
+    "simulation_seconds": 7.330000000000783,
+    "warnings": 0,
+    "rejected_actions": [],
+    "events": [],
+    "diagnosis": {
+      "success": false,
+      "quality_failures": [],
+      "unmet_conditions": [
+        "目标尚未达到完整拆离净空",
+        "有效夹持接触时长不足"
+      ],
+      "summary_cn": "目标尚未达到完整拆离净空；有效夹持接触时长不足",
+      "alignment": {
+        "position_error_m": 0.0001171193863843184,
+        "orientation_error_rad": 6.198388003352266e-05,
+        "linear_speed_m_s": 1.0962735659568823e-11,
+        "angular_speed_rad_s": 4.6469911587963787e-10
+      },
+      "grasp_evidence_seconds": 0.0,
+      "target_contact": {
+        "pads": [],
+        "support": true,
+        "normal_force_n": 26.977499999944413,
+        "grasped": false
+      },
+      "connections": {
+        "roller": {
+          "button_held": false,
+          "catch_engaged": true,
+          "socket_engaged": true,
+          "near_end_lift_m": -0.00021269253030969937,
+          "socket_overlap_m": 0.009983648319844043
+        },
+        "end_cap": {
+          "engaged": true,
+          "axial_extraction_m": -4.885239372067368e-05,
+          "radial_offset_m": 0.0005856760629891023,
+          "bearing_normal_load_n": 0.4856569979393686
+        },
+        "scraper": {
+          "button_held": false,
+          "catch_engaged": true,
+          "guide_engaged": true,
+          "lift_m": -2.8370465939286937e-06
+        },
+        "water_tank_lid": {
+          "catch_engaged": true,
+          "latch_angle_rad": -0.0001059739670511304,
+          "seal_gap_m": -1.4591947712619455e-06
+        },
+        "water_tank": {
+          "seal_contact": true,
+          "lift_m": -8.944418846357216e-06,
+          "water_mass_kg": 2.0
+        }
+      },
+      "max_tank_tilt_deg": 0.00199582660804846
+    },
+    "actions_sha256": "1d702bd115fb5d2a674bda77efe2d192ed15c98a42308d20311676a851454419",
+    "verified": true
+  }
+}

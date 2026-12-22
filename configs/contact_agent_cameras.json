@@ -1,0 +1,139 @@
+{
+  "version": 1,
+  "focal_length_mm": 38,
+  "horizontal_aperture_mm": 36,
+  "camera_motion": "locked for the entire episode; no cuts or tracking",
+  "cases": {
+    "roller_remove": {
+      "eye": [
+        -1.1,
+        0.65,
+        1.45
+      ],
+      "target": [
+        -0.22,
+        -0.18,
+        0.6
+      ],
+      "description": "Three-quarter view from the far side of the bench, clear of the arm bases"
+    },
+    "roller_install": {
+      "eye": [
+        -1.1,
+        0.65,
+        1.45
+      ],
+      "target": [
+        -0.22,
+        -0.18,
+        0.6
+      ],
+      "description": "Three-quarter view from the far side of the bench, clear of the arm bases"
+    },
+    "end_cap_remove": {
+      "eye": [
+        -1.1,
+        0.65,
+        1.45
+      ],
+      "target": [
+        -0.22,
+        -0.18,
+        0.6
+      ],
+      "description": "Three-quarter view from the far side of the bench, clear of the arm bases"
+    },
+    "end_cap_install": {
+      "eye": [
+        -0.5,
+        0.3,
+        1.65
+      ],
+      "target": [
+        -0.19,
+        -0.28,
+        0.53
+      ],
+      "description": "Higher oblique angle to expose the cap/axle behind the vacuum housing during insertion and release."
+    },
+    "scraper_remove": {
+      "eye": [
+        -1.1,
+        0.65,
+        1.45
+      ],
+      "target": [
+        -0.22,
+        -0.18,
+        0.6
+      ],
+      "description": "Three-quarter view from the far side of the bench, clear of the arm bases"
+    },
+    "scraper_install": {
+      "eye": [
+        -1.1,
+        0.65,
+        1.45
+      ],
+      "target": [
+        -0.22,
+        -0.18,
+        0.6
+      ],
+      "description": "Three-quarter view from the far side of the bench, clear of the arm bases"
+    },
+    "water_tank_lid_remove": {
+      "eye": [
+        -0.6,
+        -1.0,
+        1.36
+      ],
+      "target": [
+        0.22,
+        -0.14,
+        0.6
+      ],
+      "description": "Front-left three-quarter view of the tank rim, clasp and right gripper"
+    },
+    "water_tank_lid_install": {
+      "eye": [
+        -0.6,
+        -1.0,
+        1.36
+      ],
+      "target": [
+        0.22,
+        -0.14,
+        0.6
+      ],
+      "description": "Front-left three-quarter view of the tank rim, clasp and right gripper"
+    },
+    "water_tank_remove": {
+      "eye": [
+        -0.6,
+        -1.15,
+        1.55
+      ],
+      "target": [
+        0.3,
+        -0.03,
+        0.72
+      ],
+      "description": "Front-left view of the station handle and full lifting attempt"
+    },
+    "water_tank_install": {
+      "eye": [
+        -0.65,
+        -1.05,
+        1.5
+      ],
+      "target": [
+        0.22,
+        -0.12,
+        0.64
+      ],
+      "description": "Front-left view retaining the loose tank, gripper and station"
+    }
+  },
+  "description": "Contact-v2 fresh-agent replay cameras; source v1 camera presets retained for nine cases."
+}

@@ -1,0 +1,534 @@
+{
+  "episode": 3,
+  "case": "end_cap_remove",
+  "success": true,
+  "simulation_seconds": 9.899999999999952,
+  "actions": 20,
+  "warnings": 0,
+  "final": {
+    "time": 9.899999999999952,
+    "parts": {
+      "roller": {
+        "pose": [
+          -0.18752239013115712,
+          -0.2523817563500875,
+          0.41981350774185633,
+          0.9999241429269765,
+          -0.0121642270594202,
+          4.925617884770662e-06,
+          -0.0019338943963785854
+        ],
+        "mounted": false,
+        "removed": true,
+        "position_error_m": 0.15783025939239193,
+        "orientation_error_rad": 0.024634615010938395,
+        "linear_speed_m_s": 0.00026987746298877315,
+        "angular_speed_rad_s": 0.003729869954015936
+      },
+      "end_cap": {
+        "pose": [
+          -0.41527803608512487,
+          -0.25062648892266515,
+          0.4196950180969103,
+          0.5080229323161223,
+          -0.8609433913196518,
+          0.008520920380664558,
+          0.02483084976017149
+        ],
+        "mounted": false,
+        "removed": true,
+        "position_error_m": 0.0887649009364186,
+        "orientation_error_rad": 2.0516110598770196,
+        "linear_speed_m_s": 0.0008555131364591941,
+        "angular_speed_rad_s": 0.09087831450874913
+      },
+      "scraper": {
+        "pose": [
+          -0.250000000209594,
+          -0.08300017145939763,
+          0.4729971629534061,
+          0.9999999851928755,
+          -0.0001720842934991964,
+          -8.407770981743937e-07,
+          -7.328771389446841e-07
+        ],
+        "mounted": true,
+        "removed": false,
+        "position_error_m": 2.8422230287374953e-06,
+        "orientation_error_rad": 0.0003441758220799086,
+        "linear_speed_m_s": 8.129056403169879e-14,
+        "angular_speed_rad_s": 4.858476083751296e-14
+      },
+      "water_tank": {
+        "pose": [
+          0.4299999999973178,
+          0.09999999999999602,
+          0.5449910555811525,
+          0.9999999999999941,
+          -4.644274858708716e-13,
+          1.1623162030767375e-07,
+          4.7911787878156e-16
+        ],
+        "mounted": true,
+        "removed": false,
+        "position_error_m": 8.944418847578865e-06,
+        "orientation_error_rad": 2.1696418193818693e-07,
+        "linear_speed_m_s": 3.180161571452347e-14,
+        "angular_speed_rad_s": 1.053188727910149e-15
+      },
+      "water_tank_lid": {
+        "pose": [
+          0.4300000385821791,
+          0.10000000090719931,
+          0.7099895960305549,
+          0.999999999995869,
+          -2.8339904494500276e-06,
+          4.815488716868262e-07,
+          5.9867642259966555e-12
+        ],
+        "mounted": true,
+        "removed": false,
+        "position_error_m": 1.4595508927744178e-06,
+        "orientation_error_rad": 5.713813293358421e-06,
+        "linear_speed_m_s": 1.469579397257829e-11,
+        "angular_speed_rad_s": 2.787555084368607e-11
+      }
+    },
+    "latches": {
+      "tank_lid_latch": {
+        "angle_rad": -0.00010597382481211201,
+        "closed": true,
+        "released": false
+      }
+    },
+    "assembly_complete": false,
+    "disassembly_complete": false,
+    "case": "end_cap_remove",
+    "success": true,
+    "arms": {
+      "left": {
+        "joints": [
+          0.7626196602477278,
+          1.2686180510992606,
+          0.6386262135346935,
+          -0.94634864482698,
+          0.012926431634426177,
+          -0.8096106392711242
+        ],
+        "command": [
+          0.7637050951503547,
+          1.2672513204206606,
+          0.6412257493508086,
+          -0.9447700345390175,
+          5.426211407174019e-07,
+          -0.8070909204713327
+        ],
+        "tcp_position": [
+          -0.4231960328794063,
+          -0.2531111124709405,
+          0.41919885623479747
+        ],
+        "tcp_quaternion": [
+          -0.0024559270023604435,
+          0.9999749875513352,
+          0.0007374556813375955,
+          0.006591574423800788
+        ],
+        "gripper": 0.01601341164002313
+      },
+      "right": {
+        "joints": [
+          1.2710422757766808,
+          2.2216995587431367,
+          1.7794534358874061,
+          -1.144960119155791,
+          -0.0020859751415426018,
+          -0.2967828639814742
+        ],
+        "command": [
+          1.2702245547460023,
+          2.21100115111161,
+          1.784528671698362,
+          -1.1443202567381734,
+          2.779087215140771e-07,
+          -0.3005715015814298
+        ],
+        "tcp_position": [
+          -0.09930280512013592,
+          -0.25541507137703734,
+          0.4224296562767259
+        ],
+        "tcp_quaternion": [
+          0.0034089382884033826,
+          0.9999646763190152,
+          -0.001495301070513766,
+          0.007535869469536941
+        ],
+        "gripper": 0.017016277326847705
+      }
+    },
+    "sites": {
+      "target_roller": [
+        -0.25,
+        -0.115,
+        0.466
+      ],
+      "target_scraper": [
+        -0.25,
+        -0.083,
+        0.47300000000000003
+      ],
+      "press_roller_release_button": [
+        -0.396,
+        -0.115,
+        0.47546730000000004
+      ],
+      "grasp_roller": [
+        -0.1875215730623935,
+        -0.25194400201722633,
+        0.43780818424213186
+      ],
+      "target_end_cap": [
+        -0.3265215571456618,
+        -0.2518439628731045,
+        0.41980833932555567
+      ],
+      "grasp_end_cap": [
+        -0.41272470604760175,
+        -0.23921712778891496,
+        0.41326788171157036
+      ],
+      "grasp_scraper": [
+        -0.36700001197841636,
+        -0.08299759081992389,
+        0.4799969657674648
+      ],
+      "press_scraper_release_button": [
+        -0.3670000202932951,
+        -0.08299588873419489,
+        0.48494246547778347
+      ],
+      "target_water_tank": [
+        0.43,
+        0.1,
+        0.545
+      ],
+      "grasp_water_tank": [
+        0.43000003974853207,
+        -0.01599999999984536,
+        0.7159910555812559
+      ],
+      "target_water_tank_lid": [
+        0.4300000383537525,
+        0.10000000000014929,
+        0.7099910555811483
+      ],
+      "grasp_water_tank_lid": [
+        0.43000004436246464,
+        -0.01599996508306649,
+        0.71599025351624
+      ],
+      "pull_tank_lid_latch": [
+        0.5069956536696231,
+        0.09999976568488661,
+        0.6684892041856494
+      ],
+      "left_tcp_site": [
+        -0.4249712706924243,
+        -0.25377403220825734,
+        0.5538855262067331
+      ],
+      "left_grasp_site": [
+        -0.4231960328794063,
+        -0.2531111124709405,
+        0.41919885623479747
+      ],
+      "right_tcp_site": [
+        -0.10133152340577473,
+        -0.2544937001370201,
+        0.557111226571832
+      ],
+      "right_grasp_site": [
+        -0.09930280512013592,
+        -0.25541507137703734,
+        0.4224296562767259
+      ]
+    },
+    "button_travel_m": 3.27e-05,
+    "warnings": 0,
+    "robot_contacts": [
+      {
+        "body1": "roller",
+        "body2": "right_left_finger",
+        "distance_m": -0.00010202135117116641,
+        "normal_force_n": 2.2922850274603075
+      },
+      {
+        "body1": "roller",
+        "body2": "right_left_finger",
+        "distance_m": -5.689999745329791e-05,
+        "normal_force_n": 1.2657610278828684
+      },
+      {
+        "body1": "roller",
+        "body2": "right_left_finger",
+        "distance_m": -9.670727783601183e-05,
+        "normal_force_n": 2.1702079245092634
+      },
+      {
+        "body1": "roller",
+        "body2": "right_left_finger",
+        "distance_m": -5.158592411814333e-05,
+        "normal_force_n": 1.147181010220873
+      },
+      {
+        "body1": "roller",
+        "body2": "right_left_finger",
+        "distance_m": -9.191306754575622e-05,
+        "normal_force_n": 2.060548874115339
+      },
+      {
+        "body1": "roller",
+        "body2": "right_left_finger",
+        "distance_m": -4.50766551121111e-05,
+        "normal_force_n": 1.0023234999826647
+      },
+      {
+        "body1": "roller",
+        "body2": "right_left_finger",
+        "distance_m": -8.653542557727383e-05,
+        "normal_force_n": 1.93799559789607
+      },
+      {
+        "body1": "roller",
+        "body2": "right_left_finger",
+        "distance_m": -3.969901314362877e-05,
+        "normal_force_n": 0.8828988637099457
+      },
+      {
+        "body1": "roller",
+        "body2": "right_left_pad",
+        "distance_m": -0.00010029064062551621,
+        "normal_force_n": 3.2810210816093344
+      },
+      {
+        "body1": "roller",
+        "body2": "right_left_pad",
+        "distance_m": -5.431685361055792e-05,
+        "normal_force_n": 1.7618486723724345
+      },
+      {
+        "body1": "roller",
+        "body2": "right_left_pad",
+        "distance_m": -8.835821930822335e-05,
+        "normal_force_n": 2.8838720399969615
+      },
+      {
+        "body1": "roller",
+        "body2": "right_left_pad",
+        "distance_m": -4.2384432293265054e-05,
+        "normal_force_n": 1.3741438436770743
+      },
+      {
+        "body1": "roller",
+        "body2": "right_right_finger",
+        "distance_m": -0.00010246369116954149,
+        "normal_force_n": 2.291996054891041
+      },
+      {
+        "body1": "roller",
+        "body2": "right_right_finger",
+        "distance_m": -5.562726194466377e-05,
+        "normal_force_n": 1.2319270552210313
+      },
+      {
+        "body1": "roller",
+        "body2": "right_right_finger",
+        "distance_m": -9.70860492010599e-05,
+        "normal_force_n": 2.169003327848432
+      },
+      {
+        "body1": "roller",
+        "body2": "right_right_finger",
+        "distance_m": -5.024961997618223e-05,
+        "normal_force_n": 1.1125687591159135
+      },
+      {
+        "body1": "roller",
+        "body2": "right_right_finger",
+        "distance_m": -9.103149748874732e-05,
+        "normal_force_n": 2.03118584171695
+      },
+      {
+        "body1": "roller",
+        "body2": "right_right_finger",
+        "distance_m": -4.591012697945303e-05,
+        "normal_force_n": 1.0164670287347617
+      },
+      {
+        "body1": "roller",
+        "body2": "right_right_finger",
+        "distance_m": -8.571742415359264e-05,
+        "normal_force_n": 1.910734422419276
+      },
+      {
+        "body1": "roller",
+        "body2": "right_right_finger",
+        "distance_m": -4.059605364429835e-05,
+        "normal_force_n": 0.8989802007237527
+      },
+      {
+        "body1": "roller",
+        "body2": "right_right_finger",
+        "distance_m": -2.580071330015285e-07,
+        "normal_force_n": 0.014284213430536213
+      },
+      {
+        "body1": "roller",
+        "body2": "right_right_pad",
+        "distance_m": -0.00010000699007943866,
+        "normal_force_n": 3.2827051048668645
+      },
+      {
+        "body1": "roller",
+        "body2": "right_right_pad",
+        "distance_m": -5.403318627314998e-05,
+        "normal_force_n": 1.758738337437824
+      },
+      {
+        "body1": "roller",
+        "body2": "right_right_pad",
+        "distance_m": -8.807456876214395e-05,
+        "normal_force_n": 2.8843168001474155
+      },
+      {
+        "body1": "roller",
+        "body2": "right_right_pad",
+        "distance_m": -4.2100764955855265e-05,
+        "normal_force_n": 1.369787021712368
+      },
+      {
+        "body1": "end_cap",
+        "body2": "left_left_finger",
+        "distance_m": -0.0007240011460352013,
+        "normal_force_n": 7.676539483012263
+      },
+      {
+        "body1": "end_cap",
+        "body2": "left_left_finger",
+        "distance_m": -0.001010886977969477,
+        "normal_force_n": 13.344138906071912
+      },
+      {
+        "body1": "end_cap",
+        "body2": "left_right_finger",
+        "distance_m": -0.0005461082396208411,
+        "normal_force_n": 4.2926302911119985
+      },
+      {
+        "body1": "end_cap",
+        "body2": "left_right_finger",
+        "distance_m": -0.0007844015225143407,
+        "normal_force_n": 9.035232875903585
+      },
+      {
+        "body1": "end_cap",
+        "body2": "left_right_finger",
+        "distance_m": -0.00029527005664866193,
+        "normal_force_n": 1.5910126792039776
+      },
+      {
+        "body1": "end_cap",
+        "body2": "left_right_finger",
+        "distance_m": -0.00027329386267608327,
+        "normal_force_n": 1.450107335275673
+      },
+      {
+        "body1": "end_cap",
+        "body2": "left_right_pad",
+        "distance_m": -0.0002799448039619982,
+        "normal_force_n": 2.3870572352716564
+      },
+      {
+        "body1": "end_cap",
+        "body2": "left_right_pad",
+        "distance_m": -0.00027329280192750976,
+        "normal_force_n": 2.320983859492508
+      }
+    ],
+    "dynamics_version": "contact-v2.0",
+    "connections": {
+      "roller": {
+        "button_held": false,
+        "catch_engaged": false,
+        "socket_engaged": false,
+        "near_end_lift_m": -0.046191325736195665,
+        "socket_overlap_m": 0.07247642800382344
+      },
+      "end_cap": {
+        "engaged": false,
+        "axial_extraction_m": 0.08875972562492745,
+        "radial_offset_m": 0.0008806473057069805,
+        "bearing_normal_load_n": 0.0
+      },
+      "scraper": {
+        "button_held": false,
+        "catch_engaged": true,
+        "guide_engaged": true,
+        "lift_m": -2.8370465939286937e-06
+      },
+      "water_tank_lid": {
+        "catch_engaged": true,
+        "latch_angle_rad": -0.00010597382481211215,
+        "seal_gap_m": -1.4595505933325123e-06
+      },
+      "water_tank": {
+        "seal_contact": true,
+        "lift_m": -8.944418847578461e-06,
+        "water_mass_kg": 2.0
+      }
+    },
+    "quality_failures": [],
+    "max_tank_tilt_deg": 1.289169934879393e-05,
+    "contact_support": {
+      "roller": {
+        "pads": [
+          "right_left_pad",
+          "right_right_pad"
+        ],
+        "support": true,
+        "normal_force_n": 45.609750629781374,
+        "grasped": true
+      },
+      "end_cap": {
+        "pads": [
+          "left_right_pad"
+        ],
+        "support": true,
+        "normal_force_n": 43.34666042936861,
+        "grasped": false
+      },
+      "scraper": {
+        "pads": [],
+        "support": false,
+        "normal_force_n": 0.0,
+        "grasped": false
+      },
+      "water_tank": {
+        "pads": [],
+        "support": true,
+        "normal_force_n": 26.9775000000477,
+        "grasped": false
+      },
+      "water_tank_lid": {
+        "pads": [],
+        "support": false,
+        "normal_force_n": 0.0,
+        "grasped": false
+      }
+    },
+    "peak_coupling_force_n": 10.481481553051694,
+    "scraper_button_travel_m": 5.449999677210538e-05,
+    "parameter_status": "Mechanism-informed hypotheses, not measured ECOVACS parameters"
+  }
+}

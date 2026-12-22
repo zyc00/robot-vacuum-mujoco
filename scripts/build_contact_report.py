@@ -11,6 +11,7 @@ def main():
     audit=json.loads((OUT/'legacy_action_audit.json').read_text())
     live=json.loads((OUT/'live_smoke.json').read_text())
     clips=json.loads((OUT/'videos/manifest.json').read_text())
+    agent=json.loads((ROOT/'experiments/contact_v2_20261222_01/metadata.json').read_text())
     videos=''.join(f'''<section class="clip"><video controls playsinline preload="none" poster="videos/{html.escape(c['poster'])}" aria-label="{html.escape(c['title'])}"><source src="videos/{html.escape(c['video'])}" type="video/mp4"></video><div class="clip-body"><h3>{html.escape(c['title'])}</h3><p>{html.escape(c['description'])}</p><p class="clip-links"><span>{c['duration_seconds']:.1f} 秒 · 1080p / 30 fps</span><a href="videos/{html.escape(c['video'])}">单独打开视频 ↗</a><a href="videos/{html.escape(c['id'])}.json">载荷与轨迹数据</a></p></div></section>''' for c in clips)
     names={'roller':'滚筒','end_cap':'端盖','scraper':'刮条','water_tank_lid':'水箱盖','water_tank':'水箱'}
     specs=[
@@ -33,6 +34,9 @@ def main():
 <h1>Contact v2 · 任务专用接触与动力学</h1>
 <p>把按钮、卡钩、轴孔、长导向、密封件和水载荷分别建模。抓取继续依靠 MuJoCo 接触与摩擦；策略只发送电机目标，不再调用软件释放或锁定。</p>
 <p class="notice"><strong>基于机制假设的降阶原型，尚未实物标定。</strong>视频能帮助判断操作方向和先后关系，无法给出摩擦、卡紧力和间隙。参数均可配置；下面的力学测试验证模型行为，不证明它已经等同于真实机器。</p>
+<h2>新 agent 独立评测：AGENT_SCORE / 10 通过</h2>
+<p>新会话从头编写控制器，完成 AGENT_DEV 次开发尝试；随后冻结代码，对十项任务各复测一次。全部动作已独立回放核验。端盖安装、水箱拆卸、水箱安装和箱盖安装未通过，视频保留完整失败过程。</p>
+<p><a href="agent/index.html"><strong>观看新版 agent 的十条 RTX 操作视频，包括四条失败 ↗</strong></a> · <a href="https://github.com/zyc00/robot-vacuum-mujoco/tree/main/experiments/contact_v2_20261222_01">控制器与评测记录</a></p>
 <h2 id="videos">新版动力学 · 三段对照视频</h2>
 <p>Omniverse RTX 渲染实际 MuJoCo 状态。视频是<strong>外部施力的机制测试</strong>，机械臂保持初始姿态；不是新版 agent 完成任务的演示。20× / 40× / 80× 慢动作已在画面中标明，物理步长保持 1 ms。每组测试前后有定格，切换条件时重置场景。</p>
 <div class="videos">VIDEOS</div>
@@ -50,9 +54,10 @@ def main():
 <h2>RTX 兼容性检查</h2>
 <p>本地 720p 连续画面与动作接口已打通，测试期间保持 1 ms 物理步长。2 秒仿真实耗 WALL 秒，收到约 FPS 帧/秒，实时比为 RTF。这个测试是静止保持动作，且同机还有旧版 RTX 服务运行；不是复杂接触任务的最坏情况测试。</p>
 <p class="caption"><a href="live_smoke.json">性能检查原始记录</a> · 没有把配置的目标帧率当成实测结果。</p>
-<footer>下一步需要测量按钮力—位移、端盖拔出/插入力、湿滚筒滑移阈值和装配间隙，再做参数范围测试与新的独立 agent 评测。水体目前只增加刚体负载与惯量，尚未模拟液面晃动、流动和泄漏。</footer>
+<footer>新 agent 的独立评测已完成。下一步需要测量按钮力—位移、端盖拔出/插入力、湿滚筒滑移阈值和装配间隙，再做参数随机化与多次评测。水体目前只增加刚体负载与惯量，尚未模拟液面晃动、流动和泄漏。</footer>
 </main><script>document.querySelectorAll('video').forEach(video=>video.addEventListener('play',()=>document.querySelectorAll('video').forEach(other=>{if(other!==video)other.pause()})));</script></body></html>'''
     for key,value in {'CARDS':cards,'VIDEOS':videos,'ROWS':''.join(rows),'V2':str(audit['v2_successes']),
+                      'AGENT_SCORE':str(agent['final_successes']),'AGENT_DEV':str(agent['development_episodes']),
                       'WALL':f"{live['wall_seconds']:.2f}",'FPS':f"{live['frame_rate_during_action']:.1f}",
                       'RTF':f"{live['real_time_factor']:.2f}×"}.items():page=page.replace(key,value)
     (OUT/'index.html').write_text(page)

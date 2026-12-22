@@ -1,0 +1,203 @@
+{
+  "case": "end_cap_remove",
+  "title": "端盖拆卸",
+  "source_episode": 3,
+  "recorded_success": true,
+  "kind": "new agent controller; independent motor-action replay on contact-v2.0",
+  "dynamics_version": "contact-v2.0",
+  "video": "end_cap_remove.mp4",
+  "poster": "end_cap_remove.webp",
+  "resolution": [
+    1920,
+    1080
+  ],
+  "fps": 30,
+  "frames": 376,
+  "duration_seconds": 12.533333333333333,
+  "simulation_seconds": 9.899999999999952,
+  "playback_speed": 1.0,
+  "initial_hold_seconds": 0.6,
+  "final_hold_seconds": 2.0,
+  "camera": {
+    "eye": [
+      -1.1,
+      0.65,
+      1.45
+    ],
+    "target": [
+      -0.22,
+      -0.18,
+      0.6
+    ],
+    "description": "Three-quarter view from the far side of the bench, clear of the arm bases"
+  },
+  "camera_motion": "fixed",
+  "verification": {
+    "episode": 3,
+    "case": "end_cap_remove",
+    "recorded_success": true,
+    "replay_success": true,
+    "outcome_matches": true,
+    "max_part_pose_error": 0.0,
+    "max_qpos_error": 0.0,
+    "max_ctrl_error": 0.0,
+    "eq_active_matches": true,
+    "quality_matches": true,
+    "simulation_seconds": 9.899999999999952,
+    "warnings": 0,
+    "rejected_actions": [],
+    "events": [
+      {
+        "time_s": 6.54400000000052,
+        "kind": "target_grasp_contact",
+        "value": true,
+        "action_index": 10
+      },
+      {
+        "time_s": 8.33400000000082,
+        "kind": "target_grasp_contact",
+        "value": false,
+        "action_index": 16
+      },
+      {
+        "time_s": 8.337000000000819,
+        "kind": "target_grasp_contact",
+        "value": true,
+        "action_index": 16
+      },
+      {
+        "time_s": 8.338000000000818,
+        "kind": "target_grasp_contact",
+        "value": false,
+        "action_index": 16
+      },
+      {
+        "time_s": 8.346000000000814,
+        "kind": "target_grasp_contact",
+        "value": true,
+        "action_index": 16
+      },
+      {
+        "time_s": 8.348000000000813,
+        "kind": "target_grasp_contact",
+        "value": false,
+        "action_index": 16
+      },
+      {
+        "time_s": 8.35300000000081,
+        "kind": "target_grasp_contact",
+        "value": true,
+        "action_index": 16
+      },
+      {
+        "time_s": 8.35400000000081,
+        "kind": "target_grasp_contact",
+        "value": false,
+        "action_index": 16
+      },
+      {
+        "time_s": 8.364000000000804,
+        "kind": "target_grasp_contact",
+        "value": true,
+        "action_index": 16
+      },
+      {
+        "time_s": 8.365000000000803,
+        "kind": "target_grasp_contact",
+        "value": false,
+        "action_index": 16
+      },
+      {
+        "time_s": 8.392000000000788,
+        "kind": "target_grasp_contact",
+        "value": true,
+        "action_index": 16
+      },
+      {
+        "time_s": 8.42600000000077,
+        "kind": "target_grasp_contact",
+        "value": false,
+        "action_index": 16
+      },
+      {
+        "time_s": 8.427000000000769,
+        "kind": "target_grasp_contact",
+        "value": true,
+        "action_index": 16
+      },
+      {
+        "time_s": 8.596000000000675,
+        "kind": "target_grasp_contact",
+        "value": false,
+        "action_index": 17
+      },
+      {
+        "time_s": 8.614000000000665,
+        "kind": "target_grasp_contact",
+        "value": true,
+        "action_index": 17
+      },
+      {
+        "time_s": 8.615000000000665,
+        "kind": "target_grasp_contact",
+        "value": false,
+        "action_index": 17
+      }
+    ],
+    "diagnosis": {
+      "success": true,
+      "quality_failures": [],
+      "unmet_conditions": [],
+      "summary_cn": "通过新版判据",
+      "alignment": {
+        "position_error_m": 0.0887649009364186,
+        "orientation_error_rad": 2.0516110598770196,
+        "linear_speed_m_s": 0.0008555131364591941,
+        "angular_speed_rad_s": 0.09087831450874913
+      },
+      "grasp_evidence_seconds": 6.642000000000553,
+      "target_contact": {
+        "pads": [
+          "left_right_pad"
+        ],
+        "support": true,
+        "normal_force_n": 43.34666042936861,
+        "grasped": false
+      },
+      "connections": {
+        "roller": {
+          "button_held": false,
+          "catch_engaged": false,
+          "socket_engaged": false,
+          "near_end_lift_m": -0.046191325736195665,
+          "socket_overlap_m": 0.07247642800382344
+        },
+        "end_cap": {
+          "engaged": false,
+          "axial_extraction_m": 0.08875972562492745,
+          "radial_offset_m": 0.0008806473057069805,
+          "bearing_normal_load_n": 0.0
+        },
+        "scraper": {
+          "button_held": false,
+          "catch_engaged": true,
+          "guide_engaged": true,
+          "lift_m": -2.8370465939286937e-06
+        },
+        "water_tank_lid": {
+          "catch_engaged": true,
+          "latch_angle_rad": -0.00010597382481211215,
+          "seal_gap_m": -1.4595505933325123e-06
+        },
+        "water_tank": {
+          "seal_contact": true,
+          "lift_m": -8.944418847578461e-06,
+          "water_mass_kg": 2.0
+        }
+      },
+      "max_tank_tilt_deg": 1.289169934879393e-05
+    },
+    "actions_sha256": "994faf682cc4226992b5a46ff5bf1c8cd07a24992de16fa49e6879beb9096a2f",
+    "verified": true
+  }
+}

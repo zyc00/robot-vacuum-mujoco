@@ -1,0 +1,236 @@
+{
+  "case": "end_cap_install",
+  "title": "端盖安装",
+  "source_episode": 4,
+  "recorded_success": false,
+  "kind": "new agent controller; independent motor-action replay on contact-v2.0",
+  "dynamics_version": "contact-v2.0",
+  "video": "end_cap_install.mp4",
+  "poster": "end_cap_install.webp",
+  "resolution": [
+    1920,
+    1080
+  ],
+  "fps": 30,
+  "frames": 534,
+  "duration_seconds": 17.8,
+  "simulation_seconds": 15.195999999997017,
+  "playback_speed": 1.0,
+  "initial_hold_seconds": 0.6,
+  "final_hold_seconds": 2.0,
+  "camera": {
+    "eye": [
+      -0.5,
+      0.3,
+      1.65
+    ],
+    "target": [
+      -0.19,
+      -0.28,
+      0.53
+    ],
+    "description": "Higher oblique angle to expose the cap/axle behind the vacuum housing during insertion and release."
+  },
+  "camera_motion": "fixed",
+  "verification": {
+    "episode": 4,
+    "case": "end_cap_install",
+    "recorded_success": false,
+    "replay_success": false,
+    "outcome_matches": true,
+    "max_part_pose_error": 0.0,
+    "max_qpos_error": 0.0,
+    "max_ctrl_error": 0.0,
+    "eq_active_matches": true,
+    "quality_matches": true,
+    "simulation_seconds": 15.195999999997017,
+    "warnings": 0,
+    "rejected_actions": [],
+    "events": [
+      {
+        "time_s": 3.27999999999975,
+        "kind": "target_grasp_contact",
+        "value": true,
+        "action_index": 4
+      },
+      {
+        "time_s": 3.885999999999683,
+        "kind": "target_grasp_contact",
+        "value": false,
+        "action_index": 5
+      },
+      {
+        "time_s": 3.886999999999683,
+        "kind": "target_grasp_contact",
+        "value": true,
+        "action_index": 5
+      },
+      {
+        "time_s": 3.8899999999996826,
+        "kind": "target_grasp_contact",
+        "value": false,
+        "action_index": 5
+      },
+      {
+        "time_s": 3.8909999999996825,
+        "kind": "target_grasp_contact",
+        "value": true,
+        "action_index": 5
+      },
+      {
+        "time_s": 8.809000000000557,
+        "kind": "target_grasp_contact",
+        "value": false,
+        "action_index": 16
+      },
+      {
+        "time_s": 8.812000000000555,
+        "kind": "target_grasp_contact",
+        "value": true,
+        "action_index": 16
+      },
+      {
+        "time_s": 8.813000000000555,
+        "kind": "target_grasp_contact",
+        "value": false,
+        "action_index": 16
+      },
+      {
+        "time_s": 8.814000000000554,
+        "kind": "target_grasp_contact",
+        "value": true,
+        "action_index": 16
+      },
+      {
+        "time_s": 8.825000000000548,
+        "kind": "target_grasp_contact",
+        "value": false,
+        "action_index": 16
+      },
+      {
+        "time_s": 8.828000000000547,
+        "kind": "target_grasp_contact",
+        "value": true,
+        "action_index": 16
+      },
+      {
+        "time_s": 8.836000000000542,
+        "kind": "target_grasp_contact",
+        "value": false,
+        "action_index": 16
+      },
+      {
+        "time_s": 8.84000000000054,
+        "kind": "target_grasp_contact",
+        "value": true,
+        "action_index": 16
+      },
+      {
+        "time_s": 8.842000000000539,
+        "kind": "target_grasp_contact",
+        "value": false,
+        "action_index": 16
+      },
+      {
+        "time_s": 8.847000000000536,
+        "kind": "target_grasp_contact",
+        "value": true,
+        "action_index": 16
+      },
+      {
+        "time_s": 8.849000000000535,
+        "kind": "target_grasp_contact",
+        "value": false,
+        "action_index": 16
+      },
+      {
+        "time_s": 8.853000000000533,
+        "kind": "target_grasp_contact",
+        "value": true,
+        "action_index": 16
+      },
+      {
+        "time_s": 8.854000000000532,
+        "kind": "target_grasp_contact",
+        "value": false,
+        "action_index": 16
+      },
+      {
+        "time_s": 8.856000000000531,
+        "kind": "target_grasp_contact",
+        "value": true,
+        "action_index": 16
+      },
+      {
+        "time_s": 8.890000000000512,
+        "kind": "target_grasp_contact",
+        "value": false,
+        "action_index": 16
+      },
+      {
+        "time_s": 12.318999999998612,
+        "kind": "quality_failure",
+        "value": "dropped_target",
+        "action_index": 22
+      }
+    ],
+    "diagnosis": {
+      "success": false,
+      "quality_failures": [
+        "dropped_target"
+      ],
+      "unmet_conditions": [
+        "尚未完成对齐、插入或机械闭锁",
+        "目标尚未静稳"
+      ],
+      "summary_cn": "评测器检测到目标掉落；尚未完成对齐、插入或机械闭锁；目标尚未静稳",
+      "alignment": {
+        "position_error_m": 0.005091444557288864,
+        "orientation_error_rad": 1.871012903023434,
+        "linear_speed_m_s": 0.036569359749587756,
+        "angular_speed_rad_s": 0.2316496659419134
+      },
+      "grasp_evidence_seconds": 10.682999999999518,
+      "target_contact": {
+        "pads": [],
+        "support": false,
+        "normal_force_n": 0.0,
+        "grasped": false
+      },
+      "connections": {
+        "roller": {
+          "button_held": false,
+          "catch_engaged": false,
+          "socket_engaged": false,
+          "near_end_lift_m": -0.04619963235129532,
+          "socket_overlap_m": 0.0419732990619466
+        },
+        "end_cap": {
+          "engaged": true,
+          "axial_extraction_m": 0.005057568523035606,
+          "radial_offset_m": 0.000381542756727742,
+          "bearing_normal_load_n": 0.4642945202796834
+        },
+        "scraper": {
+          "button_held": false,
+          "catch_engaged": true,
+          "guide_engaged": true,
+          "lift_m": -2.8370465939286937e-06
+        },
+        "water_tank_lid": {
+          "catch_engaged": true,
+          "latch_angle_rad": -0.00010597382481223008,
+          "seal_gap_m": -1.4595505936632624e-06
+        },
+        "water_tank": {
+          "seal_contact": true,
+          "lift_m": -8.944418847578461e-06,
+          "water_mass_kg": 2.0
+        }
+      },
+      "max_tank_tilt_deg": 1.289169934879393e-05
+    },
+    "actions_sha256": "8f82110a52ea4e263ceebc8e4e8ee50829add3c91cd474928717d2ad64d3a51b",
+    "verified": true
+  }
+}

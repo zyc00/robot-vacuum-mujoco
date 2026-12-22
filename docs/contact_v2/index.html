@@ -5,6 +5,9 @@
 <h1>Contact v2 · 任务专用接触与动力学</h1>
 <p>把按钮、卡钩、轴孔、长导向、密封件和水载荷分别建模。抓取继续依靠 MuJoCo 接触与摩擦；策略只发送电机目标，不再调用软件释放或锁定。</p>
 <p class="notice"><strong>基于机制假设的降阶原型，尚未实物标定。</strong>视频能帮助判断操作方向和先后关系，无法给出摩擦、卡紧力和间隙。参数均可配置；下面的力学测试验证模型行为，不证明它已经等同于真实机器。</p>
+<h2>新 agent 独立评测：6 / 10 通过</h2>
+<p>新会话从头编写控制器，完成 51 次开发尝试；随后冻结代码，对十项任务各复测一次。全部动作已独立回放核验。端盖安装、水箱拆卸、水箱安装和箱盖安装未通过，视频保留完整失败过程。</p>
+<p><a href="agent/index.html"><strong>观看新版 agent 的十条 RTX 操作视频，包括四条失败 ↗</strong></a> · <a href="https://github.com/zyc00/robot-vacuum-mujoco/tree/main/experiments/contact_v2_20261222_01">控制器与评测记录</a></p>
 <h2 id="videos">新版动力学 · 三段对照视频</h2>
 <p>Omniverse RTX 渲染实际 MuJoCo 状态。视频是<strong>外部施力的机制测试</strong>，机械臂保持初始姿态；不是新版 agent 完成任务的演示。20× / 40× / 80× 慢动作已在画面中标明，物理步长保持 1 ms。每组测试前后有定格，切换条件时重置场景。</p>
 <div class="videos"><section class="clip"><video controls playsinline preload="none" poster="videos/roller_button.webp" aria-label="滚筒：按钮需要一直按住吗？"><source src="videos/roller_button.mp4" type="video/mp4"></video><div class="clip-body"><h3>滚筒：按钮需要一直按住吗？</h3><p>同样施加 8 N 提拉力，对比不按按钮、按后松开和持续按住。</p><p class="clip-links"><span>12.6 秒 · 1080p / 30 fps</span><a href="videos/roller_button.mp4">单独打开视频 ↗</a><a href="videos/roller_button.json">载荷与轨迹数据</a></p></div></section><section class="clip"><video controls playsinline preload="none" poster="videos/cap_table_drag.webp" aria-label="端盖：只拖动滚筒，能拔下来吗？"><source src="videos/cap_table_drag.mp4" type="video/mp4"></video><div class="clip-body"><h3>端盖：只拖动滚筒，能拔下来吗？</h3><p>在桌面上对滚筒施加 5 N 水平拉力，观察端盖是否相对滚筒分离。</p><p class="clip-links"><span>5.4 秒 · 1080p / 30 fps</span><a href="videos/cap_table_drag.mp4">单独打开视频 ↗</a><a href="videos/cap_table_drag.json">载荷与轨迹数据</a></p></div></section><section class="clip"><video controls playsinline preload="none" poster="videos/cap_pull_direction.webp" aria-label="端盖：沿轴拉，与侧向拉有什么区别？"><source src="videos/cap_pull_direction.mp4" type="video/mp4"></video><div class="clip-body"><h3>端盖：沿轴拉，与侧向拉有什么区别？</h3><p>隔离夹具测试：固定滚筒、关闭重力，分别侧向施力 8 N 和轴向施力 12 N。</p><p class="clip-links"><span>8.0 秒 · 1080p / 30 fps</span><a href="videos/cap_pull_direction.mp4">单独打开视频 ↗</a><a href="videos/cap_pull_direction.json">载荷与轨迹数据</a></p></div></section></div>
@@ -22,5 +25,5 @@
 <h2>RTX 兼容性检查</h2>
 <p>本地 720p 连续画面与动作接口已打通，测试期间保持 1 ms 物理步长。2 秒仿真实耗 2.15 秒，收到约 18.6 帧/秒，实时比为 0.93×。这个测试是静止保持动作，且同机还有旧版 RTX 服务运行；不是复杂接触任务的最坏情况测试。</p>
 <p class="caption"><a href="live_smoke.json">性能检查原始记录</a> · 没有把配置的目标帧率当成实测结果。</p>
-<footer>下一步需要测量按钮力—位移、端盖拔出/插入力、湿滚筒滑移阈值和装配间隙，再做参数范围测试与新的独立 agent 评测。水体目前只增加刚体负载与惯量，尚未模拟液面晃动、流动和泄漏。</footer>
+<footer>新 agent 的独立评测已完成。下一步需要测量按钮力—位移、端盖拔出/插入力、湿滚筒滑移阈值和装配间隙，再做参数随机化与多次评测。水体目前只增加刚体负载与惯量，尚未模拟液面晃动、流动和泄漏。</footer>
 </main><script>document.querySelectorAll('video').forEach(video=>video.addEventListener('play',()=>document.querySelectorAll('video').forEach(other=>{if(other!==video)other.pause()})));</script></body></html>

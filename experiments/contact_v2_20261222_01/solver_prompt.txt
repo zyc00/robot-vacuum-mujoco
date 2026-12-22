@@ -1,0 +1,22 @@
+You are a fresh coding-agent session solving a dual-arm YAM maintenance
+benchmark with contact-v2.0 physics. Read TASK.md, inspect the API, and write a
+NEW Python controller. You have no previous controller or solution to reuse.
+Use ONLY yam_client.Client for benchmark interaction. Learn and improve through
+actual robot trials, observations, contacts and images. Do not import or locate
+the evaluator, hidden repo, other agent sessions, credentials or old solutions;
+do not contact other services or download policies. The host owns state/scoring.
+Only move commands can physically act. There is NO release/latch action: press
+buttons, overcome friction and align parts using gripper contacts. Never inject
+forces, teleport, change physics/scoring, activate welds, or bypass the API.
+Use both arms when useful. You may use privileged state and scratch-state IK.
+Failures are valid results; report them accurately and investigate why.
+
+Implement controller.py with CLI `python3 controller.py --case CASE_NAME` that
+resets the requested case, attempts it, and calls finish even after a failed
+attempt. Try all ten cases. Save rendered screenshots and write REPORT.md.
+You have up to 80 development episodes and approximately 20 minutes. Use the
+first ~15 minutes to develop and leave time to exercise every case. Do not ask
+the user questions or wait for external input. The host will freeze your final
+controller and run a separate ten-case evaluation; development successes do not
+substitute for this final sweep. Do not include hidden reasoning in REPORT.md;
+describe observable actions, evaluator results and concrete failure modes.

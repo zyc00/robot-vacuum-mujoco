@@ -18,8 +18,11 @@ __pycache__/
 docs/dual_yam/videos/*.partial.mp4
 !/docs/contact_v2/videos/*.mp4
 docs/contact_v2/videos/*.partial.mp4
+!/docs/contact_v2/agent/videos/*.mp4
+docs/contact_v2/agent/videos/*.partial.mp4
 /docs/dual_yam/runtime/
 /Weixin Image_*.jpg
 dist/
 *.log
+!/experiments/contact_v2_20261222_01/solver/sweep.log
 *.blend1

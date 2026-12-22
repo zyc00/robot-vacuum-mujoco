@@ -1,0 +1,6 @@
+{
+  "cases": 10,
+  "successes": 6,
+  "policy_unchanged": true,
+  "protocol": "one fixed reset per case; no retries; no host controller edits"
+}

@@ -1,0 +1,114 @@
+{
+  "case": "water_tank_lid_remove",
+  "title": "水箱盖拆卸",
+  "source_episode": 9,
+  "recorded_success": true,
+  "kind": "new agent controller; independent motor-action replay on contact-v2.0",
+  "dynamics_version": "contact-v2.0",
+  "video": "water_tank_lid_remove.mp4",
+  "poster": "water_tank_lid_remove.webp",
+  "resolution": [
+    1920,
+    1080
+  ],
+  "fps": 30,
+  "frames": 298,
+  "duration_seconds": 9.933333333333334,
+  "simulation_seconds": 7.3150000000007775,
+  "playback_speed": 1.0,
+  "initial_hold_seconds": 0.6,
+  "final_hold_seconds": 2.0,
+  "camera": {
+    "eye": [
+      -0.6,
+      -1.0,
+      1.36
+    ],
+    "target": [
+      0.22,
+      -0.14,
+      0.6
+    ],
+    "description": "Front-left three-quarter view of the tank rim, clasp and right gripper"
+  },
+  "camera_motion": "fixed",
+  "verification": {
+    "episode": 9,
+    "case": "water_tank_lid_remove",
+    "recorded_success": true,
+    "replay_success": true,
+    "outcome_matches": true,
+    "max_part_pose_error": 0.0,
+    "max_qpos_error": 0.0,
+    "max_ctrl_error": 0.0,
+    "eq_active_matches": true,
+    "quality_matches": true,
+    "simulation_seconds": 7.3150000000007775,
+    "warnings": 0,
+    "rejected_actions": [],
+    "events": [
+      {
+        "time_s": 3.0359999999997767,
+        "kind": "target_grasp_contact",
+        "value": true,
+        "action_index": 4
+      }
+    ],
+    "diagnosis": {
+      "success": true,
+      "quality_failures": [],
+      "unmet_conditions": [],
+      "summary_cn": "通过新版判据",
+      "alignment": {
+        "position_error_m": 0.2038050437814592,
+        "orientation_error_rad": 1.7308457233998977,
+        "linear_speed_m_s": 0.016704394322774464,
+        "angular_speed_rad_s": 0.1320704204657712
+      },
+      "grasp_evidence_seconds": 4.279999999999764,
+      "target_contact": {
+        "pads": [
+          "right_left_pad",
+          "right_right_pad"
+        ],
+        "support": false,
+        "normal_force_n": 45.51946141319848,
+        "grasped": true
+      },
+      "connections": {
+        "roller": {
+          "button_held": false,
+          "catch_engaged": true,
+          "socket_engaged": true,
+          "near_end_lift_m": -0.0002153617316433265,
+          "socket_overlap_m": 0.009975714560344675
+        },
+        "end_cap": {
+          "engaged": true,
+          "axial_extraction_m": -0.0002225579187985302,
+          "radial_offset_m": 0.0005936771392293004,
+          "bearing_normal_load_n": 0.6188201071629478
+        },
+        "scraper": {
+          "button_held": false,
+          "catch_engaged": true,
+          "guide_engaged": true,
+          "lift_m": -2.8370465939286937e-06
+        },
+        "water_tank_lid": {
+          "catch_engaged": false,
+          "latch_angle_rad": 1.1146930187758533,
+          "seal_gap_m": 0.1983984131153179
+        },
+        "water_tank": {
+          "seal_contact": false,
+          "lift_m": -0.14500983608678614,
+          "water_mass_kg": 2.0
+        }
+      },
+      "max_tank_tilt_deg": 0.004810331354865495
+    },
+    "actions_sha256": "53b893c71f5b76bf6614ed4f97362f03c5f077eb4a5b0f846da05360b60853c6",
+    "verified": true
+  }
+}

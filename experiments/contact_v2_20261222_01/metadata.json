@@ -1,0 +1,44 @@
+{
+  "start_utc": "2026-12-22T14:55:02.389223+00:00",
+  "benchmark_commit": "b673adad3f21affcfc9b730c83ce041aaaeeb843",
+  "cli_version": "codex-cli 0.179.0",
+  "model_selection": "CLI default; no explicit override",
+  "dynamics_version": "contact-v2.0",
+  "source_hashes_file": "source_hashes.json",
+  "development_episode_limit": 80,
+  "requested_development_minutes": 20,
+  "final_protocol": "Freeze submitted Python controller, then run exactly one fresh episode per case on a separate evaluator. No host policy edits.",
+  "state_access": "privileged state + RTX RGB + scratch-state IK",
+  "initial_conditions": "fixed deterministic component-case resets",
+  "isolation": {
+    "evaluator_hidden": true,
+    "old_results_hidden": true,
+    "git_history_hidden": true,
+    "numpy_available": true,
+    "host_write_blocked": true,
+    "visible_processes": 2
+  },
+  "launcher_sha256": "3e9b9d8c66e5f290ae870505beb7c97f8708674e987bc88da4f5cb6319dbb8ea",
+  "prompt_sha256": "38a1061acb09edec3a3ed4401df19dacec4e0d395b6daaf4dbee84df24aa839b",
+  "agent_thread_id": "01a29e3f-ac32-7ce2-a342-15f20f6ab824",
+  "end_utc": "2026-12-22T15:11:13.780862+00:00",
+  "wall_seconds": 971.3916387557983,
+  "agent_returncode": 0,
+  "development_episodes": 51,
+  "development_successful_episodes": 13,
+  "final_successes": 6,
+  "final_cases": 10,
+  "usage": {
+    "input_tokens": 10751936,
+    "cached_input_tokens": 10639294,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 18504,
+    "reasoning_output_tokens": 2852
+  },
+  "harness_sources": {
+    "scripts/run_contact_agent.py": "3e9b9d8c66e5f290ae870505beb7c97f8708674e987bc88da4f5cb6319dbb8ea",
+    "scripts/evaluate_contact_agent.py": "25e208976cd917fa586589c6cf6de8e2bf79a0f9e137d0cd0ff898d49711979a",
+    "robot_bench/contact_replay.py": "572620d321657fd8e7803eb1af3c08c684c4c872fefbc4bfea2e51047ac418eb",
+    "scripts/replay_contact.py": "711ac1bcc7e9173fd85660dc69dc0068ae0bd306436b836ea78f8cc83b6f21d2"
+  }
+}

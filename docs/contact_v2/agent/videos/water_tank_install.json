@@ -1,0 +1,299 @@
+{
+  "case": "water_tank_install",
+  "title": "水箱安装",
+  "source_episode": 8,
+  "recorded_success": false,
+  "kind": "new agent controller; independent motor-action replay on contact-v2.0",
+  "dynamics_version": "contact-v2.0",
+  "video": "water_tank_install.mp4",
+  "poster": "water_tank_install.webp",
+  "resolution": [
+    1920,
+    1080
+  ],
+  "fps": 30,
+  "frames": 357,
+  "duration_seconds": 11.9,
+  "simulation_seconds": 9.280000000000296,
+  "playback_speed": 1.0,
+  "initial_hold_seconds": 0.6,
+  "final_hold_seconds": 2.0,
+  "camera": {
+    "eye": [
+      -0.65,
+      -1.05,
+      1.5
+    ],
+    "target": [
+      0.22,
+      -0.12,
+      0.64
+    ],
+    "description": "Front-left view retaining the loose tank, gripper and station"
+  },
+  "camera_motion": "fixed",
+  "verification": {
+    "episode": 8,
+    "case": "water_tank_install",
+    "recorded_success": false,
+    "replay_success": false,
+    "outcome_matches": true,
+    "max_part_pose_error": 0.0,
+    "max_qpos_error": 0.0,
+    "max_ctrl_error": 0.0,
+    "eq_active_matches": true,
+    "quality_matches": true,
+    "simulation_seconds": 9.280000000000296,
+    "warnings": 0,
+    "rejected_actions": [],
+    "events": [
+      {
+        "time_s": 3.2099999999997575,
+        "kind": "target_grasp_contact",
+        "value": true,
+        "action_index": 4
+      },
+      {
+        "time_s": 4.081999999999698,
+        "kind": "target_grasp_contact",
+        "value": false,
+        "action_index": 6
+      },
+      {
+        "time_s": 4.0889999999997,
+        "kind": "target_grasp_contact",
+        "value": true,
+        "action_index": 6
+      },
+      {
+        "time_s": 4.097999999999703,
+        "kind": "target_grasp_contact",
+        "value": false,
+        "action_index": 6
+      },
+      {
+        "time_s": 4.100999999999704,
+        "kind": "target_grasp_contact",
+        "value": true,
+        "action_index": 6
+      },
+      {
+        "time_s": 4.109999999999707,
+        "kind": "target_grasp_contact",
+        "value": false,
+        "action_index": 6
+      },
+      {
+        "time_s": 4.1109999999997076,
+        "kind": "target_grasp_contact",
+        "value": true,
+        "action_index": 6
+      },
+      {
+        "time_s": 4.112999999999708,
+        "kind": "target_grasp_contact",
+        "value": false,
+        "action_index": 6
+      },
+      {
+        "time_s": 4.114999999999709,
+        "kind": "target_grasp_contact",
+        "value": true,
+        "action_index": 6
+      },
+      {
+        "time_s": 4.11699999999971,
+        "kind": "target_grasp_contact",
+        "value": false,
+        "action_index": 6
+      },
+      {
+        "time_s": 4.121999999999711,
+        "kind": "target_grasp_contact",
+        "value": true,
+        "action_index": 6
+      },
+      {
+        "time_s": 4.125999999999713,
+        "kind": "target_grasp_contact",
+        "value": false,
+        "action_index": 6
+      },
+      {
+        "time_s": 4.132999999999715,
+        "kind": "target_grasp_contact",
+        "value": true,
+        "action_index": 6
+      },
+      {
+        "time_s": 4.137999999999717,
+        "kind": "target_grasp_contact",
+        "value": false,
+        "action_index": 6
+      },
+      {
+        "time_s": 7.393000000000804,
+        "kind": "target_grasp_contact",
+        "value": true,
+        "action_index": 12
+      },
+      {
+        "time_s": 7.7340000000009175,
+        "kind": "target_grasp_contact",
+        "value": false,
+        "action_index": 12
+      },
+      {
+        "time_s": 7.739000000000919,
+        "kind": "target_grasp_contact",
+        "value": true,
+        "action_index": 12
+      },
+      {
+        "time_s": 7.7400000000009195,
+        "kind": "target_grasp_contact",
+        "value": false,
+        "action_index": 12
+      },
+      {
+        "time_s": 7.74200000000092,
+        "kind": "target_grasp_contact",
+        "value": true,
+        "action_index": 12
+      },
+      {
+        "time_s": 7.7430000000009205,
+        "kind": "target_grasp_contact",
+        "value": false,
+        "action_index": 12
+      },
+      {
+        "time_s": 7.757000000000925,
+        "kind": "target_grasp_contact",
+        "value": true,
+        "action_index": 12
+      },
+      {
+        "time_s": 7.7580000000009255,
+        "kind": "target_grasp_contact",
+        "value": false,
+        "action_index": 12
+      },
+      {
+        "time_s": 7.760000000000926,
+        "kind": "target_grasp_contact",
+        "value": true,
+        "action_index": 12
+      },
+      {
+        "time_s": 7.762000000000927,
+        "kind": "target_grasp_contact",
+        "value": false,
+        "action_index": 12
+      },
+      {
+        "time_s": 7.763000000000927,
+        "kind": "target_grasp_contact",
+        "value": true,
+        "action_index": 12
+      },
+      {
+        "time_s": 7.7640000000009275,
+        "kind": "target_grasp_contact",
+        "value": false,
+        "action_index": 12
+      },
+      {
+        "time_s": 7.766000000000928,
+        "kind": "target_grasp_contact",
+        "value": true,
+        "action_index": 12
+      },
+      {
+        "time_s": 7.7670000000009285,
+        "kind": "target_grasp_contact",
+        "value": false,
+        "action_index": 12
+      },
+      {
+        "time_s": 7.769000000000929,
+        "kind": "target_grasp_contact",
+        "value": true,
+        "action_index": 12
+      },
+      {
+        "time_s": 7.7700000000009295,
+        "kind": "target_grasp_contact",
+        "value": false,
+        "action_index": 12
+      },
+      {
+        "time_s": 7.774000000000931,
+        "kind": "target_grasp_contact",
+        "value": true,
+        "action_index": 12
+      },
+      {
+        "time_s": 7.775000000000931,
+        "kind": "target_grasp_contact",
+        "value": false,
+        "action_index": 12
+      }
+    ],
+    "diagnosis": {
+      "success": false,
+      "quality_failures": [],
+      "unmet_conditions": [
+        "尚未完成对齐、插入或机械闭锁"
+      ],
+      "summary_cn": "尚未完成对齐、插入或机械闭锁",
+      "alignment": {
+        "position_error_m": 0.44378910315356446,
+        "orientation_error_rad": 0.06319662654849789,
+        "linear_speed_m_s": 2.7163726962260178e-11,
+        "angular_speed_rad_s": 1.922200048693269e-09
+      },
+      "grasp_evidence_seconds": 0.8720000000000007,
+      "target_contact": {
+        "pads": [],
+        "support": true,
+        "normal_force_n": 26.977500000000443,
+        "grasped": false
+      },
+      "connections": {
+        "roller": {
+          "button_held": false,
+          "catch_engaged": true,
+          "socket_engaged": true,
+          "near_end_lift_m": -0.00021436264060886723,
+          "socket_overlap_m": 0.01000539751291187
+        },
+        "end_cap": {
+          "engaged": true,
+          "axial_extraction_m": -0.00026092576813082426,
+          "radial_offset_m": 0.0005820866501212158,
+          "bearing_normal_load_n": 0.39368803650587725
+        },
+        "scraper": {
+          "button_held": false,
+          "catch_engaged": true,
+          "guide_engaged": true,
+          "lift_m": -2.8370465939286937e-06
+        },
+        "water_tank_lid": {
+          "catch_engaged": true,
+          "latch_angle_rad": -0.00010597504384277215,
+          "seal_gap_m": -1.4594165975242887e-06
+        },
+        "water_tank": {
+          "seal_contact": false,
+          "lift_m": -0.1450103240127465,
+          "water_mass_kg": 2.0
+        }
+      },
+      "max_tank_tilt_deg": 11.289762875237168
+    },
+    "actions_sha256": "22b7e4be091c861783b4b2db2d1d86871afa0107908c90258b1588f21071deb4",
+    "verified": true
+  }
+}

@@ -169,3 +169,56 @@ and authoritative episode logs into its output directory. The existing client
 can use the new connection file. `info` advertises `contact-v2.0`, physical actions
 `["move"]`, parameters and handling criteria. IK is still a scratch-state helper.
 Do not reuse the v1 solver prompt that instructs an agent to call release/latch.
+
+## Fresh agent sessions and a frozen final sweep
+
+The first fresh contact-v2 session completed 51 development episodes. Its frozen
+controller passed **6/10** separate final cases: both roller tasks, cap removal,
+both scraper tasks and lid removal. Cap insertion, tank removal/insertion and
+lid insertion failed. [All ten RTX videos](contact_v2/agent/index.html) include
+the failures; the [experiment bundle](../experiments/contact_v2_20261222_01/README.md)
+contains the controller, action logs, trajectories and independent replay checks.
+This is one fixed initial state per case with privileged state and IK, not a
+randomized success rate. An initial host environment import error is documented
+separately and excluded from the score; no controller or physics edits were made.
+
+The v2 launcher supplies a new task specification and the standalone API client.
+It hides the benchmark checkout, assets, Git history and previous experiment
+records from the child, while exposing the Python environment read-only. A
+Bubblewrap PID namespace and read-only host mounts separate the solver process
+and writes; the solver workspace and its temporary runtime remain writable.
+The child uses the existing CLI authentication at its usual path, with prior
+Codex state hidden. Network remains shared, so this is not adversarial network
+or credential isolation. The launcher verifies the filesystem/PID boundary
+before starting the model. It does not select a model override.
+
+```bash
+python scripts/run_contact_agent.py \
+  --run .cache/contact-agent-NEW \
+  --connection .cache/contact-development-NEW/connection.json
+```
+
+Use a fresh evaluator output directory for development. After the agent exits,
+start another unchanged contact-v2 evaluator with a separate output and port.
+Freeze the submitted controller and run one final episode per case:
+
+```bash
+PYTHONPATH=. .venv/bin/python scripts/evaluate_contact_agent.py \
+  --agent-run .cache/contact-agent-NEW \
+  --evaluation .cache/contact-final-NEW \
+  --output .cache/contact-frozen-NEW --port 8880
+PYTHONPATH=. .venv/bin/python scripts/replay_contact.py .cache/contact-final-NEW
+```
+
+The final gateway allows exactly one reset of the assigned case and rejects
+retries. Frozen controller/client files are mounted read-only. The host does not
+repair the policy; a program that fails to start is recorded as an empty failed
+attempt. The runner uses `python3` from PATH for the submitted entry point and
+preflights NumPy/SciPy imports inside the same isolation boundary before testing.
+Independent replay verifies outcomes, quality flags, final part poses,
+full qpos, control targets and equality states against the evaluator's records.
+Development attempts and final results remain separate. Publishing uses an
+allowlist; credentials, connection URLs and private model event logs are excluded.
+
+The launcher uses `codex exec --ephemeral --sandbox workspace-write` with isolated
+state, following the [official non-interactive documentation](https://learn.chatgpt.com/docs/non-interactive-mode).

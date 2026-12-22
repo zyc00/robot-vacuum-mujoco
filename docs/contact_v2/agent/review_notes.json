@@ -1,0 +1,18 @@
+{
+  "end_cap_install": {
+    "observed": "端盖只部分插入，松夹后仍有滑动，最终距完全就位约 5.1 mm。这里的 dropped_target 标记也包含失去夹持且未完全入座超时；它本身不等同于端盖自由落体。",
+    "actions_sha256": "8f82110a52ea4e263ceebc8e4e8ee50829add3c91cd474928717d2ad64d3a51b"
+  },
+  "water_tank_remove": {
+    "observed": "夹爪在箱盖前侧凹槽附近闭合，随后空手抬起，水箱仍留在基站中。",
+    "actions_sha256": "1d702bd115fb5d2a674bda77efe2d192ed15c98a42308d20311676a851454419"
+  },
+  "water_tank_install": {
+    "observed": "两臂从两侧夹箱，箱体一度倾斜约 11.3°，随后落回桌面，没有搬运至基站槽位。",
+    "actions_sha256": "22b7e4be091c861783b4b2db2d1d86871afa0107908c90258b1588f21071deb4"
+  },
+  "water_tank_lid_install": {
+    "observed": "搬运途中箱盖滑脱并掉到桌面，夹爪仍继续空手向水箱移动，没有重新抓取。",
+    "actions_sha256": "a9ee6659b8b02f0668c874d602db2c929bf50a56d4627204cd638e57a206d5be"
+  }
+}
