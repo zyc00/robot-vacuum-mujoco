@@ -1,36 +1,74 @@
 <!doctype html>
 <html lang="zh-CN">
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>双臂 YAM · 实时 RTX 与 agent 测试</title>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="双臂 YAM 的十项扫地机器人维护任务：1080p RTX 连续动作回放、独立核验结果，以及成功与失败过程。">
+<title>双臂 YAM · 十项任务视频</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#111717;color:#edf0eb;font:16px/1.7 system-ui,sans-serif}main{max-width:1200px;margin:auto;padding:28px}a{color:#a6d3c0;text-underline-offset:4px}nav{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}h1{font-size:clamp(26px,4vw,40px);line-height:1.25;font-weight:550;margin-top:36px}h2{font-size:22px;font-weight:550;margin-top:36px}p{max-width:950px}.muted,figcaption{color:#aab8b0}.metrics{display:flex;gap:36px;flex-wrap:wrap;padding:18px 0}.metrics strong{display:block;font-size:30px;font-weight:550}.metrics span{color:#aab8b0;font-size:14px}figure{margin:24px 0}video,img{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:10px;background:#25302d}figcaption{padding:10px 0;font-size:14px}table{border-collapse:collapse;width:100%;max-width:720px}td,th{text-align:left;padding:10px;border-bottom:1px solid #35433d}.pass{color:#aed9bc}.fail{color:#edc298}footer{margin-top:40px;border-top:1px solid #35433d;padding:20px 0;font-size:14px}@media(max-width:600px){main{padding:16px}.metrics{gap:24px}}
-</style>
-<main>
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:24px}body{margin:0;background:#111717;color:#edf0eb;font:16px/1.7 system-ui,sans-serif}main{max-width:1400px;margin:auto;padding:28px}a{color:#acd9c6;text-underline-offset:4px}nav{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}h1{font-size:clamp(28px,4vw,42px);line-height:1.3;font-weight:550;letter-spacing:-.025em;margin:38px 0 14px}h2{font-size:24px;font-weight:550;margin:0 0 18px}h3{font-size:18px;font-weight:550;margin:0}.intro{max-width:950px;color:#b5c3bb}.metrics{display:flex;gap:42px;flex-wrap:wrap;margin:26px 0}.metrics strong{display:block;font-size:30px;font-weight:550}.metrics span{color:#9eafa5;font-size:14px}.jump{display:flex;gap:10px;flex-wrap:wrap;margin:28px 0 38px}.jump a{border:1px solid #40534a;border-radius:24px;padding:6px 20px;text-decoration:none}.jump a:hover{background:#253d32}section{margin:0 0 40px;scroll-margin-top:20px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}.clip{min-width:0;background:#192220;border:1px solid #34433c;border-radius:12px;overflow:hidden;scroll-margin-top:24px}.card-title{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 18px}.badge{font-size:13px;border-radius:16px;padding:2px 11px;border:1px solid}.pass{color:#add8ba;border-color:#466c53;background:#243b2d}.fail{color:#efc798;border-color:#7c6040;background:#3d3023}video{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;background:#29332f}.caption{color:#c1cbc4;padding:0 18px;min-height:3.4em;font-size:14px}.clip-meta{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:0 18px 18px;color:#94a69b;font-size:13px}.report{padding:20px 0;border-top:1px solid #35463c}footer{color:#9eafa5;font-size:13px;max-width:1080px;padding-bottom:16px}@media(max-width:760px){main{padding:18px 14px}.grid{grid-template-columns:1fr}.metrics{gap:26px}.metrics strong{font-size:27px}.jump{gap:8px}.jump a{padding:5px 14px}.caption{min-height:0}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head>
+<body><main>
 <nav><a href="../../">← 模型与材质图库</a><a href="https://github.com/zyc00/robot-vacuum-mujoco">GitHub 项目 ↗</a></nav>
-<h1>双臂 YAM · 实时渲染与操作测试</h1>
-<p>两台 YAM 在 MuJoCo 中通过夹爪接触完成维护动作，Omniverse RTX 根据真实仿真位姿渲染。透明水箱、液面、塑料和金属材质已经接入实时场景。</p>
-<div class="metrics"><div><strong>≈29 FPS</strong><span>720p · HTTPS 浏览器实测</span></div><div><strong>500 Hz</strong><span>物理模拟频率</span></div><div><strong id="score">— / 10</strong><span>独立 agent 最终测试</span></div></div>
-<p class="muted">性能来自 RTX 4090；浏览器测试经公网隧道在服务器本机完成，远端网络可能影响帧率。动作执行期间按实时速度推进，等待 agent 下一条指令时暂停物理；未启用插帧。</p>
-<figure><img src="live_rtx.webp" width="1280" height="720" alt="两台 YAM 与透明水箱的实际 RTX 截帧"><figcaption>实际实时场景截帧。下方视频来自保存的电机动作的独立物理回放。</figcaption></figure>
-<h2>双臂协作装回端盖</h2>
-<figure><video controls playsinline preload="metadata" poster="end_cap_install.webp" width="1280" height="720"><source src="end_cap_install.mp4" type="video/mp4"></video><figcaption>一只手对齐端盖轴，另一只手移动和旋转滚筒；对齐、速度和碰撞检查通过后才允许锁定。视频为 RTX 动作回放。</figcaption></figure>
-<h2>打开卡扣，取下水箱盖</h2>
-<figure><video controls playsinline preload="metadata" poster="lid_remove.webp" width="1280" height="720"><source src="lid_remove.mp4" type="video/mp4"></video><figcaption>夹爪打开黑色翻扣后分离箱盖。最终方案保持水箱直立；液面为静态视觉模型，尚未模拟流体。视频为 RTX 动作回放。</figcaption></figure>
-<h2>最终控制器的十项测试</h2>
-<p>一个全新、文件写入与进程隔离的 coding-agent session 编写并调试控制器。以下是每项任务一次的固定初始状态测试，不代表随机场景的泛化成功率。Agent 可以读取物体位姿和接触信息，因此这是带状态辅助的基线。</p>
-<table><thead><tr><th>部件</th><th>拆下</th><th>装回</th></tr></thead><tbody id="results"><tr><td colspan="3">正在读取评测记录…</td></tr></tbody></table>
-<p><a href="https://github.com/zyc00/robot-vacuum-mujoco/blob/main/experiments/dual_yam_20261222/README.md">查看实验报告、控制器与可回放动作记录 ↗</a></p>
-<footer>这是十个独立部件任务，部分前置拆卸在重置时完成，并非从整机开始的一次完整拆装。模型基于参考视频估计，质量、摩擦和卡扣弹性尚未通过实物标定。<br><a href="https://github.com/zyc00/robot-vacuum-mujoco/blob/main/docs/dual_yam_benchmark.md">运行与评测说明</a></footer>
-</main>
-<script>
-fetch('../../experiments/dual_yam_20261222/final_results.json').then(r=>{if(!r.ok)throw Error('load');return r.json()}).then(rows=>{
- document.getElementById('score').textContent=rows.filter(r=>r.success).length+' / '+rows.length;
- const body=document.getElementById('results');body.replaceChildren();
- for(const [key,label] of [['roller','滚筒'],['end_cap','端盖'],['scraper','刮条'],['water_tank','水箱'],['water_tank_lid','水箱盖']]){
-  const tr=document.createElement('tr'),name=document.createElement('td');name.textContent=label;tr.append(name);
-  for(const action of ['remove','install']){const row=rows.find(r=>r.case===key+'_'+action),td=document.createElement('td');td.textContent=row?(row.success?'成功':'未完成'):'无记录';td.className=row?.success?'pass':'fail';tr.append(td)}body.append(tr);
- }
-}).catch(()=>{document.getElementById('results').textContent='评测记录暂时无法加载，请使用上方 GitHub 链接查看。'});
-</script>
-</html>
+<h1>双臂 YAM · 十项任务视频</h1>
+<p class="intro">每个任务一条完整视频。使用固定的斜侧机位，让夹爪、零件和装配位置保持可见；连续播放全部动作，保留滑落、碰撞和未完成的过程。支持全屏观看或下载。</p>
+<div class="metrics"><div><strong>10 段</strong><span>全部最终测试</span></div><div><strong>1080p</strong><span>30 FPS · RTX 路径追踪</span></div><div><strong id="score">8 / 10</strong><span>固定初始状态下通过的任务</span></div></div>
+<div class="jump" aria-label="按部件跳转"><a href="#roller">滚筒</a><a href="#end_cap">端盖</a><a href="#scraper">刮条</a><a href="#water_tank_lid">水箱盖</a><a href="#water_tank">水箱</a></div>
+<section id="roller"><h2>滚筒拆装</h2><div class="grid"><article id="roller_remove" class="clip" data-case="roller_remove">
+<div class="card-title"><h3>拆下滚筒</h3><span class="badge pass">成功</span></div>
+<video controls playsinline preload="none" poster="videos/roller_remove.webp" width="1920" height="1080" aria-label="拆下滚筒，成功"><source src="videos/roller_remove.mp4" type="video/mp4"></video>
+<p class="caption">按下蓝色释放按钮后夹取滚筒；转移中滚筒滑落到桌面，最终离开安装区域。</p>
+<div class="clip-meta"><span>12.2 秒 · 1080p / 30 FPS</span><a href="videos/roller_remove.mp4" download>下载 MP4 ↓</a></div>
+</article><article id="roller_install" class="clip" data-case="roller_install">
+<div class="card-title"><h3>装回滚筒</h3><span class="badge pass">成功</span></div>
+<video controls playsinline preload="none" poster="videos/roller_install.webp" width="1920" height="1080" aria-label="装回滚筒，成功"><source src="videos/roller_install.mp4" type="video/mp4"></video>
+<p class="caption">从桌面夹起滚筒，移到槽口，张开夹爪并等待落稳后锁定。</p>
+<div class="clip-meta"><span>11.7 秒 · 1080p / 30 FPS</span><a href="videos/roller_install.mp4" download>下载 MP4 ↓</a></div>
+</article></div></section>
+<section id="end_cap"><h2>端盖拆装</h2><div class="grid"><article id="end_cap_remove" class="clip" data-case="end_cap_remove">
+<div class="card-title"><h3>拆下端盖</h3><span class="badge pass">成功</span></div>
+<video controls playsinline preload="none" poster="videos/end_cap_remove.webp" width="1920" height="1080" aria-label="拆下端盖，成功"><source src="videos/end_cap_remove.mp4" type="video/mp4"></video>
+<p class="caption">沿轴向移动滚筒，使端盖留在桌面并完成分离。</p>
+<div class="clip-meta"><span>9.4 秒 · 1080p / 30 FPS</span><a href="videos/end_cap_remove.mp4" download>下载 MP4 ↓</a></div>
+</article><article id="end_cap_install" class="clip" data-case="end_cap_install">
+<div class="card-title"><h3>装回端盖</h3><span class="badge pass">成功</span></div>
+<video controls playsinline preload="none" poster="videos/end_cap_install.webp" width="1920" height="1080" aria-label="装回端盖，成功"><source src="videos/end_cap_install.mp4" type="video/mp4"></video>
+<p class="caption">双臂分别对齐端盖和滚筒，经过位置与转角微调后装回。</p>
+<div class="clip-meta"><span>25.7 秒 · 1080p / 30 FPS</span><a href="videos/end_cap_install.mp4" download>下载 MP4 ↓</a></div>
+</article></div></section>
+<section id="scraper"><h2>刮条拆装</h2><div class="grid"><article id="scraper_remove" class="clip" data-case="scraper_remove">
+<div class="card-title"><h3>拆下刮条</h3><span class="badge pass">成功</span></div>
+<video controls playsinline preload="none" poster="videos/scraper_remove.webp" width="1920" height="1080" aria-label="拆下刮条，成功"><source src="videos/scraper_remove.mp4" type="video/mp4"></video>
+<p class="caption">夹住刮条并向上提离卡槽。</p>
+<div class="clip-meta"><span>6.9 秒 · 1080p / 30 FPS</span><a href="videos/scraper_remove.mp4" download>下载 MP4 ↓</a></div>
+</article><article id="scraper_install" class="clip" data-case="scraper_install">
+<div class="card-title"><h3>装回刮条</h3><span class="badge pass">成功</span></div>
+<video controls playsinline preload="none" poster="videos/scraper_install.webp" width="1920" height="1080" aria-label="装回刮条，成功"><source src="videos/scraper_install.mp4" type="video/mp4"></video>
+<p class="caption">偏移抓取位置以避开机壳，将刮条送回导向槽。</p>
+<div class="clip-meta"><span>11.1 秒 · 1080p / 30 FPS</span><a href="videos/scraper_install.mp4" download>下载 MP4 ↓</a></div>
+</article></div></section>
+<section id="water_tank_lid"><h2>水箱盖拆装</h2><div class="grid"><article id="water_tank_lid_remove" class="clip" data-case="water_tank_lid_remove">
+<div class="card-title"><h3>拆下水箱盖</h3><span class="badge pass">成功</span></div>
+<video controls playsinline preload="none" poster="videos/water_tank_lid_remove.webp" width="1920" height="1080" aria-label="拆下水箱盖，成功"><source src="videos/water_tank_lid_remove.mp4" type="video/mp4"></video>
+<p class="caption">拉开黑色翻扣；箱盖翻落到桌面后被继续推开，水箱保持直立。</p>
+<div class="clip-meta"><span>15.5 秒 · 1080p / 30 FPS</span><a href="videos/water_tank_lid_remove.mp4" download>下载 MP4 ↓</a></div>
+</article><article id="water_tank_lid_install" class="clip" data-case="water_tank_lid_install">
+<div class="card-title"><h3>装回水箱盖</h3><span class="badge pass">成功</span></div>
+<video controls playsinline preload="none" poster="videos/water_tank_lid_install.webp" width="1920" height="1080" aria-label="装回水箱盖，成功"><source src="videos/water_tank_lid_install.mp4" type="video/mp4"></video>
+<p class="caption">抓住盖缘，抬高移过箱口，再对齐盖合并通过锁定检查。</p>
+<div class="clip-meta"><span>15.3 秒 · 1080p / 30 FPS</span><a href="videos/water_tank_lid_install.mp4" download>下载 MP4 ↓</a></div>
+</article></div></section>
+<section id="water_tank"><h2>水箱拆装</h2><div class="grid"><article id="water_tank_remove" class="clip" data-case="water_tank_remove">
+<div class="card-title"><h3>拆下水箱</h3><span class="badge fail">未完成</span></div>
+<video controls playsinline preload="none" poster="videos/water_tank_remove.webp" width="1920" height="1080" aria-label="拆下水箱，未完成"><source src="videos/water_tank_remove.mp4" type="video/mp4"></video>
+<p class="caption">夹爪在提起时失去接触，水箱仍留在基站内，任务未完成。</p>
+<div class="clip-meta"><span>8.7 秒 · 1080p / 30 FPS</span><a href="videos/water_tank_remove.mp4" download>下载 MP4 ↓</a></div>
+</article><article id="water_tank_install" class="clip" data-case="water_tank_install">
+<div class="card-title"><h3>装回水箱</h3><span class="badge fail">未完成</span></div>
+<video controls playsinline preload="none" poster="videos/water_tank_install.webp" width="1920" height="1080" aria-label="装回水箱，未完成"><source src="videos/water_tank_install.mp4" type="video/mp4"></video>
+<p class="caption">抓取只抬起一侧，水箱滑脱并倾倒，未装回基站。</p>
+<div class="clip-meta"><span>10.8 秒 · 1080p / 30 FPS</span><a href="videos/water_tank_install.mp4" download>下载 MP4 ↓</a></div>
+</article></div></section>
+<p class="report"><a href="https://github.com/zyc00/robot-vacuum-mujoco/blob/main/experiments/dual_yam_20261222/README.md">实验报告、控制器与动作记录 ↗</a> · <a href="https://github.com/zyc00/robot-vacuum-mujoco/blob/main/docs/dual_yam_benchmark.md">实时场景与部署说明 ↗</a></p>
+<footer><p>视频由已保存的电机指令重新执行物理模拟后渲染，成功标志与最终零件位姿已独立核验。动作原速播放，开头停留 0.6 秒、结尾停留 1 秒；这是离线导出的 1080p 回放，实时服务此前在 720p 下实测约 29 FPS。</p><p>本次 agent 可读取位姿与接触信息；十项测试使用固定初始状态，部分前置拆卸由重置完成。8/10 不代表随机场景泛化成功率。水箱液面是静态视觉模型，未模拟流动；成功评分也不代表操作没有碰撞或损伤风险。</p></footer>
+</main><script>
+document.addEventListener('play',event=>{if(event.target instanceof HTMLVideoElement){document.querySelectorAll('video').forEach(video=>{if(video!==event.target)video.pause()})}},true);
+</script></body></html>

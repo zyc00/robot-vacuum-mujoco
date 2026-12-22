@@ -1,0 +1,37 @@
+{
+  "case": "water_tank_install",
+  "source_episode": 55,
+  "recorded_success": false,
+  "replay_success": false,
+  "max_final_part_pose_error": 0.0,
+  "frames": 277,
+  "simulation_seconds": 9.199999999999742,
+  "resolution": [
+    1920,
+    1080
+  ],
+  "fps": 30,
+  "total_video_frames": 325,
+  "duration_seconds": 10.833333333333334,
+  "initial_hold_seconds": 0.6,
+  "final_hold_seconds": 1.0,
+  "actions_sha256": "b6af24c85a2b4515062365e5b498c78e9fe31d7c6487baee5fa50a92ec075d36",
+  "camera": {
+    "eye": [
+      -0.65,
+      -1.05,
+      1.5
+    ],
+    "target": [
+      0.22,
+      -0.12,
+      0.64
+    ],
+    "description": "Front-left view retaining the loose tank, gripper and station"
+  },
+  "camera_motion": "fixed",
+  "playback_speed": 1.0,
+  "video": "water_tank_install.mp4",
+  "poster": "water_tank_install.webp",
+  "kind": "RTX rendering of an independent motor-action physics replay"
+}

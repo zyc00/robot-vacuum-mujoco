@@ -1,0 +1,37 @@
+{
+  "case": "end_cap_install",
+  "source_episode": 51,
+  "recorded_success": true,
+  "replay_success": true,
+  "max_final_part_pose_error": 0.0,
+  "frames": 723,
+  "simulation_seconds": 24.06999999999754,
+  "resolution": [
+    1920,
+    1080
+  ],
+  "fps": 30,
+  "total_video_frames": 771,
+  "duration_seconds": 25.7,
+  "initial_hold_seconds": 0.6,
+  "final_hold_seconds": 1.0,
+  "actions_sha256": "5c05460013f2da3fa828ffb3d62d3565da13c7aa148ab20cc3bada69f318409d",
+  "camera": {
+    "eye": [
+      -0.6,
+      0.95,
+      1.38
+    ],
+    "target": [
+      -0.2,
+      -0.21,
+      0.59
+    ],
+    "description": "Slightly oblique view across both grippers and the roller axis"
+  },
+  "camera_motion": "fixed",
+  "playback_speed": 1.0,
+  "video": "end_cap_install.mp4",
+  "poster": "end_cap_install.webp",
+  "kind": "RTX rendering of an independent motor-action physics replay"
+}

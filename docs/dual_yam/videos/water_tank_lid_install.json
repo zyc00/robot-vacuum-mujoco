@@ -1,0 +1,37 @@
+{
+  "case": "water_tank_lid_install",
+  "source_episode": 53,
+  "recorded_success": true,
+  "replay_success": true,
+  "max_final_part_pose_error": 0.0,
+  "frames": 412,
+  "simulation_seconds": 13.730000000001255,
+  "resolution": [
+    1920,
+    1080
+  ],
+  "fps": 30,
+  "total_video_frames": 460,
+  "duration_seconds": 15.333333333333334,
+  "initial_hold_seconds": 0.6,
+  "final_hold_seconds": 1.0,
+  "actions_sha256": "abc3edc64fd850e172102a7aec55a4ff67a49c8aaff1cfa761497eaeaef0b25b",
+  "camera": {
+    "eye": [
+      -0.6,
+      -1.0,
+      1.36
+    ],
+    "target": [
+      0.22,
+      -0.14,
+      0.6
+    ],
+    "description": "Front-left three-quarter view of the tank rim, clasp and right gripper"
+  },
+  "camera_motion": "fixed",
+  "playback_speed": 1.0,
+  "video": "water_tank_lid_install.mp4",
+  "poster": "water_tank_lid_install.webp",
+  "kind": "RTX rendering of an independent motor-action physics replay"
+}

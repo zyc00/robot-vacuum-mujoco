@@ -12,6 +12,8 @@
 
 首个独立 agent session 的最终测试 **8/10 成功**：滚筒、端盖、刮条和水箱盖的拆装均通过，水箱整体取放未通过。十项均为固定初始状态下的一次测试；全部动作已独立回放核验。[观看双臂操作视频与结果](https://zyc00.github.io/robot-vacuum-mujoco/docs/dual_yam/) · [实验报告、控制器与动作记录](experiments/dual_yam_20261222/README.md)。
 
+视频页已收录全部 **10 条 1080p / 30 FPS RTX 回放**，包括两次未完成的任务。每项使用适合操作位置的固定斜侧机位，减少夹爪与零件的遮挡；动作原速连续播放，支持全屏和 MP4 下载。[相机配置](configs/yam_replay_cameras.json)已保存，可按[渲染说明](docs/dual_yam_benchmark.md)复现。这些是离线导出的视频，实时性能仍以上述 720p 测量为准。
+
 ![双臂 YAM 与透明水箱的实时 RTX 截帧](docs/dual_yam/live_rtx.webp)
 
 ![机器人与基站的光追总览](assets/maintenance_vacuum/appearance/renders/hero.png)

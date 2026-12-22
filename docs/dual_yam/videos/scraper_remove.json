@@ -1,0 +1,37 @@
+{
+  "case": "scraper_remove",
+  "source_episode": 46,
+  "recorded_success": true,
+  "replay_success": true,
+  "max_final_part_pose_error": 0.0,
+  "frames": 158,
+  "simulation_seconds": 5.249999999999644,
+  "resolution": [
+    1920,
+    1080
+  ],
+  "fps": 30,
+  "total_video_frames": 206,
+  "duration_seconds": 6.866666666666666,
+  "initial_hold_seconds": 0.6,
+  "final_hold_seconds": 1.0,
+  "actions_sha256": "7c50f73962638bac14f88f4201f291da8ddc03863643e969f9b9b4ac20027677",
+  "camera": {
+    "eye": [
+      -1.1,
+      0.65,
+      1.45
+    ],
+    "target": [
+      -0.22,
+      -0.18,
+      0.6
+    ],
+    "description": "Three-quarter view from the far side of the bench, clear of the arm bases"
+  },
+  "camera_motion": "fixed",
+  "playback_speed": 1.0,
+  "video": "scraper_remove.mp4",
+  "poster": "scraper_remove.webp",
+  "kind": "RTX rendering of an independent motor-action physics replay"
+}

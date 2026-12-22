@@ -1,0 +1,37 @@
+{
+  "case": "water_tank_remove",
+  "source_episode": 54,
+  "recorded_success": false,
+  "replay_success": false,
+  "max_final_part_pose_error": 0.0,
+  "frames": 214,
+  "simulation_seconds": 7.09999999999944,
+  "resolution": [
+    1920,
+    1080
+  ],
+  "fps": 30,
+  "total_video_frames": 262,
+  "duration_seconds": 8.733333333333333,
+  "initial_hold_seconds": 0.6,
+  "final_hold_seconds": 1.0,
+  "actions_sha256": "ce5a7df9cda2c83cd2df3ebfee090c31b90b0cf0719d7592dfaae7d3bbe1fa29",
+  "camera": {
+    "eye": [
+      -0.6,
+      -1.15,
+      1.55
+    ],
+    "target": [
+      0.3,
+      -0.03,
+      0.72
+    ],
+    "description": "Front-left view of the station handle and full lifting attempt"
+  },
+  "camera_motion": "fixed",
+  "playback_speed": 1.0,
+  "video": "water_tank_remove.mp4",
+  "poster": "water_tank_remove.webp",
+  "kind": "RTX rendering of an independent motor-action physics replay"
+}

@@ -149,16 +149,37 @@ measurement. The current primary removal predicate does not require the parent
 tank to remain upright, so a successful score alone is not sufficient evidence of
 good handling. Both outcomes should be reported.
 
-To make a shareable RTX video, replay a recorded episode after the live agent run
-has finished. This re-simulates the saved motor actions; it does not animate saved
-object poses. Avoid running a second renderer during a live FPS measurement.
+The [video gallery](https://zyc00.github.io/robot-vacuum-mujoco/docs/dual_yam/)
+contains one 1920×1080, 30 FPS RTX video for each of the ten final episodes,
+including both unsuccessful tank cases. Generate the complete set after the live
+agent run has finished. This re-simulates the saved motor actions; it does not
+animate saved object poses. Avoid running a second renderer during a live FPS
+measurement.
 
 ```bash
 PYTHONPATH=. NVIDIA_OMNIVERSE_PRODUCT_TELEMETRY_DISABLED=1 \
   .venv-rtx/bin/python scripts/render_yam_episode.py \
-  .cache/yam-rtx-evaluation/024_water_tank_lid_remove \
-  --output .cache/replays/lid_remove.mp4 --view overview
+  --run experiments/dual_yam_20261222 \
+  --output-dir docs/dual_yam/videos
+python3 scripts/build_yam_gallery.py
 ```
+
+Each episode uses a fixed camera from
+[`configs/yam_replay_cameras.json`](../configs/yam_replay_cameras.json):
+roller, end-cap and scraper views look across the bench from the far side;
+tank and lid views look from the front-left. The camera stays still for the entire
+episode, with no cuts, tracking or speed changes. The 38 mm lens uses the
+renderer’s 36 mm horizontal aperture. Videos include a 0.6-second opening hold
+and a 1-second final hold. They are offline exports, not a new measurement of
+real-time 1080p performance.
+
+The batch command checks the frozen evaluator and asset hashes before rendering.
+Each clip is published only after its success flag and final part poses match
+the recorded episode. Its adjacent JSON records the action-file hash, camera,
+duration and replay comparison; `videos/manifest.json` indexes all ten clips.
+For one episode, replace `--run` and `--output-dir` with the episode-directory
+positional argument and `--output path/to/video.mp4`. `--view overview` can
+override the task camera with a legacy view.
 
 ## Validation
 

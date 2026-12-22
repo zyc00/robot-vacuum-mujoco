@@ -1,0 +1,37 @@
+{
+  "case": "roller_remove",
+  "source_episode": 48,
+  "recorded_success": true,
+  "replay_success": true,
+  "max_final_part_pose_error": 0.0,
+  "frames": 319,
+  "simulation_seconds": 10.610000000000213,
+  "resolution": [
+    1920,
+    1080
+  ],
+  "fps": 30,
+  "total_video_frames": 367,
+  "duration_seconds": 12.233333333333333,
+  "initial_hold_seconds": 0.6,
+  "final_hold_seconds": 1.0,
+  "actions_sha256": "aecb55da69e5b8aaa0d1e0633858c0c24e2f96df68b569e84f5eccc46153607d",
+  "camera": {
+    "eye": [
+      -1.1,
+      0.65,
+      1.45
+    ],
+    "target": [
+      -0.22,
+      -0.18,
+      0.6
+    ],
+    "description": "Three-quarter view from the far side of the bench, clear of the arm bases"
+  },
+  "camera_motion": "fixed",
+  "playback_speed": 1.0,
+  "video": "roller_remove.mp4",
+  "poster": "roller_remove.webp",
+  "kind": "RTX rendering of an independent motor-action physics replay"
+}
