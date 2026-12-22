@@ -1,8 +1,8 @@
 # 扫地机器人材质与光追图库
 
-[独立 HTTPS 图库](https://zyc00.github.io/robot-vacuum-mujoco/) · [材质与渲染说明](materials_and_rendering.md)
+[独立 HTTPS 图库与新旧对比](https://zyc00.github.io/robot-vacuum-mujoco/?v=2) · [材质与渲染说明](materials_and_rendering.md)
 
-以下为 Blender Cycles / RTX 4090 OptiX 渲染的静态参考图，分辨率 2200 × 1540。几何与材质依据视频估计；拆分位置用于展示，不是 agent 操作录像。
+第二版补充了螺钉沉孔、轮胎齿纹、主刷叶片、壳体接缝和弯曲绒毛。以下为 Blender Cycles / RTX 4090 OptiX 渲染的静态参考图，分辨率 2800 × 1960。几何与材质依据视频估计；拆分位置用于展示，不是 agent 操作录像。
 
 ## 整体场景
 
@@ -11,6 +11,12 @@
 ## 滚筒与表面细节
 
 ![蓝纹绒面滚筒、橡胶轮胎和颗粒塑料](../assets/maintenance_vacuum/appearance/renders/roller.png)
+
+<details><summary>展开查看第一版同机位，比较结构与材质变化</summary>
+
+![第一版滚筒近景](../assets/maintenance_vacuum/appearance/renders/roller_before.png)
+
+</details>
 
 ## 滚筒拆分
 

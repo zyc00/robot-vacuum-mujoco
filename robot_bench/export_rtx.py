@@ -3,6 +3,8 @@
 This authors standard USD only. It does not launch or validate NVIDIA RTX.
 """
 from pathlib import Path
+import json
+import math
 
 from pxr import Gf, Usd, UsdGeom, UsdLux, UsdRender
 
@@ -21,11 +23,15 @@ def main():
     UsdGeom.SetStageUpAxis(stage,UsdGeom.Tokens.z)
     camera=next(p for p in stage.Traverse() if p.IsA(UsdGeom.Camera))
     dome=UsdLux.DomeLight.Define(stage,'/Studio/Environment')
-    dome.CreateColorAttr(Gf.Vec3f(.72,.78,.86))
+    dome.CreateColorAttr(Gf.Vec3f(1,1,1))
     dome.CreateIntensityAttr(.18)
+    dome.CreateTextureFileAttr('lighting/studio_small_09_2k.hdr')
+    dome.CreateTextureFormatAttr('latlong')
+    UsdGeom.Xformable(dome).AddRotateZOp().Set(-math.degrees(.65))
+    report=json.loads((directory/'render_report.json').read_text())
     settings=UsdRender.Settings.Define(stage,'/Render/Settings')
     settings.CreateCameraRel().SetTargets([camera.GetPath()])
-    settings.CreateResolutionAttr(Gf.Vec2i(2200,1540))
+    settings.CreateResolutionAttr(Gf.Vec2i(*report['resolution']))
     product=UsdRender.Product.Define(stage,'/Render/Products/Preview')
     product.CreateProductTypeAttr('raster')
     product.CreateProductNameAttr('renders/rtx_preview.exr')

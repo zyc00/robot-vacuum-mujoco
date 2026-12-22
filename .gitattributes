@@ -14,3 +14,6 @@
 *.usdc binary
 *.blend binary
 *.usda text eol=lf
+*.hdr binary
+*.jpg binary
+*.webp binary

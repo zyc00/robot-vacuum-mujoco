@@ -6,11 +6,11 @@
 
 ![参考视频驱动的维护场景](assets/maintenance_vacuum/preview/overview.png)
 
-## 新增材质与光追预览
+## 第二版：几何细化与光追预览
 
-**[打开 HTTPS 光追图库](https://zyc00.github.io/robot-vacuum-mujoco/) · [GitHub 备用图库](docs/gallery.md)**。图库无需连接仿真服务器或开放 8765 端口。
+**[打开 HTTPS 图库与新旧对比](https://zyc00.github.io/robot-vacuum-mujoco/?v=2) · [GitHub 备用图库](docs/gallery.md)**。图库无需连接仿真服务器或开放 8765 端口。
 
-已按参考视频和官方产品图补充 12 组 PBR 材质、48 张贴图，以及可导入 NVIDIA 工具的 USD 场景。深色塑料、橡胶轮胎和灰白蓝纹绒面采用不同的粗糙度与法线细节；原有拆装物理参数保持一致。
+已按参考视频和官方产品图补充 12 组 PBR 材质、48 张贴图，以及可导入 NVIDIA 工具的 USD 场景。第二版进一步加入轮胎齿纹、主刷螺旋叶片、螺钉沉孔、壳体分缝、48,000 条弯曲纱线，以及 HDRI 摄影棚照明。原有拆装物理参数保持一致；新增视觉网格不增加碰撞或质量。
 
 ![滚筒与塑料材质的 Cycles 光追参考](assets/maintenance_vacuum/appearance/renders/roller.png)
 

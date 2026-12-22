@@ -125,9 +125,10 @@ def make_app(token):
 
     async def render_image(request):
         name = request.match_info["name"]
-        if name not in ("hero", "roller", "exploded", "tank"):
+        if name not in ("hero", "roller", "exploded", "tank", "hero_before", "roller_before"):
             raise web.HTTPNotFound()
-        path = ASSET_DIR.parent / "maintenance_vacuum" / "appearance" / "renders" / (name + ".png")
+        extension = request.match_info["extension"]
+        path = ASSET_DIR.parent / "maintenance_vacuum" / "appearance" / "renders" / (name + "." + extension)
         if not path.is_file():
             raise web.HTTPNotFound(text="Render has not been generated yet.")
         return web.FileResponse(path, headers={"Cache-Control": "no-cache"})
@@ -169,7 +170,7 @@ def make_app(token):
     app.router.add_get(root + "/", index)
     app.router.add_get(root + "/ws", socket)
     app.router.add_get(root + "/gallery/", gallery)
-    app.router.add_get(root + "/renders/{name}.png", render_image)
+    app.router.add_get(root + "/renders/{name}.{extension:png|webp}", render_image)
     app.on_shutdown.append(close_sockets)
     return app
 

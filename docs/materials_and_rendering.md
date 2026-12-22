@@ -1,19 +1,21 @@
 # 材质与高质量渲染
 
-本次更新保留原有近似几何和拆装物理，补充可重复生成的 UV、PBR 贴图与外部渲染场景。没有声称从视频恢复实物 BRDF、真实微观结构或精确颜色。
+第二版在近似任务模型上细化视觉几何，保持原有拆装物理。新增轮胎齿块、主刷螺旋叶片、万向轮叉架、螺钉沉孔、底部盖板、光学窗口、刮条筋条和水箱成型细节；没有声称从视频恢复实物 BRDF、真实微观结构或精确尺寸。
+
+[`scripts/visual_details.py`](../scripts/visual_details.py) 生成 245 个视觉细节对象，并将它们合并为 24 个按刚体和材质分组的 MuJoCo 视觉网格。它们没有新增碰撞或质量。STEP 与碰撞代理保留原有任务近似；高精度外观在 USD、GLB、Blender 与 `appearance/details/` 中。螺钉、标贴和传感器的具体规格属于参考视频指导下的建模估计，不是厂家数据。
 
 ## 依据与材质
 
 | 部位 | 观察依据 | 实现 |
 |---|---|---|
 | 倒置底盘 | 视频 1 的 10–36 秒可见黑灰色细颗粒表面 | 石墨色塑料，细颗粒法线、粗糙度变化 |
-| 滚筒 | 视频 1 的 23–33 秒可见灰白绒面和蓝色斜纹 | 圆柱 UV、连续螺旋纹、绒面法线，以及仅用于外部渲染的 9,000 根细纤维 |
+| 滚筒 | 视频 1 的 23–33 秒可见灰白绒面和蓝色斜纹 | 圆柱 UV、连续螺旋纹、细密绒面法线，以及仅用于外部渲染的 48,000 条弯曲纱线；减少第一版的大尺度斑驳 |
 | 轮胎与刮片 | 视频 1 可见深色轮胎纹路和深色刮片 | 非金属橡胶；修正旧模型中轮胎纹路的金属外观 |
 | 蓝色服务件 | 视频 1 中的卡扣、端盖和边刷轴座 | 较光滑的蓝色聚合物 |
 | 水箱和盖板 | 视频 2 的 0–6 秒可见浅色箱体、深色盖板和站体 | 浅色聚合物、石墨灰盖板；轻微透光是视觉估计 |
 | 外壳表面家族 | 科沃斯官方产品图 | 白色外缘与细颗粒涂层；不把不同地区、不同型号当成同一台实物 |
 
-原始照片和视频不随仓库发布。所有贴图由 [`robot_bench/materials.py`](../robot_bench/materials.py) 程序化原创生成；网络照片只用来判断外观，未直接复制到材质中。
+原始产品照片和视频不随仓库发布。机器人 PBR 贴图由 [`robot_bench/materials.py`](../robot_bench/materials.py) 程序化原创生成；产品照片只用来判断外观，未直接复制到材质中。摄影棚 HDRI 和木质台面使用 Poly Haven 的 CC0 资产，见 [`THIRD_PARTY.md`](../assets/maintenance_vacuum/appearance/THIRD_PARTY.md)。
 
 参考：[科沃斯 T90S PRO 官方页面](https://mall.ecovacs.cn/trade-in-detail-21-6413.html?referer=trade_in_index)、[T90 PRO OMNI 官方页面](https://www.ecovacs.com/us/shop/deebot-robotic-vacuum-cleaner/deebot-t90-pro-omni)。视频 1 标题是 T90S PRO；视频 2 的机型仍不能确认，因此整个场景是两个任务的参考组合，不是某一销售套装的精确复刻。
 
@@ -21,7 +23,7 @@
 
 ## 查看与重建
 
-[在线 HTTPS 图库](https://zyc00.github.io/robot-vacuum-mujoco/) · [GitHub 备用图库](gallery.md)。静态图库由 GitHub Pages 托管，不依赖本地 MuJoCo 服务的运行状态或端口。
+[在线 HTTPS 图库与新旧对比](https://zyc00.github.io/robot-vacuum-mujoco/?v=2) · [GitHub 备用图库](gallery.md)。静态图库由 GitHub Pages 托管，不依赖本地 MuJoCo 服务的运行状态或端口。浏览器加载 WebP，点原图可下载完整 PNG。
 
 - [`renders/hero.png`](../assets/maintenance_vacuum/appearance/renders/hero.png)：总览。
 - [`renders/roller.png`](../assets/maintenance_vacuum/appearance/renders/roller.png)：滚筒、轮胎和塑料近景。
@@ -32,7 +34,7 @@
 - [`vacuum_materials.usdc`](../assets/maintenance_vacuum/appearance/vacuum_materials.usdc)：分件 USD 模型，米、Z-up。
 - [`studio_rtx.usda`](../assets/maintenance_vacuum/appearance/studio_rtx.usda)：NVIDIA 导入入口，引用 `studio.usdc`，包含相机、灯光和标准 USD Render Settings。
 
-复制 USD 或 Blender 文件时，一并复制同目录的 `textures/`；文件使用相对贴图路径。GLB 的贴图已内嵌。
+复制 USD 或 Blender 文件时，一并复制同目录的 `textures/` 与 `lighting/`；文件使用相对贴图路径。GLB 的贴图已内嵌。
 
 ```bash
 # 生成 PBR 贴图和 UV，并更新现有 MuJoCo 场景的基础色材质。
@@ -40,7 +42,11 @@
 
 # Blender 3.6.15 已验证。使用你自己的 Blender 可执行文件路径。
 blender --background --factory-startup --python scripts/render_materials.py -- \
-  --samples 512 --width 2200
+  --samples 768 --width 2800
+
+# 将细化后的外观附加到 MuJoCo，生成网站用图。
+.venv/bin/python -m robot_bench.detail_assets
+.venv/bin/python scripts/build_gallery.py
 
 # USD 入口与结构验证的可选依赖。
 uv sync --extra render --cache-dir .cache/uv
@@ -48,7 +54,7 @@ uv sync --extra render --cache-dir .cache/uv
 .venv/bin/python -m robot_bench.validate_appearance
 ```
 
-外部渲染使用 RTX 4090 / OptiX 的 Blender Cycles；默认 2200 × 1540、最多 512 samples、自适应采样、降噪、12 次最大反弹，以及 Filmic 色彩管理。配置与实测耗时写在 `render_report.json`。当前未在 NVIDIA RTX runtime 中执行这些场景；USD 的材质绑定、UV、相对贴图路径及零件世界位姿已验证。
+外部渲染使用 RTX 4090 / OptiX 的 Blender Cycles；默认 2800 × 1960、最多 768 samples、自适应采样阈值 0.003、降噪、12 次最大反弹、f/11 景深，以及 Filmic 色彩管理。Poly Haven 的摄影棚 HDRI 提供环境反射，辅以三盏面积光。配置与实测耗时写在 `render_report.json`。当前未在 NVIDIA RTX runtime 中执行这些场景；USD 的材质绑定、UV、相对贴图路径及零件世界位姿已验证。
 
 实时浏览器查看器仍使用 MuJoCo 3.6 OpenGL，只显示基础色贴图与近似高光，不显示完整 PBR 法线、粗糙度贴图或细纤维。页面的“光追参考图”入口展示 Cycles 结果，明确与实时画面分开。
 

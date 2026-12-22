@@ -99,17 +99,17 @@
     <mesh name="water_tank__lid_with_finger_recess" file="../appearance/meshes/water_tank__lid_with_finger_recess.obj" />
     <mesh name="water_tank__water_mark" file="../appearance/meshes/water_tank__water_mark.obj" />
     <texture name="pbr_tex_abs_graphite" type="2d" file="../appearance/textures/abs_graphite_basecolor.png" />
-    <material name="pbr_abs_graphite" texture="pbr_tex_abs_graphite" rgba="1 1 1 1" specular="0.25" shininess="0.27040000000000003" texuniform="false" />
+    <material name="pbr_abs_graphite" texture="pbr_tex_abs_graphite" rgba="1 1 1 1" specular="0.25" shininess="0.4096" texuniform="false" />
     <texture name="pbr_tex_abs_ivory" type="2d" file="../appearance/textures/abs_ivory_basecolor.png" />
     <material name="pbr_abs_ivory" texture="pbr_tex_abs_ivory" rgba="1 1 1 1" specular="0.25" shininess="0.5184" texuniform="false" />
     <texture name="pbr_tex_station_graphite" type="2d" file="../appearance/textures/station_graphite_basecolor.png" />
-    <material name="pbr_station_graphite" texture="pbr_tex_station_graphite" rgba="1 1 1 1" specular="0.25" shininess="0.28090000000000004" texuniform="false" />
+    <material name="pbr_station_graphite" texture="pbr_tex_station_graphite" rgba="1 1 1 1" specular="0.25" shininess="0.4488999999999999" texuniform="false" />
     <texture name="pbr_tex_tank_lid" type="2d" file="../appearance/textures/tank_lid_basecolor.png" />
-    <material name="pbr_tank_lid" texture="pbr_tex_tank_lid" rgba="1 1 1 1" specular="0.25" shininess="0.4096" texuniform="false" />
+    <material name="pbr_tank_lid" texture="pbr_tex_tank_lid" rgba="1 1 1 1" specular="0.25" shininess="0.48999999999999994" texuniform="false" />
     <texture name="pbr_tex_tank_polymer" type="2d" file="../appearance/textures/tank_polymer_basecolor.png" />
-    <material name="pbr_tank_polymer" texture="pbr_tex_tank_polymer" rgba="1 1 1 1" specular="0.25" shininess="0.4623999999999999" texuniform="false" />
+    <material name="pbr_tank_polymer" texture="pbr_tex_tank_polymer" rgba="1 1 1 1" specular="0.25" shininess="0.5476" texuniform="false" />
     <texture name="pbr_tex_tire_rubber" type="2d" file="../appearance/textures/tire_rubber_basecolor.png" />
-    <material name="pbr_tire_rubber" texture="pbr_tex_tire_rubber" rgba="1 1 1 1" specular="0.25" shininess="0.06760000000000001" texuniform="false" />
+    <material name="pbr_tire_rubber" texture="pbr_tex_tire_rubber" rgba="1 1 1 1" specular="0.25" shininess="0.1444" texuniform="false" />
     <texture name="pbr_tex_blade_rubber" type="2d" file="../appearance/textures/blade_rubber_basecolor.png" />
     <material name="pbr_blade_rubber" texture="pbr_tex_blade_rubber" rgba="1 1 1 1" specular="0.25" shininess="0.18490000000000004" texuniform="false" />
     <texture name="pbr_tex_blue_polymer" type="2d" file="../appearance/textures/blue_polymer_basecolor.png" />
@@ -117,11 +117,40 @@
     <texture name="pbr_tex_steel_axle" type="2d" file="../appearance/textures/steel_axle_basecolor.png" />
     <material name="pbr_steel_axle" texture="pbr_tex_steel_axle" rgba="1 1 1 1" specular="0.65" shininess="0.48999999999999994" texuniform="false" />
     <texture name="pbr_tex_mop_microfiber" type="2d" file="../appearance/textures/mop_microfiber_basecolor.png" />
-    <material name="pbr_mop_microfiber" texture="pbr_tex_mop_microfiber" rgba="1 1 1 1" specular="0.25" shininess="0.009999999999999995" texuniform="false" />
+    <material name="pbr_mop_microfiber" texture="pbr_tex_mop_microfiber" rgba="1 1 1 1" specular="0.25" shininess="0.0144" texuniform="false" />
     <texture name="pbr_tex_brush_helix" type="2d" file="../appearance/textures/brush_helix_basecolor.png" />
     <material name="pbr_brush_helix" texture="pbr_tex_brush_helix" rgba="1 1 1 1" specular="0.25" shininess="0.27040000000000003" texuniform="false" />
     <texture name="pbr_tex_work_surface" type="2d" file="../appearance/textures/work_surface_basecolor.png" />
     <material name="pbr_work_surface" texture="pbr_tex_work_surface" rgba="1 1 1 1" specular="0.25" shininess="0.04839999999999999" texuniform="false" />
+    <material name="detail__mat_nylon_bristle" rgba="0.190000001765487 0.17000000167603901 0.13000000109304727 1" specular="0.3" shininess="0.20249998927116408" />
+    <material name="detail__mat_label_black" rgba="0.05500000063064008 0.05700000127208584 0.06000000074816159 1" specular="0.3" shininess="0.2704000111579896" />
+    <material name="detail__mat_label_ink" rgba="0.6499999885386016 0.6599999923026542 0.6300000081935074 1" specular="0.3" shininess="0.23040001831054724" />
+    <material name="detail__mat_sensor_glass" rgba="0.034999999022111296 0.03999999888241291 0.04399999975475757 1" specular="0.3319999992847443" shininess="0.7569000082969666" />
+    <material name="detail__mat_smoked_lens" rgba="0.08999999692505478 0.09999999991362188 0.0949999998265528 1" specular="0.3600000023841858" shininess="0.656100003862381" />
+    <mesh name="detail__chassis__abs_ivory" file="../appearance/details/detail__chassis__abs_ivory.obj" />
+    <mesh name="detail__chassis__blade_rubber" file="../appearance/details/detail__chassis__blade_rubber.obj" />
+    <mesh name="detail__chassis__tire_rubber" file="../appearance/details/detail__chassis__tire_rubber.obj" />
+    <mesh name="detail__chassis__abs_graphite" file="../appearance/details/detail__chassis__abs_graphite.obj" />
+    <mesh name="detail__chassis__steel_axle" file="../appearance/details/detail__chassis__steel_axle.obj" />
+    <mesh name="detail__chassis__blue_polymer" file="../appearance/details/detail__chassis__blue_polymer.obj" />
+    <mesh name="detail__chassis__nylon_bristle" file="../appearance/details/detail__chassis__nylon_bristle.obj" />
+    <mesh name="detail__chassis__label_black" file="../appearance/details/detail__chassis__label_black.obj" />
+    <mesh name="detail__chassis__label_ink" file="../appearance/details/detail__chassis__label_ink.obj" />
+    <mesh name="detail__chassis__sensor_glass" file="../appearance/details/detail__chassis__sensor_glass.obj" />
+    <mesh name="detail__chassis__smoked_lens" file="../appearance/details/detail__chassis__smoked_lens.obj" />
+    <mesh name="detail__scraper__abs_ivory" file="../appearance/details/detail__scraper__abs_ivory.obj" />
+    <mesh name="detail__roller__abs_ivory" file="../appearance/details/detail__roller__abs_ivory.obj" />
+    <mesh name="detail__end_cap__blade_rubber" file="../appearance/details/detail__end_cap__blade_rubber.obj" />
+    <mesh name="detail__end_cap__abs_ivory" file="../appearance/details/detail__end_cap__abs_ivory.obj" />
+    <mesh name="detail__end_cap__steel_axle" file="../appearance/details/detail__end_cap__steel_axle.obj" />
+    <mesh name="detail__station__blade_rubber" file="../appearance/details/detail__station__blade_rubber.obj" />
+    <mesh name="detail__station__station_graphite" file="../appearance/details/detail__station__station_graphite.obj" />
+    <mesh name="detail__station__label_ink" file="../appearance/details/detail__station__label_ink.obj" />
+    <mesh name="detail__station__abs_graphite" file="../appearance/details/detail__station__abs_graphite.obj" />
+    <mesh name="detail__station__steel_axle" file="../appearance/details/detail__station__steel_axle.obj" />
+    <mesh name="detail__water_tank__label_ink" file="../appearance/details/detail__water_tank__label_ink.obj" />
+    <mesh name="detail__water_tank__blade_rubber" file="../appearance/details/detail__water_tank__blade_rubber.obj" />
+    <mesh name="detail__water_tank__tank_polymer" file="../appearance/details/detail__water_tank__tank_polymer.obj" />
   </asset>
   <worldbody>
     <light pos="0 -1 2" dir="0 0 -1" diffuse="0.8 0.8 0.8" directional="true" />
@@ -130,54 +159,9 @@
     <geom name="workbench" type="box" size="0.72 0.53 0.03" pos="0 0 0.37" rgba=".36 .40 .40 1" />
     <body name="chassis" pos="-0.25 -0.05 0.4">
       <inertial pos="0 0 0.04675" mass="3.8" diaginertia="0.0417820292 0.0417820292 0.0780273" />
-      <geom name="chassis__housing" mesh="chassis__housing" material="pbr_abs_graphite" class="visual" />
-      <geom name="chassis__rim" mesh="chassis__rim" material="pbr_abs_ivory" class="visual" />
       <geom name="chassis__roller_trough" mesh="chassis__roller_trough" material="pbr_abs_ivory" class="visual" />
       <geom name="chassis__trough_end_-142" mesh="chassis__trough_end_-142" material="pbr_abs_ivory" class="visual" />
       <geom name="chassis__trough_end_142" mesh="chassis__trough_end_142" material="pbr_abs_ivory" class="visual" />
-      <geom name="chassis__wheel_-125" mesh="chassis__wheel_-125" material="pbr_tire_rubber" class="visual" />
-      <geom name="chassis__tread_-125_0" mesh="chassis__tread_-125_0" material="pbr_tire_rubber" class="visual" />
-      <geom name="chassis__tread_-125_1" mesh="chassis__tread_-125_1" material="pbr_tire_rubber" class="visual" />
-      <geom name="chassis__tread_-125_2" mesh="chassis__tread_-125_2" material="pbr_tire_rubber" class="visual" />
-      <geom name="chassis__tread_-125_3" mesh="chassis__tread_-125_3" material="pbr_tire_rubber" class="visual" />
-      <geom name="chassis__tread_-125_4" mesh="chassis__tread_-125_4" material="pbr_tire_rubber" class="visual" />
-      <geom name="chassis__tread_-125_5" mesh="chassis__tread_-125_5" material="pbr_tire_rubber" class="visual" />
-      <geom name="chassis__tread_-125_6" mesh="chassis__tread_-125_6" material="pbr_tire_rubber" class="visual" />
-      <geom name="chassis__tread_-125_7" mesh="chassis__tread_-125_7" material="pbr_tire_rubber" class="visual" />
-      <geom name="chassis__tread_-125_8" mesh="chassis__tread_-125_8" material="pbr_tire_rubber" class="visual" />
-      <geom name="chassis__tread_-125_9" mesh="chassis__tread_-125_9" material="pbr_tire_rubber" class="visual" />
-      <geom name="chassis__tread_-125_10" mesh="chassis__tread_-125_10" material="pbr_tire_rubber" class="visual" />
-      <geom name="chassis__tread_-125_11" mesh="chassis__tread_-125_11" material="pbr_tire_rubber" class="visual" />
-      <geom name="chassis__tread_-125_12" mesh="chassis__tread_-125_12" material="pbr_tire_rubber" class="visual" />
-      <geom name="chassis__tread_-125_13" mesh="chassis__tread_-125_13" material="pbr_tire_rubber" class="visual" />
-      <geom name="chassis__tread_-125_14" mesh="chassis__tread_-125_14" material="pbr_tire_rubber" class="visual" />
-      <geom name="chassis__tread_-125_15" mesh="chassis__tread_-125_15" material="pbr_tire_rubber" class="visual" />
-      <geom name="chassis__tread_-125_16" mesh="chassis__tread_-125_16" material="pbr_tire_rubber" class="visual" />
-      <geom name="chassis__tread_-125_17" mesh="chassis__tread_-125_17" material="pbr_tire_rubber" class="visual" />
-      <geom name="chassis__wheel_125" mesh="chassis__wheel_125" material="pbr_tire_rubber" class="visual" />
-      <geom name="chassis__tread_125_0" mesh="chassis__tread_125_0" material="pbr_tire_rubber" class="visual" />
-      <geom name="chassis__tread_125_1" mesh="chassis__tread_125_1" material="pbr_tire_rubber" class="visual" />
-      <geom name="chassis__tread_125_2" mesh="chassis__tread_125_2" material="pbr_tire_rubber" class="visual" />
-      <geom name="chassis__tread_125_3" mesh="chassis__tread_125_3" material="pbr_tire_rubber" class="visual" />
-      <geom name="chassis__tread_125_4" mesh="chassis__tread_125_4" material="pbr_tire_rubber" class="visual" />
-      <geom name="chassis__tread_125_5" mesh="chassis__tread_125_5" material="pbr_tire_rubber" class="visual" />
-      <geom name="chassis__tread_125_6" mesh="chassis__tread_125_6" material="pbr_tire_rubber" class="visual" />
-      <geom name="chassis__tread_125_7" mesh="chassis__tread_125_7" material="pbr_tire_rubber" class="visual" />
-      <geom name="chassis__tread_125_8" mesh="chassis__tread_125_8" material="pbr_tire_rubber" class="visual" />
-      <geom name="chassis__tread_125_9" mesh="chassis__tread_125_9" material="pbr_tire_rubber" class="visual" />
-      <geom name="chassis__tread_125_10" mesh="chassis__tread_125_10" material="pbr_tire_rubber" class="visual" />
-      <geom name="chassis__tread_125_11" mesh="chassis__tread_125_11" material="pbr_tire_rubber" class="visual" />
-      <geom name="chassis__tread_125_12" mesh="chassis__tread_125_12" material="pbr_tire_rubber" class="visual" />
-      <geom name="chassis__tread_125_13" mesh="chassis__tread_125_13" material="pbr_tire_rubber" class="visual" />
-      <geom name="chassis__tread_125_14" mesh="chassis__tread_125_14" material="pbr_tire_rubber" class="visual" />
-      <geom name="chassis__tread_125_15" mesh="chassis__tread_125_15" material="pbr_tire_rubber" class="visual" />
-      <geom name="chassis__tread_125_16" mesh="chassis__tread_125_16" material="pbr_tire_rubber" class="visual" />
-      <geom name="chassis__tread_125_17" mesh="chassis__tread_125_17" material="pbr_tire_rubber" class="visual" />
-      <geom name="chassis__main_brush" mesh="chassis__main_brush" material="pbr_brush_helix" class="visual" />
-      <geom name="chassis__caster" mesh="chassis__caster" material="pbr_tire_rubber" class="visual" />
-      <geom name="chassis__side_brush_hub" mesh="chassis__side_brush_hub" material="pbr_blue_polymer" class="visual" />
-      <geom name="chassis__side_brush_arm_0" mesh="chassis__side_brush_arm_0" material="pbr_blade_rubber" class="visual" />
-      <geom name="chassis__side_brush_arm_1" mesh="chassis__side_brush_arm_1" material="pbr_blade_rubber" class="visual" />
       <geom name="chassis__scraper_mount_-90" mesh="chassis__scraper_mount_-90" material="pbr_abs_graphite" class="visual" />
       <geom name="chassis__scraper_mount_90" mesh="chassis__scraper_mount_90" material="pbr_abs_graphite" class="visual" />
       <geom name="col_chassis_0" class="collision" type="cylinder" size="0.175 0.02" pos="0 0 0.02" />
@@ -226,6 +210,17 @@
         <geom name="roller_release_button" type="box" size="0.003 0.006 0.0025" mass="0.003" material="pbr_blue_polymer" />
         <site name="press_roller_release_button" pos="0 0 0.0025" size="0.002" group="4" rgba="1 0.5 0.1 1" />
       </body>
+      <geom name="detail__chassis__abs_ivory" type="mesh" mesh="detail__chassis__abs_ivory" material="pbr_abs_ivory" contype="0" conaffinity="0" group="1" mass="0" />
+      <geom name="detail__chassis__blade_rubber" type="mesh" mesh="detail__chassis__blade_rubber" material="pbr_blade_rubber" contype="0" conaffinity="0" group="1" mass="0" />
+      <geom name="detail__chassis__tire_rubber" type="mesh" mesh="detail__chassis__tire_rubber" material="pbr_tire_rubber" contype="0" conaffinity="0" group="1" mass="0" />
+      <geom name="detail__chassis__abs_graphite" type="mesh" mesh="detail__chassis__abs_graphite" material="pbr_abs_graphite" contype="0" conaffinity="0" group="1" mass="0" />
+      <geom name="detail__chassis__steel_axle" type="mesh" mesh="detail__chassis__steel_axle" material="pbr_steel_axle" contype="0" conaffinity="0" group="1" mass="0" />
+      <geom name="detail__chassis__blue_polymer" type="mesh" mesh="detail__chassis__blue_polymer" material="pbr_blue_polymer" contype="0" conaffinity="0" group="1" mass="0" />
+      <geom name="detail__chassis__nylon_bristle" type="mesh" mesh="detail__chassis__nylon_bristle" material="detail__mat_nylon_bristle" contype="0" conaffinity="0" group="1" mass="0" />
+      <geom name="detail__chassis__label_black" type="mesh" mesh="detail__chassis__label_black" material="detail__mat_label_black" contype="0" conaffinity="0" group="1" mass="0" />
+      <geom name="detail__chassis__label_ink" type="mesh" mesh="detail__chassis__label_ink" material="detail__mat_label_ink" contype="0" conaffinity="0" group="1" mass="0" />
+      <geom name="detail__chassis__sensor_glass" type="mesh" mesh="detail__chassis__sensor_glass" material="detail__mat_sensor_glass" contype="0" conaffinity="0" group="1" mass="0" />
+      <geom name="detail__chassis__smoked_lens" type="mesh" mesh="detail__chassis__smoked_lens" material="detail__mat_smoked_lens" contype="0" conaffinity="0" group="1" mass="0" />
     </body>
     <body name="roller" pos="-0.25 -0.115 0.466">
       <freejoint name="joint_roller" />
@@ -265,6 +260,7 @@
       <geom name="col_roller_31" class="collision" type="box" size="0.13 0.00130993566 0.0065" pos="0 0.0130444442 -0.00259470128" euler="4.51603944 0 0" />
       <site name="grasp_roller" pos="0 0 0.018" size="0.003" rgba="1 0.55 0.1 1" group="4" />
       <site name="target_end_cap" pos="-0.139 0 0" type="sphere" size="0.002" rgba="0.2 0.9 0.5 0.7" group="4" />
+      <geom name="detail__roller__abs_ivory" type="mesh" mesh="detail__roller__abs_ivory" material="pbr_abs_ivory" contype="0" conaffinity="0" group="1" mass="0" />
     </body>
     <body name="end_cap" pos="-0.389 -0.115 0.466">
       <freejoint name="joint_end_cap" />
@@ -276,6 +272,9 @@
       <geom name="col_end_cap_1" class="collision" type="cylinder" size="0.0053 0.01" pos="0.017 0 0" euler="0 1.57079633 0" />
       <geom name="col_end_cap_2" class="collision" type="box" size="0.004 0.005 0.002" pos="0.003 0 0.017" />
       <site name="grasp_end_cap" pos="0.003 0 0.013" size="0.003" rgba="1 0.55 0.1 1" group="4" />
+      <geom name="detail__end_cap__blade_rubber" type="mesh" mesh="detail__end_cap__blade_rubber" material="pbr_blade_rubber" contype="0" conaffinity="0" group="1" mass="0" />
+      <geom name="detail__end_cap__abs_ivory" type="mesh" mesh="detail__end_cap__abs_ivory" material="pbr_abs_ivory" contype="0" conaffinity="0" group="1" mass="0" />
+      <geom name="detail__end_cap__steel_axle" type="mesh" mesh="detail__end_cap__steel_axle" material="pbr_steel_axle" contype="0" conaffinity="0" group="1" mass="0" />
     </body>
     <body name="scraper" pos="-0.25 -0.083 0.473">
       <freejoint name="joint_scraper" />
@@ -287,6 +286,7 @@
       <geom name="col_scraper_1" class="collision" type="box" size="0.13 0.001 0.0025" pos="0 -0.004 0.0025" />
       <geom name="col_scraper_2" class="collision" type="box" size="0.008 0.006 0.0015" pos="-0.117 0 0.0105" />
       <site name="grasp_scraper" pos="-0.117 0 0.007" size="0.003" rgba="1 0.55 0.1 1" group="4" />
+      <geom name="detail__scraper__abs_ivory" type="mesh" mesh="detail__scraper__abs_ivory" material="pbr_abs_ivory" contype="0" conaffinity="0" group="1" mass="0" />
     </body>
     <body name="station" pos="0.35 0.1 0.4">
       <inertial pos="0 0 0.161" mass="7.9" diaginertia="0.116251133 0.143469267 0.123203133" />
@@ -307,13 +307,17 @@
       <geom name="col_station_8" class="collision" type="box" size="0.001 0.105 0.0175" pos="0.005 0 0.1625" />
       <geom name="col_station_9" class="collision" type="box" size="0.001 0.105 0.0175" pos="0.155 0 0.1625" />
       <site name="target_water_tank" pos="0.08 0 0.145" type="sphere" size="0.002" rgba="0.2 0.9 0.5 0.7" group="4" />
+      <geom name="detail__station__blade_rubber" type="mesh" mesh="detail__station__blade_rubber" material="pbr_blade_rubber" contype="0" conaffinity="0" group="1" mass="0" />
+      <geom name="detail__station__station_graphite" type="mesh" mesh="detail__station__station_graphite" material="pbr_station_graphite" contype="0" conaffinity="0" group="1" mass="0" />
+      <geom name="detail__station__label_ink" type="mesh" mesh="detail__station__label_ink" material="detail__mat_label_ink" contype="0" conaffinity="0" group="1" mass="0" />
+      <geom name="detail__station__abs_graphite" type="mesh" mesh="detail__station__abs_graphite" material="pbr_abs_graphite" contype="0" conaffinity="0" group="1" mass="0" />
+      <geom name="detail__station__steel_axle" type="mesh" mesh="detail__station__steel_axle" material="pbr_steel_axle" contype="0" conaffinity="0" group="1" mass="0" />
     </body>
     <body name="water_tank" pos="0.43 0.1 0.545">
       <freejoint name="joint_water_tank" />
       <inertial pos="0 0 0.0888" mass="0.75" diaginertia="0.0056014225 0.0033589225 0.005017625" />
       <geom name="water_tank__reservoir" mesh="water_tank__reservoir" material="pbr_tank_polymer" class="visual" />
       <geom name="water_tank__lid_with_finger_recess" mesh="water_tank__lid_with_finger_recess" material="pbr_tank_lid" class="visual" />
-      <geom name="water_tank__water_mark" mesh="water_tank__water_mark" material="pbr_tank_polymer" class="visual" />
       <geom name="col_water_tank_0" class="collision" type="box" size="0.0725 0.1175 0.002" pos="0 0 0.002" />
       <geom name="col_water_tank_1" class="collision" type="box" size="0.002 0.1175 0.0805" pos="-0.0705 0 0.0845" />
       <geom name="col_water_tank_2" class="collision" type="box" size="0.002 0.1175 0.0805" pos="0.0705 0 0.0845" />
@@ -324,6 +328,9 @@
       <geom name="col_water_tank_7" class="collision" type="box" size="0.02475 0.01 0.006" pos="-0.04975 -0.101 0.171" />
       <geom name="col_water_tank_8" class="collision" type="box" size="0.02475 0.01 0.006" pos="0.04975 -0.101 0.171" />
       <site name="grasp_water_tank" pos="0 -0.116 0.171" size="0.003" rgba="1 0.55 0.1 1" group="4" />
+      <geom name="detail__water_tank__label_ink" type="mesh" mesh="detail__water_tank__label_ink" material="detail__mat_label_ink" contype="0" conaffinity="0" group="1" mass="0" />
+      <geom name="detail__water_tank__blade_rubber" type="mesh" mesh="detail__water_tank__blade_rubber" material="pbr_blade_rubber" contype="0" conaffinity="0" group="1" mass="0" />
+      <geom name="detail__water_tank__tank_polymer" type="mesh" mesh="detail__water_tank__tank_polymer" material="pbr_tank_polymer" contype="0" conaffinity="0" group="1" mass="0" />
     </body>
   </worldbody>
   <equality>

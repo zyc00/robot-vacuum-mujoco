@@ -16,16 +16,16 @@ ROOT = Path(__file__).resolve().parents[1]
 ASSET = ROOT / "assets" / "maintenance_vacuum"
 
 MATERIALS = {
-    "abs_graphite": dict(color=[.145,.151,.156], roughness=.48, metallic=0., tile_m=.025, bump_m=.000025, kind="grain"),
+    "abs_graphite": dict(color=[.115,.12,.125], roughness=.36, metallic=0., tile_m=.025, bump_m=.000018, kind="grain"),
     "abs_ivory": dict(color=[.84,.85,.82], roughness=.28, metallic=0., tile_m=.025, bump_m=.000012, kind="grain"),
-    "station_graphite": dict(color=[.25,.255,.245], roughness=.47, metallic=0., tile_m=.035, bump_m=.000028, kind="grain"),
-    "tank_lid": dict(color=[.20,.205,.20], roughness=.36, metallic=0., tile_m=.03, bump_m=.000018, kind="grain"),
-    "tank_polymer": dict(color=[.85,.86,.82], roughness=.32, metallic=0., tile_m=.04, bump_m=.00001, kind="grain", transmission=.08, ior=1.47),
-    "tire_rubber": dict(color=[.12,.125,.12], roughness=.74, metallic=0., tile_m=.025, bump_m=.000045, kind="rubber"),
+    "station_graphite": dict(color=[.19,.185,.175], roughness=.33, metallic=0., tile_m=.035, bump_m=.000012, kind="grain"),
+    "tank_lid": dict(color=[.17,.165,.155], roughness=.30, metallic=0., tile_m=.03, bump_m=.000008, kind="grain"),
+    "tank_polymer": dict(color=[.89,.88,.83], roughness=.26, metallic=0., tile_m=.04, bump_m=.000004, kind="grain", transmission=.025, ior=1.47),
+    "tire_rubber": dict(color=[.16,.165,.16], roughness=.62, metallic=0., tile_m=.025, bump_m=.000015, kind="rubber"),
     "blade_rubber": dict(color=[.065,.072,.074], roughness=.57, metallic=0., tile_m=.02, bump_m=.000012, kind="rubber"),
     "blue_polymer": dict(color=[.045,.30,.58], roughness=.29, metallic=0., tile_m=.02, bump_m=.000012, kind="grain"),
     "steel_axle": dict(color=[.61,.64,.65], roughness=.3, metallic=.9, tile_m=.03, bump_m=.000007, kind="brushed"),
-    "mop_microfiber": dict(color=[.74,.76,.74], roughness=.9, metallic=0., tile_m=.26, bump_m=.00032, kind="mop", sheen=.65),
+    "mop_microfiber": dict(color=[.89,.89,.86], roughness=.88, metallic=0., tile_m=.26, bump_m=.00010, kind="mop", sheen=.45),
     "brush_helix": dict(color=[.10,.12,.15], roughness=.48, metallic=0., tile_m=.18, bump_m=.00006, kind="brush"),
     "work_surface": dict(color=[.34,.38,.38], roughness=.78, metallic=0., tile_m=.15, bump_m=.000022, kind="grain"),
 }
@@ -73,12 +73,12 @@ def make_textures(name, settings, directory, seed):
     albedo=np.broadcast_to(base,(height,width,3)).copy()
     if settings["kind"]=="mop":
         # Cylindrical UV: five continuous helical blue stripes, not painted rings.
-        phase=(5*u-v+.010*medium)%1
-        blue=np.clip((.095-np.abs(phase-.5))/.018,0,1)
-        albedo=base*(1-blue[:,:,None])+np.array([.075,.36,.57])*blue[:,:,None]
-        curls=np.sin(2*np.pi*(160*u+1.6*np.sin(2*np.pi*24*v)+.24*medium))
-        relief=.5+.12*curls+.12*medium+.07*fine
-        variation=1+.115*medium+.055*fine+.027*broad
+        phase=(5*u-v+.0025*medium)%1
+        blue=np.clip((.078-np.abs(phase-.5))/.009,0,1)
+        albedo=base*(1-blue[:,:,None])+np.array([.12,.43,.64])*blue[:,:,None]
+        curls=np.sin(2*np.pi*(310*u+.35*np.sin(2*np.pi*80*v)+.08*medium))
+        relief=.5+.16*curls+.05*medium+.05*fine
+        variation=1+.022*medium+.016*fine+.007*broad
     elif settings["kind"]=="brush":
         phase=(2*u-v)%1
         blue=np.clip((.105-np.abs(phase-.5))/.025,0,1)
@@ -206,6 +206,8 @@ def build_appearance(asset=ASSET):
             specification['components'][mesh]={'material':mat,'mesh':'meshes/'+mesh+'.obj'}
     (out/'materials.json').write_text(json.dumps(specification,indent=2,ensure_ascii=False)+'\n')
     apply_mjcf(asset,specification)
+    from .detail_assets import apply_details
+    apply_details(asset)
     print(f'Authored {len(MATERIALS)} PBR materials, {len(specification["components"])} UV meshes: {out}')
 
 

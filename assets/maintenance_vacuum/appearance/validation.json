@@ -5,21 +5,21 @@
   "usd": [
     {
       "file": "vacuum_materials.usdc",
-      "meshes": 68,
-      "materials": 11,
-      "relative_texture_references": 33
+      "meshes": 267,
+      "materials": 15,
+      "relative_texture_references": 30
     },
     {
       "file": "studio.usdc",
-      "meshes": 70,
-      "materials": 13,
-      "relative_texture_references": 36
+      "meshes": 269,
+      "materials": 17,
+      "relative_texture_references": 33
     },
     {
       "file": "studio_rtx.usda",
-      "meshes": 70,
-      "materials": 13,
-      "relative_texture_references": 36
+      "meshes": 269,
+      "materials": 17,
+      "relative_texture_references": 34
     }
   ],
   "mujoco_load": "pass",

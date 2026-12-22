@@ -18,8 +18,12 @@ over "Studio"
 {
     def DomeLight "Environment"
     {
-        color3f inputs:color = (0.72, 0.78, 0.86)
+        color3f inputs:color = (1, 1, 1)
         float inputs:intensity = 0.18
+        asset inputs:texture:file = @lighting/studio_small_09_2k.hdr@
+        token inputs:texture:format = "latlong"
+        float xformOp:rotateZ = -37.242256
+        uniform token[] xformOpOrder = ["xformOp:rotateZ"]
     }
 }
 
@@ -29,7 +33,7 @@ def "Render"
     {
         rel camera = </Studio/Studio_camera/Camera>
         rel products = </Render/Products/Preview>
-        uniform int2 resolution = (2200, 1540)
+        uniform int2 resolution = (2800, 1960)
     }
 
     def "Products"
